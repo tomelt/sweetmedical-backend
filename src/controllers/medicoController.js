@@ -1,21 +1,27 @@
+import MedicoService from "../services/medicoService.js";
 
-require('.server')
-// Get : dame todos los horarios disponibles
+export class MedicoController {
+  constructor(medicoService) {
+    this.medicoService = medicoService;
+  }
 
-PATH_MEDICOS = "/medicos"
+  postHorarioDisponible(request, response) {
+    return null;
+  }
 
+  getHorariosDisponibles(request, response) {
+    return null;
+  }
 
-app.get("/medicos/:medicoId/disponibilidadess", (req, res) => {
-    const medicoId = req.params.medicoId
-    constmedico = medicos.find(m => m.id === medicoId)
+  getHorariosDisponiblesPorId(code) {
+    return null;
+  }
 
-    if (!medico) {
-        return res.status(404).json( {'Medico no encontrado'} )
-    }
-    
-    res.json(disponibilidades)
-})
+  putHorarioDisponible(request, response) {
+    return null;
+  }
 
-
-
-
+  deleteHorarioDisponible(code) {
+    return null;
+  }
+}
