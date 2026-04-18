@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 const TurnoController = require('../controllers/turnoController');
 
 const turnoController = TurnoController.instance();
@@ -15,4 +15,4 @@ router.route('/:id')
     .delete((req, res) => turnoController.deleteTurno(req, res));
 
     
-module.exports = router;
+export default router;
