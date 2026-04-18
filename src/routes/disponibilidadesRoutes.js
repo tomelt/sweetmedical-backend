@@ -1,0 +1,17 @@
+import express from "express";
+import { MedicoController } from "../controllers/MedicoController.js";
+import { MedicoService } from "../services/MedicoService.js";
+import { MedicoRepository } from "../repositories/MedicoRepository.js";
+
+const medicoController = new MedicoController();
+
+const router = express.Router();
+
+router
+  .route("/:id")
+  .post((req, res) => medicoController.createHorarioDisponible(req, res))
+  .get((req, res) => medicoController.getHorariosDisponiblesByCode(req, res))
+  .put((req, res) => medicoController.updateHorarioDisponible(req, res))
+  .delete((req, res) => medicoController.deleteHorarioDisponible(req, res));
+
+export default router;

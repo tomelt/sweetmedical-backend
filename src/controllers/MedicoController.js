@@ -11,7 +11,7 @@ export class MedicoController {
   }
 
   //Get
-  getHorariosDisponiblesByCode(code) {
+  getHorariosDisponiblesByCode(request, response) {
     return null;
   }
 
@@ -21,7 +21,7 @@ export class MedicoController {
   }
 
   //Delete
-  deleteHorarioDisponible(code) {
+  deleteHorarioDisponible(request, response) {
     return null;
   }
 }
