@@ -1,11 +1,9 @@
-// importo el service del turno
+const TurnoService= require('../services/turnoService')
 
 class TurnoController{
-    // constructor() instancio el service
-/*  static instance()
-        this._instance || new this();
-        return this._instance;} */
-
+    constructor({turnoService = TurnoService.instance()} = {}){
+        this.turnoService = turnoService;
+    }
 
 // return this.turnoService.metodo().then(devuelvo CODIGO)
 
@@ -13,11 +11,7 @@ class TurnoController{
         return
     }
 
-    getTurnoPorFecha(req, res){
-        return
-    }
-
-    getTurnosDisponibles(req, res){
+    getTurnos(req, res){
         return
     }
 

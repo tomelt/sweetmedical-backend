@@ -9,4 +9,29 @@ class turnoRepository{
             new Turno(2, new Medico(), new Paciente(), new Date(), new Sede(), new Practica(), new EstadoTurno(), [], 12355),//mismaFecha
         ]
     }
+
+
+    //Meto promesas???
+
+    getTurno(id){
+        turno = this.turnos.find(turno => turno.id === id);
+        if(!turno){
+            //Tiro algun error de que no hay uno con ese id
+        }
+        return turno;
+    }
+
+    getTurnos(){
+        return this.turnos;
+    }
+
+    getTurnosDisponibles(){
+        return
+    }
+
+    crearTurno(turno){
+        this.turnos.push(turno);
+    }
+
+
 }
