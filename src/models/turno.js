@@ -1,14 +1,15 @@
 import { z } from "zod";
 import cambioEstadoTurno from "./cambioEstadoTurno";
+import { EstadoTurnoSchema } from "./estadoTurno";
 
 const TurnoSchema = z.object({
     id: z.string(),
-    //medico: z.MedicoSchema(),
-    //paciente: z.PacienteSchema;
+    //medico: z.medicoSchema(),
+    //paciente: z.pacienteSchema(),
     fecha: z.date(),
-    //sede: z.SedeSchema(),
+    sede: z.SedeSchema(),
     //practica: z.PracticaSchema(),
-    //estadoTurno: z.EstadoTurnoSchema(),
+    estadoTurno: z.EstadoTurnoSchema(),
     historialEstados: z.array(z.any()).default([]),
     costo: z.number().nonnegative()
 })
@@ -31,6 +32,7 @@ export default class Turno{
     actualizarEstado(nuevoEstado, quien, motivo){
         this.historialEstados.push(new cambioEstadoTurno(this.fecha, this.estadoTurno, this.id, quien, motivo));
         this.estadoTurno = nuevoEstado;
+        this.fecha = new Date()
     }
 
 }
