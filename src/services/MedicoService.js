@@ -1,7 +1,7 @@
-import MedicoRepository from "../repositories/MedicoRepository.js";
-import DisponibilidadHoraria from "../models/DisponibilidadHoraria.js";
-import diaSemana from "../models/DiaSemana.js";
-
+import { MedicoRepository } from "../repositories/MedicoRepository.js";
+import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.js";
+import { DiaSemana } from "../models/DiaSemana.js";
+import { horarioSchema } from "../utils/medicoZod.js";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
@@ -9,7 +9,32 @@ export class MedicoService {
 
   //Post
   createHorarioDisponible(medicoId, nuevoHorario) {
-    return null;
+    const result = horarioSchema.safeParse(nuevoHorario)
+
+    if (result.error) {
+      throw new Error("Horario inválido");
+    }
+    console.log(result.data)
+    const { diaSemana, horaDesde, horaHasta } = result.data;
+
+    const disponibilidad = new DisponibilidadHoraria(
+      diaSemana,
+      horaDesde,
+      horaHasta
+    );
+
+    return this.medicoRepository
+      .findMedicoById(medicoId)
+      .then(medico => {
+        if (!medico) throw new Error("El medico no existe");
+
+        medico.agregarDisponibilidad(disponibilidad)
+
+        //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
+
+        return disponibilidad
+      })
+
   }
 
   //Put

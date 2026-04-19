@@ -1,5 +1,6 @@
 import express from "express";
 import { MedicoController } from "../controllers/MedicoController.js";
+// xq importamos MedicoService y MedicoRepository???
 import { MedicoService } from "../services/MedicoService.js";
 import { MedicoRepository } from "../repositories/MedicoRepository.js";
 

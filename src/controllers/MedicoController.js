@@ -1,5 +1,5 @@
 import { MedicoService } from "../services/MedicoService.js";
-import { paramsSchema, bodySchema } from "./schemas/medicosSchema.js";
+import { paramsSchema, bodySchema } from "../utils/medicoZod.js";
 
 export class MedicoController {
   constructor({ medicoService = new MedicoService() } = {}) {
@@ -7,9 +7,12 @@ export class MedicoController {
   }
 
   //Post
-  createDisponibilidadHoraria(req, res) {
-    return null;
-  }
+ createHorarioDisponible(req, res) {
+        return this.medicoService
+            .createHorarioDisponible(req.params.id, req.body)
+            .then(disp => res.status(201).json(disp))
+            .catch(err => res.status(400).json({ error: err.message }))
+    }
 
   //Get
   getDisponibilidadHorariaByCode(req, res) {

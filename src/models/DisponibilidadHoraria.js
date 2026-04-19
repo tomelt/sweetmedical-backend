@@ -1,4 +1,4 @@
-import convertirAMinutos from "../utils/disponibilidadesUtils";
+import convertirAMinutos from "../utils/utils.js";
 
 export class DisponibilidadHoraria {
   constructor(diaSemana, horaDesde, horaHasta) {

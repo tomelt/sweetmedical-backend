@@ -1,10 +1,14 @@
-export class medicoRepository {
+export class MedicoRepository {
   constructor() {
     this.medicos = [];
   }
 
-  findById(medicoId) {
-    return this.medicos.find((medico) => medico.id === medicoId);
+  findMedicoById(medicoId) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        resolve(this.medicos.find((medico) => medico.id === medicoId))
+      })
+    })
   }
 
   findDisponibilidadHorariaByMedicoId(medicoId) {

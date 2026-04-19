@@ -1,4 +1,4 @@
-import convertirAMinutos from "../utils/disponibilidadesUtils";
+import convertirAMinutos from "../utils/utils.js";
 
 export class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
@@ -24,7 +24,7 @@ export class Medico {
     this.especialidades.push(this.nuevaEspecialidad);
   }
 
-  // nuevo
+  //VICKY: NO TOCAR O ME VA A ROMPER TODO EL POST!!! -------------------------------------------
   agregarDisponibilidad(nuevaDisponibilidad) {
     const noDisponible = this.disponibilidades
       .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana) //deberia hacerlo internamente la disponibilidad con un metodo?
@@ -35,6 +35,16 @@ export class Medico {
     this.disponibilidades.push(nuevaDisponibilidad);
   }
 
+   solapanHorario(dispEx, dispNu) {
+    const inicioEx = convertirAMinutos(dispEx.horaDesde);
+    const finEx = convertirAMinutos(dispEx.horaHasta);
+    const inicioNu = convertirAMinutos(dispNu.horaDesde);
+    const finNu = convertirAMinutos(dispNu.horaHasta);
+
+    return inicioEx < finNu && finEx > inicioNu;
+  }
+  //---------------------------------------------------------------------------------------------------
+  
   cambiarHorario(disponibilidadHoraria) {
     this.trabajoEseDia(disponibilidadHoraria.diaSemana);
     const idDisponilidad = encontrarDisponibilidad(disponibilidadHoraria);
@@ -56,15 +66,6 @@ export class Medico {
     return this.disponibilidades.some(
       (disponibilidad) => disponibilidad.diaSemana === diaSemana,
     );
-  }
-
-  solapanHorario(dispEx, dispNu) {
-    const inicioEx = convertirAMinutos(dispEx.horaDesde);
-    const finEx = convertirAMinutos(dispEx.horaHasta);
-    const inicioNu = convertirAMinutos(dispNu.horaDesde);
-    const finNu = convertirAMinutos(dispNu.horaHasta);
-
-    return inicioEx < finNu && finEx > inicioNu;
   }
 
   tieneId(idMedico) {
