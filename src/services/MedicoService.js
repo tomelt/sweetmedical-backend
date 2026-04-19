@@ -9,59 +9,70 @@ export class MedicoService {
 
   //Post
   createHorarioDisponible(medicoId, nuevoHorario) {
-    const result = horarioSchema.safeParse(nuevoHorario)
+    const result = horarioSchema.safeParse(nuevoHorario);
 
     if (result.error) {
       throw new Error("Horario inválido");
     }
-    console.log(result.data)
+    console.log(result.data);
     const { diaSemana, horaDesde, horaHasta } = result.data;
 
     const disponibilidad = new DisponibilidadHoraria(
       diaSemana,
       horaDesde,
-      horaHasta
+      horaHasta,
     );
 
-    return this.medicoRepository
-      .findMedicoById(medicoId)
-      .then(medico => {
-        if (!medico) throw new Error("El medico no existe");
+    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      if (!medico) throw new Error("El medico no existe");
 
-        medico.agregarDisponibilidad(disponibilidad)
+      medico.agregarDisponibilidad(disponibilidad);
 
-        //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
+      //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
 
-        return disponibilidad
-      })
-
+      return disponibilidad;
+    });
   }
 
   //Put
-  updateDisponibilidadHoraria(params, body) {
-    const id = this.validarIdMedico(params.id);
-    const disponibilidadHorariaActualizada = new DisponibilidadHoraria(
-      params.diaSemana,
-      body.horarioDesde,
-      body.horarioHasta,
+  updateDisponibilidadHoraria(
+    medicoId,
+    condicionDiaSemana,
+    horarioActualizado,
+  ) {
+    this.validarIdMedico(medicoId);
+
+    const disponibilidad = new DisponibilidadHoraria(
+      condicionDiaSemana,
+      horarioActualizado.horaDesde,
+      horarioActualizado.horaHasta,
     );
 
-    return this.medicoRepository.updateDisponibilidadHoraria(
-      id,
-      disponibilidadHorariaActualizada,
-    );
+    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      medico.cambiarHorario(condicionDiaSemana, disponibilidad);
+    });
   }
 
   validarIdMedico(idMedico) {
-    if (this.medicoRepository.existeId(idMedico)) {
+    if (!this.medicoRepository.existeId(idMedico)) {
       throw new Error("Id invalido");
     }
-    return idMedico;
   }
 
   //Delete
-  deleteHorarioDisponible(medicoId, horario) {
-    return null;
+  deleteHorarioDisponible(medicoId, disponibilidadHoraria) {
+    this.existeId(medicoId);
+    this.medicoRepository.existeDisponibilidad(disponibilidadHoraria);
+
+    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      medico.eliminarDisponibilidad(disponibilidadHoraria);
+    });
+  }
+
+  existeDisponibilidad(disponibilidadHoraria) {
+    if (!this.medicoRepository.existeDisponibilidad(disponibilidadHoraria)) {
+      throw new Error("Disponibilidad horaria inexistente");
+    }
   }
 
   //Get

@@ -35,7 +35,7 @@ export class Medico {
     this.disponibilidades.push(nuevaDisponibilidad);
   }
 
-   solapanHorario(dispEx, dispNu) {
+  solapanHorario(dispEx, dispNu) {
     const inicioEx = convertirAMinutos(dispEx.horaDesde);
     const finEx = convertirAMinutos(dispEx.horaHasta);
     const inicioNu = convertirAMinutos(dispNu.horaDesde);
@@ -44,31 +44,43 @@ export class Medico {
     return inicioEx < finNu && finEx > inicioNu;
   }
   //---------------------------------------------------------------------------------------------------
-  
-  cambiarHorario(disponibilidadHoraria) {
-    this.trabajoEseDia(disponibilidadHoraria.diaSemana);
-    const idDisponilidad = encontrarDisponibilidad(disponibilidadHoraria);
-    this.disponibilidades[idDisponilidad].modificarHorario(
+
+  cambiarHorario(diaSemana, disponibilidadHoraria) {
+    const idDisponibilidad = this.encontrarDisponibilidad(diaSemana);
+    this.disponibilidades[idDisponibilidad].cambiarHorario(
       disponibilidadHoraria.horaDesde,
       disponibilidadHoraria.horaHasta,
     );
   }
 
-  encontrarDisponibilidad(disponibilidadHoraria) {
+  tienelaDisponibilidad(disponibilidadHoraria) {
+    return !(
+      this.encontrarDisponibilidad(disponibilidadHoraria.diaSemana) === -1
+    );
+  }
+
+  encontrarDisponibilidad(diaSemana) {
     const id = this.disponibilidades.findIndex(
-      (disponibilidad) =>
-        disponibilidad.diaSemana === disponibilidadHoraria.diaSemana,
+      (disponibilidad) => disponibilidad.diaSemana === diaSemana,
     );
     return id;
   }
 
-  trabajoEseDia(diaSemana) {
+  tieneId(idMedico) {
+    return this.id == idMedico;
+  }
+
+  tienelaDisponibilidad(disponibilidadHoraria) {
     return this.disponibilidades.some(
-      (disponibilidad) => disponibilidad.diaSemana === diaSemana,
+      (disponibilidad) =>
+        disponibilidad.diaSemana === disponibilidadHoraria.diaSemana,
     );
   }
 
-  tieneId(idMedico) {
-    return this.id == idMedico;
+  eliminarDisponibilidad(disponibilidadHoraria) {
+    const idDisponibilidad = this.encontrarDisponibilidad(
+      disponibilidadHoraria.diaSemana,
+    );
+    this.disponibilidades.splice(idDisponibilidad, 1);
   }
 }

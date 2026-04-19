@@ -6,25 +6,18 @@ export class MedicoRepository {
   findMedicoById(medicoId) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        resolve(this.medicos.find((medico) => medico.id === medicoId))
-      })
-    })
+        resolve(this.medicos.find((medico) => medico.id === medicoId));
+      });
+    });
   }
 
-  findDisponibilidadHorariaByMedicoId(medicoId) {
-    return null;
-  }
-
-  saveDisponibilidadHoraria(medicoId, nuevaDisponibilidadHoraria) {
-    return nuevaDisponibilidadHoraria;
+  existeDisponibilidad(disponibilidadHoraria) {
+    return this.medicos.some((medico) =>
+      medico.tienelaDisponibilidad(disponibilidadHoraria),
+    );
   }
 
   deleteDisponibilidad(medicoId, disponibilidadId) {
-    return null;
-  }
-
-  //Implemento el put
-  updateDisponibilidadHoraria(idMedico, disponibilidadHoraria) {
     return null;
   }
 
