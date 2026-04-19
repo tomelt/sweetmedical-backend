@@ -21,8 +21,7 @@ export class medicoRepository {
 
   //Implemento el put
   updateDisponibilidadHoraria(idMedico, disponibilidadHoraria) {
-    medicos[idMedico].cambiarHorario(disponibilidadHoraria);
-    return disponibilidadHoraria;
+    return null;
   }
 
   existeId(idMedico) {

@@ -3,7 +3,7 @@ import DisponibilidadHoraria from "../models/DisponibilidadHoraria.js";
 import diaSemana from "../models/DiaSemana.js";
 
 export class MedicoService {
-  constructor(medicoRepository = new MedicoRepository()) {
+  constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
   }
 
@@ -34,13 +34,13 @@ export class MedicoService {
     return idMedico;
   }
 
-  //Get
-  getHorariosDisponiblesByCode(medicoId) {
+  //Delete
+  deleteHorarioDisponible(medicoId, horario) {
     return null;
   }
 
-  //Delete
-  deleteHorarioDisponible(medicoId, horario) {
+  //Get
+  getHorariosDisponiblesByCode(medicoId) {
     return null;
   }
 }

@@ -1,5 +1,5 @@
 import * as z from "zod";
-import diaSemana from "../../models/DiaSemana";
+import diaSemana from "../models/DiaSemana";
 
 export const paramsSchema = z.object({
   id: z.corse.number().positive().int(),
