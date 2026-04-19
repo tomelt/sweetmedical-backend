@@ -1,5 +1,5 @@
 import convertirAMinutos from "../utils/utils.js";
-
+import { DisponibilidadAlreadyExistsError } from "../errors/MedicoErrores.js";
 export class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
     this.id = id;
@@ -30,7 +30,7 @@ export class Medico {
       .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana) //deberia hacerlo internamente la disponibilidad con un metodo?
       .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
 
-    if (noDisponible) throw new Error("Ese horario ya esta ocupado");
+    if (noDisponible) throw new DisponibilidadAlreadyExistsError()
 
     this.disponibilidades.push(nuevaDisponibilidad);
   }

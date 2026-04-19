@@ -1,5 +1,5 @@
 import convertirAMinutos from "../utils/utils.js";
-
+import { InvalidTimeError } from "../errors/MedicoErrores.js";
 export class DisponibilidadHoraria {
   constructor(diaSemana, horaDesde, horaHasta) {
     this.diaSemana = diaSemana;
@@ -10,11 +10,10 @@ export class DisponibilidadHoraria {
   }
 
   validarHorario() {
-    const minutosValidos = 23 * 60 + 59;
     const desde = convertirAMinutos(this.horaDesde);
     const hasta = convertirAMinutos(this.horaHasta);
 
-    if (desde >= hasta) throw new Error("Horario inválido");
+    if (desde >= hasta) throw new InvalidTimeError() 
   }
 
   modificarHorario(nuevoHorarioDesde, nuevoHorarioHasta) {

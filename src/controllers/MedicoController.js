@@ -15,8 +15,7 @@ export class MedicoController {
   createHorarioDisponible(req, res) {
     return this.medicoService
       .createHorarioDisponible(req.params.id, req.body)
-      .then((disp) => res.status(201).json(disp))
-      .catch((err) => res.status(400).json({ error: err.message }));
+      .then((disp) => res.status(201).json(disp));
   }
 
   //Get
