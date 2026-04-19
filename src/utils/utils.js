@@ -1,5 +1,6 @@
-// Se usa en medico y disponibilidadHoraria
-// Convirte un horario formato "hh:mm" a minutos
+import { InvalidTimeError } from "../errors/MedicoErrores.js"
+
+// Medico - Disponibilidad Horaria: Convirte un horario formato "hh:mm" a minutos
 export default function convertirAMinutos(sHorario){
     const [hora, minutos] = sHorario.split(":").map(t => Number(t))
       
@@ -7,7 +8,7 @@ export default function convertirAMinutos(sHorario){
     const condicionMinutos = m => m <= 59 && m >= 0
     
     if(!condicionHora(hora) || !condicionMinutos(minutos)) 
-        throw new Error("Horario inválido")
+        throw new InvalidTimeError()
       
     return hora * 60 + minutos
 }
