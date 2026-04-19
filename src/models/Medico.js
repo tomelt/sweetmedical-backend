@@ -1,5 +1,6 @@
 import convertirAMinutos from "../utils/disponibilidadesUtils";
-class Medico {
+
+export class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
     this.id = id;
     this.usuario = usuario;
@@ -24,23 +25,49 @@ class Medico {
   }
 
   // nuevo
-  agregarDisponibilidad(nuevaDisponibilidad){ 
+  agregarDisponibilidad(nuevaDisponibilidad) {
     const noDisponible = this.disponibilidades
-    .filter(d => d.diaSemana === nuevaDisponibilidad.diaSemana)
-    .some(d => this.solapanHorario(d, nuevaDisponibilidad))
-    
-    if(noDisponible ) throw new Error("Ese horario ya esta ocupado")
+      .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana) //deberia hacerlo internamente la disponibilidad con un metodo?
+      .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
 
-    this.disponibilidades.push(nuevaDisponibilidad)
+    if (noDisponible) throw new Error("Ese horario ya esta ocupado");
+
+    this.disponibilidades.push(nuevaDisponibilidad);
   }
 
-  solapanHorario(dispEx,dispNu ){
-    const inicioEx = convertirAMinutos(dispEx.horaDesde)
-    const finEx = convertirAMinutos(dispEx.horaHasta)
-    const inicioNu = convertirAMinutos(dispNu.horaDesde)
-    const finNu = convertirAMinutos(dispNu.horaHasta)
-    
-    return inicioEx < finNu && finEx > inicioNu
+  cambiarHorario(disponibilidadHoraria) {
+    this.trabajoEseDia(disponibilidadHoraria.diaSemana);
+    const idDisponilidad = encontrarDisponibilidad(disponibilidadHoraria);
+    this.disponibilidades[idDisponilidad].modificarHorario(
+      disponibilidadHoraria.horaDesde,
+      disponibilidadHoraria.horaHasta,
+    );
   }
 
+  encontrarDisponibilidad(disponibilidadHoraria) {
+    const id = this.disponibilidades.findIndex(
+      (disponibilidad) =>
+        disponibilidad.diaSemana === disponibilidadHoraria.diaSemana,
+    );
+    return id;
+  }
+
+  trabajoEseDia(diaSemana) {
+    return this.disponibilidades.some(
+      (disponibilidad) => disponibilidad.diaSemana === diaSemana,
+    );
+  }
+
+  solapanHorario(dispEx, dispNu) {
+    const inicioEx = convertirAMinutos(dispEx.horaDesde);
+    const finEx = convertirAMinutos(dispEx.horaHasta);
+    const inicioNu = convertirAMinutos(dispNu.horaDesde);
+    const finNu = convertirAMinutos(dispNu.horaHasta);
+
+    return inicioEx < finNu && finEx > inicioNu;
+  }
+
+  tieneId(idMedico) {
+    return this.id == idMedico;
+  }
 }

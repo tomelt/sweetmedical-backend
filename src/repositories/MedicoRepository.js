@@ -1,4 +1,4 @@
-class medicoRepository {
+export class medicoRepository {
   constructor() {
     this.medicos = [];
   }
@@ -17,5 +17,15 @@ class medicoRepository {
 
   deleteDisponibilidad(medicoId, disponibilidadId) {
     return null;
+  }
+
+  //Implemento el put
+  updateDisponibilidadHoraria(idMedico, disponibilidadHoraria) {
+    medicos[idMedico].cambiarHorario(disponibilidadHoraria);
+    return disponibilidadHoraria;
+  }
+
+  existeId(idMedico) {
+    return this.medicos.some((medico) => medico.tieneId(idMedico));
   }
 }

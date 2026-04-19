@@ -1,15 +1,37 @@
 import MedicoRepository from "../repositories/MedicoRepository.js";
+import DisponibilidadHoraria from "../models/DisponibilidadHoraria.js";
+import diaSemana from "../models/DiaSemana.js";
 
 export class MedicoService {
   constructor(medicoRepository = new MedicoRepository()) {
     this.medicoRepository = medicoRepository;
   }
 
-  //Aca por ejemplo deberia llegarme el id del medico en las validaciones
-
   //Post
   createHorarioDisponible(medicoId, nuevoHorario) {
     return null;
+  }
+
+  //Put
+  updateDisponibilidadHoraria(params, body) {
+    const id = this.validarIdMedico(params.id);
+    const disponibilidadHorariaActualizada = new DisponibilidadHoraria(
+      params.diaSemana,
+      body.horarioDesde,
+      body.horarioHasta,
+    );
+
+    return this.medicoRepository.updateDisponibilidadHoraria(
+      id,
+      disponibilidadHorariaActualizada,
+    );
+  }
+
+  validarIdMedico(idMedico) {
+    if (this.medicoRepository.existeId(idMedico)) {
+      throw new Error("Id invalido");
+    }
+    return idMedico;
   }
 
   //Get
@@ -17,17 +39,8 @@ export class MedicoService {
     return null;
   }
 
-  //Put
-  updateHorarioDisponible(medicoId, horario) {
-    return null;
-  }
-
   //Delete
   deleteHorarioDisponible(medicoId, horario) {
-    return null;
-  }
-
-  estaDisponible(medicoId, fechaHora) {
     return null;
   }
 }

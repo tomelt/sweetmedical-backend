@@ -1,7 +1,7 @@
-const EstadoTurno = Object.freeze({
-   DISPONIBLE: "Disponible",
-   RESERVADO: "Reservado",
-   CONFIRMADO: "Confirmado",
-   CANCELADO: "Cancelado",
-   REALIZADO: "Realizado"
-})
+export const EstadoTurno = Object.freeze({
+  DISPONIBLE: "Disponible",
+  RESERVADO: "Reservado",
+  CONFIRMADO: "Confirmado",
+  CANCELADO: "Cancelado",
+  REALIZADO: "Realizado",
+});

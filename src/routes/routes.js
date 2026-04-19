@@ -3,6 +3,6 @@ import disponibilidadesRoutes from "./disponibilidadesRoutes.js";
 
 const router = express.Router();
 
-router.use("/medicos", disponibilidadesRoutes);
+router.use("/medicos/:id/disponibilidades", disponibilidadesRoutes);
 
 export default router;
