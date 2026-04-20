@@ -37,18 +37,15 @@ export class MedicoService {
     });
   }
 
-  verificarMedico(unMedico, medicoId) {
-    if (!unMedico) {
-      throw new MedicoNotFound(medicoId);
-    }
-  }
-
   //Put
   updateDisponibilidadHoraria(medicoId, idDisponibilidad, horarioActualizado) {
     const { horaDesde, horaHasta } = horarioActualizado;
+    const disponibilidadId = parseInt(idDisponibilidad);
+
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
-      medico.cambiarHorario(idDisponibilidad, horaDesde, horaHasta);
+      this.verificarDisponibilidad(disponibilidadId);
+      medico.cambiarHorario(disponibilidadId, horaDesde, horaHasta);
 
       return horarioActualizado;
     });
@@ -56,36 +53,41 @@ export class MedicoService {
 
   //Delete
   deleteHorarioDisponible(medicoId, idDisponibilidad) {
+    const disponibilidadId = parseInt(idDisponibilidad);
+
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
-      this.verificarExistenciaDisponibilidad(medicoId, idDisponibilidad);
-      medico.eliminarDisponibilidad(idDisponibilidad);
-    });
-  }
+      this.verificarDisponibilidad(disponibilidadId);
 
-  verificarExistenciaDisponibilidad(medicoId, idDisponibilidad) {
-    const disponibilidad = this.medicoRepository.existeDisponibilidad(
-      medicoId,
-      idDisponibilidad,
-    );
-    if (disponibilidad) {
-      throw new DisponibilidadNotFound(idDisponibilidad);
-    }
+      medico.eliminarDisponibilidad(disponibilidadId);
+    });
   }
 
   //Get
   getHorariosDisponibles(medicoId, diaSemana) {
-    return this.medicoRepository.findMedicoById(medicoId)
-    .then((medico) => {
-      this.verificarMedico(medico, medicoId)
+    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      this.verificarMedico(medico, medicoId);
 
-      let disponibilidades = medico.disponibilidades
+      let disponibilidades = medico.disponibilidades;
 
       if (diaSemana) {
-        disponibilidades = disponibilidades
-        .filter(( d )=> d.diaSemana === diaSemana)
+        disponibilidades = disponibilidades.filter(
+          (d) => d.diaSemana === diaSemana,
+        );
       }
-      return disponibilidades
-    })
+      return disponibilidades;
+    });
+  }
+
+  verificarMedico(unMedico, medicoId) {
+    if (!unMedico) {
+      throw new MedicoNotFound(medicoId);
+    }
+  }
+
+  verificarDisponibilidad(idDisponibilidad) {
+    if (!this.medicoRepository.existeDisponibilidad(idDisponibilidad)) {
+      throw new DisponibilidadNotFound(idDisponibilidad);
+    }
   }
 }

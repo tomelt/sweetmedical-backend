@@ -36,33 +36,26 @@ export class Medico {
     return inicioEx < finNu && finEx > inicioNu;
   }
 
+  tieneDisponibilidad(id) {
+    return this.disponibilidades.some(
+      (disponibilidad) => disponibilidad.id === id,
+    );
+  }
+
   cambiarHorario(idDisponibilidad, horaDesde, horaHasta) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
-    console.log(disponibilidad);
-    console.log(horaDesde);
-    console.log(horaHasta);
-    disponibilidad.actulizarHorario(horaDesde, horaHasta);
+    disponibilidad.actualizarHorarios(horaDesde, horaHasta);
+  }
+
+  eliminarDisponibilidad(idDisponibilidad) {
+    const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
+    const index = this.disponibilidades.indexOf(disponibilidad);
+    this.disponibilidades.slice(index, 1);
   }
 
   encontrarDisponibilidad(idDisponibilidad) {
     return this.disponibilidades.find(
-      (disponibilidad) => disponibilidad.id == idDisponibilidad,
-    );
-  }
-
-  tieneId(idMedico) {
-    return this.id === idMedico;
-  }
-
-  eliminarDisponibilidad(disponibilidadId) {
-    const indexDisponibilidad =
-      this.encontrarIndexDisponibilidad(disponibilidadId);
-    this.disponibilidades.splice(indexDisponibilidad, 1);
-  }
-
-  encontrarIndexDisponibilidad(disponibilidadId) {
-    return this.disponibilidades.findIndex(
-      (disponibilidad) => disponibilidad.id === disponibilidadId,
+      (disponibilidad) => disponibilidad.id === idDisponibilidad,
     );
   }
 }

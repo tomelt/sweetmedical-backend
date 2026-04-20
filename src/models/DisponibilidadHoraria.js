@@ -18,23 +18,9 @@ export class DisponibilidadHoraria {
     if (desde >= hasta) throw new InvalidTimeError();
   }
 
-  actulizarHorario(horaDesde, horaHasta) {
+  actualizarHorarios(horaDesde, horaHasta) {
     this.validarHorario(horaDesde, horaHasta);
-
-    this.setHoraDesde(horaDesde);
-
-    this.setHoraHasta(horaHasta);
-  }
-
-  setHoraDesde(nuevoHorarioDesde) {
-    this.horaDesde = nuevoHorarioDesde;
-  }
-
-  setHoraHasta(nuevoHorarioHasta) {
-    this.horaHasta = nuevoHorarioHasta;
-  }
-
-  setIdDisponibilidad(nuevoId) {
-    this.idDisponibilidad = nuevoId;
+    this.horaDesde = horaDesde;
+    this.horaHasta = horaHasta;
   }
 }

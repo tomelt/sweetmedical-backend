@@ -15,13 +15,9 @@ export class MedicoRepository {
     });
   }
 
-  existeDisponibilidad(medicoId, disponibilidadId) {
-    return this.medicos
-      .find((medico) => medico.tieneId(medicoId))
-      .encontrarDisponibilidad(disponibilidadId);
-  }
-
-  deleteDisponibilidad(medicoId, disponibilidadId) {
-    return null;
+  existeDisponibilidad(idDisponibilidad) {
+    return this.medicos.some((medico) =>
+      medico.tieneDisponibilidad(idDisponibilidad),
+    );
   }
 }
