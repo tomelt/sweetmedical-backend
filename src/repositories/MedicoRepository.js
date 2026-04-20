@@ -4,9 +4,6 @@ import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
 export class MedicoRepository {
   constructor() {
     const medico = new Medico("1", "usuario1", "MP1234", "Dr. Pérez", []);
-    medico.agregarDisponibilidad(
-      new DisponibilidadHoraria("LUNES", "08:00", "12:00"),
-    );
     this.medicos = [medico];
   }
 
@@ -18,17 +15,13 @@ export class MedicoRepository {
     });
   }
 
-  existeDisponibilidad(disponibilidadHoraria) {
-    return this.medicos.some((medico) =>
-      medico.tienelaDisponibilidad(disponibilidadHoraria),
-    );
+  existeDisponibilidad(medicoId, disponibilidadId) {
+    return this.medicos
+      .find((medico) => medico.tieneId(medicoId))
+      .encontrarDisponibilidad(disponibilidadId);
   }
 
   deleteDisponibilidad(medicoId, disponibilidadId) {
     return null;
-  }
-
-  existeId(idMedico) {
-    return this.medicos.some((medico) => medico.tieneId(idMedico));
   }
 }

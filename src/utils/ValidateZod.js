@@ -15,7 +15,6 @@ import {
 export class ValidateZod {
   constructor() {}
 
-  //TODO abstraer
   validarIdMedico(idMedico) {
     const resultadoId = paramsSchema.safeParse(idMedico);
     if (!resultadoId.success) {

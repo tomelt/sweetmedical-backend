@@ -2,7 +2,7 @@ export class MedicoError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
-    this.name = this.constructor.name; //Setear dinamicamente el nombre del error
+    this.name = this.constructor.name;
   }
 }
 
@@ -26,7 +26,13 @@ export class InvalidDisponibilidadError extends MedicoError {
 
 export class MedicoNotFound extends MedicoError {
   constructor(id) {
-    super(404, `Id: ${id} inválido`);
+    super(404, `Id médico: ${id} inválido`);
+  }
+}
+
+export class DisponibilidadNotFound extends MedicoError {
+  constructor(id) {
+    super(404, `Id disponibilidad: ${id} inválido`);
   }
 }
 

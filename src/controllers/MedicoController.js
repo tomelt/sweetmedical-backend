@@ -9,48 +9,41 @@ export class MedicoController {
 
   //Post
   createHorarioDisponible(req, res) {
-    validateZod.validarIdMedico(req.params.id);
-    const dataHorario = validateZod.validarDisponibilidad(req.body);
+    const dataDisponibilidad = validateZod.validarDisponibilidad(req.body);
     return this.medicoService
-      .createHorarioDisponible(req.params.id, dataHorario)
+      .createHorarioDisponible(req.params.id, dataDisponibilidad)
       .then((disp) => res.status(201).json(disp));
   }
 
   //Get
   getDisponibilidadHoraria(req, res) {
-    validateZod.validarIdMedico(req.params.id)
+    validateZod.validarIdMedico(req.params.id);
 
-    const diaSemana = req.query.diaSemana
+    const diaSemana = req.query.diaSemana;
 
     if (diaSemana) {
-      validateZod.validarDiaSemana(req.query.diaSemana)
+      validateZod.validarDiaSemana(req.query.diaSemana);
     }
 
     return this.medicoService
-    .getHorariosDisponibles(req.params.id, req.query.diaSemana)
-    .then((disponibilidades) => res.status(200).json(disponibilidades))
+      .getHorariosDisponibles(req.params.id, req.query.diaSemana)
+      .then((disponibilidades) => res.status(200).json(disponibilidades));
   }
-
-
-
 
   updateDisponibilidadHoraria(req, res) {
-    validateZod.validarIdMedico(req.params.id);
-    validateZod.validarDiaSemana(req.query.diaSemana);
-    const dataBody = validateZod.validarHorario(req.body);
-
+    const dataHorario = validateZod.validarHorario(req.body);
     return this.medicoService
-      .updateDisponibilidadHoraria(req.params.id, req.query.diaSemana, dataBody)
+      .updateDisponibilidadHoraria(
+        req.params.id,
+        req.params.idDisponibilidad,
+        dataHorario,
+      )
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
-  //Delete
   deleteDisponibilidadHoraria(req, res) {
-    validateZod.validarIdMedico(req.params.id);
-    const dataHorario = validateZod.validarDisponibilidad(req.body);
-
     return this.medicoService
-      .deleteHorarioDisponible(dataId.id, dataHorario)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
+      .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
+      .then((disponibilidad) => res.status(204).json({}));
   }
 }

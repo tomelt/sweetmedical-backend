@@ -10,19 +10,15 @@ const semana = [
   "DOMINGO",
 ];
 
-//Si rompe es por el id
 export const paramsSchema = z.string();
 
 export const querySchema = z.enum(semana);
 
-//Deberia llamarse horarioSchema
 export const horarioSchema = z.object({
   horaDesde: z.iso.time({ precision: -1 }),
   horaHasta: z.iso.time({ precision: -1 }),
 });
 
-//Create
-//No deberia llamarse disponibilidadSchema
 export const disponibilidadSchema = z.object({
   diaSemana: z.enum(semana),
   horaDesde: z.iso.time({ precision: -1 }),
