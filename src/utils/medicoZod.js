@@ -11,9 +11,8 @@ const semana = [
 ];
 
 //Si rompe es por el id
-export const paramsSchema = z.object({
-  id: z.coerse.number().positive().int(),
-});
+export const paramsSchema = z.string();
+  
 
 export const querySchema = z.object({
   diaSemana: z.enum(semana),

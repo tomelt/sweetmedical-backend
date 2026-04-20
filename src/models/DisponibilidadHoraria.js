@@ -2,11 +2,12 @@ import convertirAMinutos from "../utils/utils.js";
 import { InvalidTimeError } from "../errors/MedicoErrores.js";
 
 export class DisponibilidadHoraria {
-  constructor(diaSemana, horaDesde, horaHasta) {
+  constructor(diaSemana, horaDesde, horaHasta, id) {
     this.diaSemana = diaSemana;
     this.horaDesde = horaDesde;
     this.horaHasta = horaHasta;
-
+    this.id = id;
+    
     this.validarHorario();
   }
 

@@ -7,25 +7,19 @@ import { InvalidTimeError, MedicoNotFound } from "../errors/MedicoErrores.js";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
+    this.nextIdDisponibilidad = 1;
   }
 
   //Post
   createHorarioDisponible(medicoId, nuevoHorario) {
-    /*
-    const result = horarioSchema.safeParse(nuevoHorario);
-
-    if (!result.success) {
-      throw new InvalidTimeError();
-    }
-    */
-    //VER LA DESCONTRUCCION DE HORARIO
-    console.log(nuevoHorario);
     const { diaSemana, horaDesde, horaHasta } = nuevoHorario;
-
+    const id= this.nextIdDisponibilidad++;
+    
     const disponibilidad = new DisponibilidadHoraria(
       diaSemana,
       horaDesde,
       horaHasta,
+      id
     );
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
