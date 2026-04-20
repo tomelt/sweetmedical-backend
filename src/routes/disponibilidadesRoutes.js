@@ -7,7 +7,7 @@ const router = express.Router();
 
 router
   .route("/:id/disponibilidades")
-  .get((req, res) => medicoController.getHorariosDisponibles(req, res))
+  .get((req, res) => medicoController.getDisponibilidadHoraria(req, res))
   .post((req, res) => medicoController.createHorarioDisponible(req, res));
 
 router

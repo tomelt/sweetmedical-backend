@@ -75,7 +75,11 @@ export class MedicoService {
   }
 
   //Get
-  getHorariosDisponiblesByCode(medicoId) {
-    return null;
+  getHorariosDisponibles(medicoId) {
+    return this.medicoRepository.findMedicoById(medicoId)
+    .then((medico) => {
+      this.verificarMedico(medico, medicoId)
+      return medico.disponibilidades
+    })
   }
 }

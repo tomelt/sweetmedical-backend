@@ -1,4 +1,5 @@
 import { MedicoService } from "../services/MedicoService.js";
+import { disponibilidadSchema } from "../utils/medicoZod.js";
 import validateZod from "../utils/ValidateZod.js";
 
 export class MedicoController {
@@ -16,9 +17,16 @@ export class MedicoController {
   }
 
   //Get
-  getDisponibilidadHorariaByCode(req, res) {
-    return null;
+  getDisponibilidadHoraria(req, res) {
+    validateZod.validarIdMedico(req.params.id)
+
+    return this.medicoService
+    .getHorariosDisponibles(req.params.id)
+    .then((disponibilidades) => res.status(200).json(disponibilidades))
   }
+
+
+
 
   updateDisponibilidadHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id);
