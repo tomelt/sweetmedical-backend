@@ -3,6 +3,7 @@ import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.js";
 import { DiaSemana } from "../models/DiaSemana.js";
 import { horarioSchema } from "../utils/medicoZod.js";
 import { InvalidTimeError, MedicoNotFound } from "../errors/MedicoErrores.js";
+
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
@@ -10,13 +11,16 @@ export class MedicoService {
 
   //Post
   createHorarioDisponible(medicoId, nuevoHorario) {
+    /*
     const result = horarioSchema.safeParse(nuevoHorario);
 
     if (!result.success) {
       throw new InvalidTimeError();
     }
-    console.log(result.data);
-    const { diaSemana, horaDesde, horaHasta } = result.data;
+    */
+    //VER LA DESCONTRUCCION DE HORARIO
+    console.log(nuevoHorario);
+    const { diaSemana, horaDesde, horaHasta } = nuevoHorario;
 
     const disponibilidad = new DisponibilidadHoraria(
       diaSemana,
@@ -25,7 +29,7 @@ export class MedicoService {
     );
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-      if (!medico) throw new MedicoNotFound(medicoId);
+      this.verificarMedico(medico, medicoId);
 
       medico.agregarDisponibilidad(disponibilidad);
 
@@ -35,14 +39,18 @@ export class MedicoService {
     });
   }
 
+  verificarMedico(unMedico, medicoId) {
+    if (!unMedico) {
+      throw new MedicoNotFound(medicoId);
+    }
+  }
+
   //Put
   updateDisponibilidadHoraria(
     medicoId,
     condicionDiaSemana,
     horarioActualizado,
   ) {
-    this.validarIdMedico(medicoId);
-
     const disponibilidad = new DisponibilidadHoraria(
       condicionDiaSemana,
       horarioActualizado.horaDesde,
@@ -50,22 +58,17 @@ export class MedicoService {
     );
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      verificarMedico(medico, medicoId);
       medico.cambiarHorario(condicionDiaSemana, disponibilidad);
     });
   }
 
-  validarIdMedico(idMedico) {
-    if (!this.medicoRepository.existeId(idMedico)) {
-      throw new Error("Id invalido");
-    }
-  }
-
   //Delete
   deleteHorarioDisponible(medicoId, disponibilidadHoraria) {
-    this.existeId(medicoId);
     this.medicoRepository.existeDisponibilidad(disponibilidadHoraria);
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+      verificarMedico(medico, medicoId);
       medico.eliminarDisponibilidad(disponibilidadHoraria);
     });
   }

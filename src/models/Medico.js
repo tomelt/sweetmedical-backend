@@ -30,7 +30,7 @@ export class Medico {
       .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana) //deberia hacerlo internamente la disponibilidad con un metodo?
       .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
 
-    if (noDisponible) throw new DisponibilidadAlreadyExistsError()
+    if (noDisponible) throw new DisponibilidadAlreadyExistsError();
 
     this.disponibilidades.push(nuevaDisponibilidad);
   }
@@ -50,12 +50,6 @@ export class Medico {
     this.disponibilidades[idDisponibilidad].cambiarHorario(
       disponibilidadHoraria.horaDesde,
       disponibilidadHoraria.horaHasta,
-    );
-  }
-
-  tienelaDisponibilidad(disponibilidadHoraria) {
-    return !(
-      this.encontrarDisponibilidad(disponibilidadHoraria.diaSemana) === -1
     );
   }
 
