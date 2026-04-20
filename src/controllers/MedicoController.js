@@ -20,8 +20,14 @@ export class MedicoController {
   getDisponibilidadHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id)
 
+    const diaSemana = req.query.diaSemana
+
+    if (diaSemana) {
+      validateZod.validarDiaSemana(req.query.diaSemana)
+    }
+
     return this.medicoService
-    .getHorariosDisponibles(req.params.id)
+    .getHorariosDisponibles(req.params.id, req.query.diaSemana)
     .then((disponibilidades) => res.status(200).json(disponibilidades))
   }
 

@@ -75,11 +75,18 @@ export class MedicoService {
   }
 
   //Get
-  getHorariosDisponibles(medicoId) {
+  getHorariosDisponibles(medicoId, diaSemana) {
     return this.medicoRepository.findMedicoById(medicoId)
     .then((medico) => {
       this.verificarMedico(medico, medicoId)
-      return medico.disponibilidades
+
+      let disponibilidades = medico.disponibilidades
+
+      if (diaSemana) {
+        disponibilidades = disponibilidades
+        .filter(( d )=> d.diaSemana === diaSemana)
+      }
+      return disponibilidades
     })
   }
 }
