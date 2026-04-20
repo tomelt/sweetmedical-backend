@@ -7,7 +7,7 @@ export class DisponibilidadHoraria {
     this.horaDesde = horaDesde;
     this.horaHasta = horaHasta;
     this.id = id;
-    
+
     this.validarHorario();
   }
 
@@ -29,5 +29,9 @@ export class DisponibilidadHoraria {
 
   setHoraHasta(nuevoHorarioHasta) {
     this.horaHasta = nuevoHorarioHasta;
+  }
+
+  setIdDisponibilidad(nuevoId) {
+    this.idDisponibilidad = nuevoId;
   }
 }

@@ -8,8 +8,11 @@ const router = express.Router();
 router
   .route("/:id/disponibilidades")
   .get((req, res) => medicoController.getHorariosDisponibles(req, res))
-  .post((req, res) => medicoController.createHorarioDisponible(req, res))
+  .post((req, res) => medicoController.createHorarioDisponible(req, res));
+
+router
+  .route("/:id/disponibilidades/:idDisponibilidad")
   .put((req, res) => medicoController.updateDisponibilidadHoraria(req, res))
-  .delete((req, res) => medicoController.deleteHorarioDisponible(req, res));
+  .delete((req, res) => medicoController.deleteDisponibilidadHoraria(req, res));
 
 export default router;

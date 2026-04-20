@@ -1,6 +1,13 @@
+import { Medico } from "../models/Medico.js";
+import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
+
 export class MedicoRepository {
   constructor() {
-    this.medicos = [];
+    const medico = new Medico("1", "usuario1", "MP1234", "Dr. Pérez", []);
+    medico.agregarDisponibilidad(
+      new DisponibilidadHoraria("LUNES", "08:00", "12:00"),
+    );
+    this.medicos = [medico];
   }
 
   findMedicoById(medicoId) {

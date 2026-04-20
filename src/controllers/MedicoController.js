@@ -22,7 +22,7 @@ export class MedicoController {
 
   updateDisponibilidadHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id);
-    validateZod.validarCondicionDiaSemana(req.query.diaSemana);
+    validateZod.validarDiaSemana(req.query.diaSemana);
     const dataBody = validateZod.validarHorario(req.body);
 
     return this.medicoService

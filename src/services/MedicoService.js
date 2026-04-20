@@ -1,5 +1,5 @@
 import { MedicoRepository } from "../repositories/MedicoRepository.js";
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.js";
+import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
 import { DiaSemana } from "../models/DiaSemana.js";
 import { horarioSchema } from "../utils/medicoZod.js";
 import { InvalidTimeError, MedicoNotFound } from "../errors/MedicoErrores.js";
@@ -52,8 +52,9 @@ export class MedicoService {
     );
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-      verificarMedico(medico, medicoId);
+      this.verificarMedico(medico, medicoId);
       medico.cambiarHorario(condicionDiaSemana, disponibilidad);
+      return disponibilidad;
     });
   }
 
@@ -69,7 +70,7 @@ export class MedicoService {
 
   existeDisponibilidad(disponibilidadHoraria) {
     if (!this.medicoRepository.existeDisponibilidad(disponibilidadHoraria)) {
-      throw new Error("Disponibilidad horaria inexistente");
+      throw new InvalidDisponibilidadError(disponibilidadHoraria);
     }
   }
 

@@ -12,18 +12,6 @@ export class Medico {
     this.disponibilidades = [];
   }
 
-  agregarSede(nuevaSede) {
-    this.sedes.push(nuevaSede);
-  }
-
-  agregarPractica(nuevaPractica) {
-    this.sedes.push(nuevaPractica);
-  }
-
-  agregarEspecialidad(nuevaEspecialidad) {
-    this.especialidades.push(this.nuevaEspecialidad);
-  }
-
   //VICKY: NO TOCAR O ME VA A ROMPER TODO EL POST!!! -------------------------------------------
   agregarDisponibilidad(nuevaDisponibilidad) {
     const noDisponible = this.disponibilidades
@@ -47,7 +35,7 @@ export class Medico {
 
   cambiarHorario(diaSemana, disponibilidadHoraria) {
     const idDisponibilidad = this.encontrarDisponibilidad(diaSemana);
-    this.disponibilidades[idDisponibilidad].cambiarHorario(
+    this.disponibilidades[idDisponibilidad].modificarHorario(
       disponibilidadHoraria.horaDesde,
       disponibilidadHoraria.horaHasta,
     );
@@ -61,7 +49,7 @@ export class Medico {
   }
 
   tieneId(idMedico) {
-    return this.id == idMedico;
+    return this.id === idMedico;
   }
 
   tienelaDisponibilidad(disponibilidadHoraria) {

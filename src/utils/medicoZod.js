@@ -12,16 +12,13 @@ const semana = [
 
 //Si rompe es por el id
 export const paramsSchema = z.string();
-  
 
-export const querySchema = z.object({
-  diaSemana: z.enum(semana),
-});
+export const querySchema = z.enum(semana);
 
 //Deberia llamarse horarioSchema
 export const horarioSchema = z.object({
-  horarioDesde: z.iso.time({ precision: -1 }),
-  horarioHasta: z.iso.time({ precision: -1 }),
+  horaDesde: z.iso.time({ precision: -1 }),
+  horaHasta: z.iso.time({ precision: -1 }),
 });
 
 //Create
