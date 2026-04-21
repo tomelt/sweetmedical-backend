@@ -17,13 +17,8 @@ export class Medico {
     this.disponibilidades = [];
   }
 
-  //En esta no me importa la sede (creo)
   agregarDisponibilidad(nuevaDisponibilidad) {
-    const noDisponible = this.disponibilidades
-      .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana)
-      .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
-
-    if (noDisponible) throw new DisponibilidadAlreadyExistsError();
+    this.validarHorarios(nuevaDisponibilidad)
 
     this.disponibilidades.push(nuevaDisponibilidad);
   }
@@ -70,3 +65,4 @@ export class Medico {
     if (noDisponible) throw new DisponibilidadAlreadyExistsError();
   }
 }
+
