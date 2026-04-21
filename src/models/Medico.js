@@ -45,13 +45,15 @@ export class Medico {
 
   cambiarHorario(idDisponibilidad, horaDesde, horaHasta) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
+    if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
     disponibilidad.actualizarHorarios(horaDesde, horaHasta);
   }
 
   eliminarDisponibilidad(idDisponibilidad) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
+    if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
     const index = this.disponibilidades.indexOf(disponibilidad);
-    this.disponibilidades.slice(index, 1);
+    this.disponibilidades.splice(index, 1);
   }
 
   encontrarDisponibilidad(idDisponibilidad) {
