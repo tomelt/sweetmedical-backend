@@ -20,9 +20,11 @@ export class DisponibilidadHoraria {
     if (desde >= hasta) throw new InvalidTimeError();
   }
 
-  actualizarHorarios(horaDesde, horaHasta) {
+  actualizar({ diaSemana, horaDesde, horaHasta, sede }) {
     this.validarHorario(horaDesde, horaHasta);
     this.horaDesde = horaDesde;
     this.horaHasta = horaHasta;
+    this.diaSemana = diaSemana;
+    this.sede = sede;
   }
 }

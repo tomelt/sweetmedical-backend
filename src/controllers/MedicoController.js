@@ -32,9 +32,8 @@ export class MedicoController {
   }
 
   //Update
-  //le afecta sede???
   updateDisponibilidadHoraria(req, res) {
-    const dataHorario = validateZod.validarHorario(req.body);
+    const dataHorario = validateZod.validarDisponibilidad(req.body);
     return this.medicoService
       .updateDisponibilidadHoraria(
         req.params.id,
@@ -45,9 +44,8 @@ export class MedicoController {
   }
 
   //Delete
-  //NO estaria borrando de la lista de disponibilidad del medico
-  //no le afecta sede
   deleteDisponibilidadHoraria(req, res) {
+    validateZod.validarDisponibilidad(req.body);
     return this.medicoService
       .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
       .then((disponibilidad) => res.status(204).json({}));

@@ -43,10 +43,10 @@ export class Medico {
     );
   }
 
-  cambiarHorario(idDisponibilidad, horaDesde, horaHasta) {
+  actualizarDisponibilidad(idDisponibilidad, disponibilidadActualizado) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
-    disponibilidad.actualizarHorarios(horaDesde, horaHasta);
+    disponibilidad.actualizar(disponibilidadActualizado);
   }
 
   eliminarDisponibilidad(idDisponibilidad) {

@@ -18,7 +18,7 @@ export class MedicoService {
   createHorarioDisponible(medicoId, dataDisponibilidad) {
     const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
     const nSede = new Sede(sede.id, sede.nombre, sede.direccion);
-    
+
     const disponibilidad = new DisponibilidadHoraria(
       diaSemana,
       horaDesde,
@@ -31,26 +31,31 @@ export class MedicoService {
       this.verificarMedico(medico, medicoId);
 
       medico.agregarDisponibilidad(disponibilidad);
-      
+
       //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
-      
+
       this.nextIdDisponibilidad++;
       return disponibilidad;
     });
-    
   }
 
   //Put
-  updateDisponibilidadHoraria(medicoId, idDisponibilidad, horarioActualizado) {
-    const { horaDesde, horaHasta } = horarioActualizado;
+  updateDisponibilidadHoraria(
+    medicoId,
+    idDisponibilidad,
+    disponibilidadActualizado,
+  ) {
     const disponibilidadId = parseInt(idDisponibilidad);
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
-      medico.cambiarHorario(disponibilidadId, horaDesde, horaHasta);
+      medico.actualizarDisponibilidad(
+        disponibilidadId,
+        disponibilidadActualizado,
+      );
 
-      return horarioActualizado;
+      return disponibilidadActualizado;
     });
   }
 
