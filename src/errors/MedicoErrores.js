@@ -41,3 +41,9 @@ export class DisponibilidadAlreadyExistsError extends MedicoError {
     super(409, "El horario no se encuentra disponible");
   }
 }
+
+export class InvalidId extends MedicoError {
+  constructor(id) {
+    super(400,`Id ${id} inválido` );
+  }
+}

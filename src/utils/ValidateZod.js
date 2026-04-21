@@ -10,6 +10,7 @@ import {
   MedicoNotFound,
   InvalidDisponibilidadError,
   InvalidadDiaDeSemanaError,
+  InvalidId,
 } from "../errors/MedicoErrores.js";
 
 export class ValidateZod {
@@ -18,7 +19,7 @@ export class ValidateZod {
   validarIdMedico(idMedico) {
     const resultadoId = paramsSchema.safeParse(idMedico);
     if (!resultadoId.success) {
-      throw new MedicoNotFound(idMedico);
+      throw new InvalidId(idMedico);
     }
   }
 
@@ -44,6 +45,13 @@ export class ValidateZod {
       throw new InvalidDisponibilidadError(unaDisponibilidad);
     }
     return resultadoDisponibilidad.data;
+  }
+
+  validarIdDisponibilidad(id) {
+    const resultadoId = paramsSchema.safeParse(id);
+    if (!resultadoId.success) {
+      throw new InvalidId(id);
+    }
   }
 }
 

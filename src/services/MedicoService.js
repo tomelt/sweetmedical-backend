@@ -8,6 +8,7 @@ import {
   DisponibilidadNotFound,
 } from "../errors/MedicoErrores.js";
 import { Sede } from "../models/Sede.js";
+import { id } from "zod/v4/locales";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
@@ -15,7 +16,7 @@ export class MedicoService {
   }
 
   //Post
-  createHorarioDisponible(medicoId, dataDisponibilidad) {
+  createDisponibilidadHoraria(medicoId, dataDisponibilidad) {
     const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
     const nSede = new Sede(sede.id, sede.nombre, sede.direccion);
 
@@ -37,6 +38,7 @@ export class MedicoService {
       this.nextIdDisponibilidad++;
       return disponibilidad;
     });
+
   }
 
   //Put
@@ -71,7 +73,7 @@ export class MedicoService {
     });
   }
 
-  //Get
+  //Get Disponibilidades
   getHorariosDisponibles(medicoId, diaSemana) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
@@ -86,7 +88,22 @@ export class MedicoService {
       return disponibilidades;
     });
   }
-
+  //Get Disponibilidad
+  getDisponibilidadHoraria(idMedico, idDisponibilidad) {
+    return this.medicoRepository
+      .findMedicoById(idMedico)
+      .then((medico) => {
+        this.verificarMedico(medico, idMedico);
+      
+        const disponibilidadId = parseInt(idDisponibilidad);
+        const disponibilidad = medico.encontrarDisponibilidad(disponibilidadId);
+      
+        if (!disponibilidad)
+          throw new DisponibilidadNotFound(idDisponibilidad)
+       
+        return disponibilidad
+      })
+  }
   verificarMedico(unMedico, medicoId) {
     if (!unMedico) {
       throw new MedicoNotFound(medicoId);

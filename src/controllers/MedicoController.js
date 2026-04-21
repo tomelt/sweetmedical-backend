@@ -7,17 +7,17 @@ export class MedicoController {
     this.medicoService = medicoService;
   }
 
-  //Post
-  createHorarioDisponible(req, res) {
+  //Post Disponibilidad
+  createDisponibilidadHoraria(req, res) {
     const dataDisponibilidad = validateZod.validarDisponibilidad(req.body);
+    
     return this.medicoService
-      .createHorarioDisponible(req.params.id, dataDisponibilidad)
+      .createDisponibilidadHoraria(req.params.id, dataDisponibilidad)
       .then((disp) => res.status(201).json(disp));
   }
 
-  //Get
-  //creo q no le afecta lo de agregar sede a disponibilidad
-  getDisponibilidadHoraria(req, res) {
+  //Get Disponibilidades
+  getDisponibilidadesHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id);
 
     const diaSemana = req.query.diaSemana;
@@ -31,7 +31,7 @@ export class MedicoController {
       .then((disponibilidades) => res.status(200).json(disponibilidades));
   }
 
-  //Update
+  //Update Disponibilidad
   updateDisponibilidadHoraria(req, res) {
     const dataHorario = validateZod.validarDisponibilidad(req.body);
     return this.medicoService
@@ -43,11 +43,21 @@ export class MedicoController {
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
-  //Delete
+  //Delete Disponibilidad
   deleteDisponibilidadHoraria(req, res) {
     validateZod.validarDisponibilidad(req.body);
     return this.medicoService
       .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
       .then((disponibilidad) => res.status(204).json({}));
+  }
+
+  //Get Disponibilidad
+    getDisponibilidadHoraria(req, res) {
+    validateZod.validarIdMedico(req.params.id);
+    validateZod.validarIdDisponibilidad(req.params.idDisponibilidad);
+
+    return this.medicoService
+      .getDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad)
+      .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 }
