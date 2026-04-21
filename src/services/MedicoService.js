@@ -7,7 +7,7 @@ import {
   MedicoNotFound,
   DisponibilidadNotFound,
 } from "../errors/MedicoErrores.js";
-
+import { Sede } from "../models/Sede.js";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
@@ -16,25 +16,28 @@ export class MedicoService {
 
   //Post
   createHorarioDisponible(medicoId, dataDisponibilidad) {
-    const { diaSemana, horaDesde, horaHasta } = dataDisponibilidad;
-    const id = this.nextIdDisponibilidad++;
-
+    const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
+    const nSede = new Sede(sede.id, sede.nombre, sede.direccion);
+    
     const disponibilidad = new DisponibilidadHoraria(
       diaSemana,
       horaDesde,
       horaHasta,
-      id,
+      nSede,
+      this.nextIdDisponibilidad,
     );
 
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
 
       medico.agregarDisponibilidad(disponibilidad);
-
+      
       //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
-
+      
+      this.nextIdDisponibilidad++;
       return disponibilidad;
     });
+    
   }
 
   //Put

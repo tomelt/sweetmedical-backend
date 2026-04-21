@@ -1,5 +1,5 @@
 import { MedicoService } from "../services/MedicoService.js";
-import { disponibilidadSchema } from "../utils/medicoZod.js";
+import { disponibilidadSchema, sedeSchema } from "../utils/medicoZod.js";
 import validateZod from "../utils/ValidateZod.js";
 
 export class MedicoController {
@@ -16,6 +16,7 @@ export class MedicoController {
   }
 
   //Get
+  //creo q no le afecta lo de agregar sede a disponibilidad
   getDisponibilidadHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id);
 
@@ -31,6 +32,7 @@ export class MedicoController {
   }
 
   //Update
+  //le afecta sede???
   updateDisponibilidadHoraria(req, res) {
     const dataHorario = validateZod.validarHorario(req.body);
     return this.medicoService
@@ -43,6 +45,8 @@ export class MedicoController {
   }
 
   //Delete
+  //NO estaria borrando de la lista de disponibilidad del medico
+  //no le afecta sede
   deleteDisponibilidadHoraria(req, res) {
     return this.medicoService
       .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)

@@ -17,6 +17,7 @@ export class Medico {
     this.disponibilidades = [];
   }
 
+  //En esta no me importa la sede (creo)
   agregarDisponibilidad(nuevaDisponibilidad) {
     const noDisponible = this.disponibilidades
       .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana)
