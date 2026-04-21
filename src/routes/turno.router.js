@@ -1,5 +1,5 @@
 import express from 'express';
-const TurnoController = require('../controllers/turnoController');
+const TurnoController = require('../controllers/turno.controller.js');
 
 const turnoController = TurnoController.instance();
 
