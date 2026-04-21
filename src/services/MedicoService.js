@@ -51,7 +51,7 @@ export class MedicoService {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
-      medico.validarHorarios(disponibilidadActualizado);
+      medico.validarHorarios(disponibilidadActualizado, disponibilidadId);
       medico.actualizarDisponibilidad(
         disponibilidadId,
         disponibilidadActualizado,

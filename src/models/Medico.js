@@ -18,7 +18,11 @@ export class Medico {
   }
 
   agregarDisponibilidad(nuevaDisponibilidad) {
-    this.validarHorarios(nuevaDisponibilidad)
+    const noDisponible = this.disponibilidades
+      .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana)
+      .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
+
+    if (noDisponible) throw new DisponibilidadAlreadyExistsError();
 
     this.disponibilidades.push(nuevaDisponibilidad);
   }
@@ -57,10 +61,10 @@ export class Medico {
     );
   }
 
-  validarHorarios(nuevaDisponibilidad) {
+  validarHorarios(nuevaDisponibilidad, disponibilidadId) {
     const noDisponible = this.disponibilidades
       .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana)
-      .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
+      .some((d) => this.solapanHorario(d, nuevaDisponibilidad) && disponibilidadId !== d.id);
 
     if (noDisponible) throw new DisponibilidadAlreadyExistsError();
   }
