@@ -10,7 +10,7 @@ export class MedicoController {
   //Post Disponibilidad
   createDisponibilidadHoraria(req, res) {
     const dataDisponibilidad = validateZod.validarDisponibilidad(req.body);
-    
+
     return this.medicoService
       .createDisponibilidadHoraria(req.params.id, dataDisponibilidad)
       .then((disp) => res.status(201).json(disp));
@@ -45,14 +45,13 @@ export class MedicoController {
 
   //Delete Disponibilidad
   deleteDisponibilidadHoraria(req, res) {
-    validateZod.validarDisponibilidad(req.body);
     return this.medicoService
       .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
-      .then((disponibilidad) => res.status(204).json({}));
+      .then(() => res.status(204).json({}));
   }
 
   //Get Disponibilidad
-    getDisponibilidadHoraria(req, res) {
+  getDisponibilidadHoraria(req, res) {
     validateZod.validarIdMedico(req.params.id);
     validateZod.validarIdDisponibilidad(req.params.idDisponibilidad);
 

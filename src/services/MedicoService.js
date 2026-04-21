@@ -73,7 +73,7 @@ export class MedicoService {
     });
   }
 
-  //Get Disponibilidades
+  //Get Disponibilidades seria mejor nombre tal vez getHorariosDiaSemana
   getHorariosDisponibles(medicoId, diaSemana) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
@@ -88,7 +88,8 @@ export class MedicoService {
       return disponibilidades;
     });
   }
-  //Get Disponibilidad
+
+  //Get Disponibilidad seria getHorariosPorIdDisponibilidad
   getDisponibilidadHoraria(idMedico, idDisponibilidad) {
     return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
       this.verificarMedico(medico, idMedico);
@@ -101,6 +102,7 @@ export class MedicoService {
       return disponibilidad;
     });
   }
+
   verificarMedico(unMedico, medicoId) {
     if (!unMedico) {
       throw new MedicoNotFound(medicoId);
