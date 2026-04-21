@@ -1,11 +1,9 @@
-const TurnoService= require('../services/turnoService')
+import TurnoService from '../services/turno.service.js';
 
-class TurnoController{
+class TurnoController {
     constructor({turnoService = TurnoService.instance()} = {}){
         this.turnoService = turnoService;
     }
-
-// return this.turnoService.metodo().then(devuelvo CODIGO)
 
     getTurnoPorId(req, res){
         return
@@ -15,6 +13,7 @@ class TurnoController{
         return
     }
 
+    // No es necesario crear un turno => la agenda crea turnos por defecto
     createTurno(req, res){
         return
     }
