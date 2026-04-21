@@ -1,5 +1,6 @@
 import { z } from "zod";
-import cambioEstadoTurno from "./cambioEstadoTurno";
+import CambioEstadoTurno from "./cambioEstadoTurno";
+import EstadoTurno from "./estadoTurno";
 
 const TurnoSchema = z.object({
     id: z.string(),
@@ -14,23 +15,74 @@ const TurnoSchema = z.object({
 })
 
 export default class Turno{
-    constructor(id, medico, paciente,  
-        fecha, sede, practica, 
-        estadoTurno, historialEstados, costo){
-        this.id = id;
+    constructor(id, medico, paciente, fecha, sede, practica, estadoTurno, historialEstados, costo) {
+        this.id = id ?? null;
         this.medico = medico;
-        this.paciente = paciente;
-        this.fecha = fecha;
+        this.paciente = paciente ?? null;
+        this.fecha = fecha ?? new Date();
         this.sede = sede;
+
+        if(practica == null) throw new Error(); // TODO crear error personalizado;
+
         this.practica = practica;
-        this.estadoTurno = estadoTurno;
-        this.historialEstados = historialEstados;
-        this.costoARS = costo;
+        this.estadoTurno = estadoTurno ?? EstadoTurno.DISPONIBLE;
+        this.historialEstados = historialEstados ?? [];
+        this.costo = costo ?? null;
     }
 
     actualizarEstado(nuevoEstado, quien, motivo){
-        this.historialEstados.push(new cambioEstadoTurno(this.fecha, this.estadoTurno, this.id, quien, motivo));
+        const fechaActual = new Date();
+
+        this._validarEstado(nuevoEstado, fechaActual);
+
+        this.historialEstados.push(
+            new CambioEstadoTurno(fechaActual, nuevoEstado, quien, motivo)
+        );
+
         this.estadoTurno = nuevoEstado;
     }
 
+    solapadoCon(otroTurno) {
+        const mismoMedico = this.medico.getId() === otroTurno.getMedico().getId();
+
+        const inicioTurno = this.fecha.getTime()
+        const finTurno = inicioTurno + this.practica.getDuracionTurnoEnMins() * 60 * 1000;
+
+        const inicioOtroTurno = otroTurno.getFecha().getTime();
+        const finOtroTurno = inicioOtroTurno + otroTurno.getPractica().getDuracionTurnoEnMins() * 60 * 1000;
+
+        // Es la negacion de:
+        // - Este turno no empieza antes de que el otro termine
+        // - Este turno no termina despues de que el otro empiece
+        const horarioSolapado = inicioTurno < finOtroTurno && finTurno > inicioOtroTurno;
+
+        return mismoMedico && horarioSolapado;
+    }
+
+    _validarEstado(estado, fechaActual) {
+        const cancelacionTardia = (this.fecha.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
+
+        if(estado === EstadoTurno.CANCELADO && cancelacionTardia)
+            throw Error(); //TODO crear error personalizado para esto;
+
+        if(estado !== EstadoTurno.CANCELADO && this.estadoTurno === EstadoTurno.CANCELADO)
+            throw Error(); //TODO crear error personalizado para esto;
+    }
+
+
+    setCosto(costo) {
+        this.costo = costo;
+    }
+
+    getFecha() {
+        return this.fecha;
+    }
+
+    getPractica() {
+        return this.practica;
+    }
+
+    getMedico() {
+        return this.medico;
+    }
 }
