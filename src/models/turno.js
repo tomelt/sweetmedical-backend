@@ -4,12 +4,12 @@ import EstadoTurno from "./estadoTurno";
 
 const TurnoSchema = z.object({
     id: z.string(),
-    //medico: z.MedicoSchema(),
-    //paciente: z.PacienteSchema;
+    //medico: z.medicoSchema(),
+    //paciente: z.pacienteSchema(),
     fecha: z.date(),
-    //sede: z.SedeSchema(),
+    sede: z.SedeSchema(),
     //practica: z.PracticaSchema(),
-    //estadoTurno: z.EstadoTurnoSchema(),
+    estadoTurno: z.EstadoTurnoSchema(),
     historialEstados: z.array(z.any()).default([]),
     costo: z.number().nonnegative()
 })
@@ -40,6 +40,7 @@ export default class Turno{
         );
 
         this.estadoTurno = nuevoEstado;
+        this.fecha = new Date()
     }
 
     solapadoCon(otroTurno) {
