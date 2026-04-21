@@ -38,7 +38,6 @@ export class MedicoService {
       this.nextIdDisponibilidad++;
       return disponibilidad;
     });
-
   }
 
   //Put
@@ -52,6 +51,7 @@ export class MedicoService {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
+      medico.validarHorarios(disponibilidadActualizado);
       medico.actualizarDisponibilidad(
         disponibilidadId,
         disponibilidadActualizado,
@@ -90,19 +90,16 @@ export class MedicoService {
   }
   //Get Disponibilidad
   getDisponibilidadHoraria(idMedico, idDisponibilidad) {
-    return this.medicoRepository
-      .findMedicoById(idMedico)
-      .then((medico) => {
-        this.verificarMedico(medico, idMedico);
-      
-        const disponibilidadId = parseInt(idDisponibilidad);
-        const disponibilidad = medico.encontrarDisponibilidad(disponibilidadId);
-      
-        if (!disponibilidad)
-          throw new DisponibilidadNotFound(idDisponibilidad)
-       
-        return disponibilidad
-      })
+    return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
+      this.verificarMedico(medico, idMedico);
+
+      const disponibilidadId = parseInt(idDisponibilidad);
+      const disponibilidad = medico.encontrarDisponibilidad(disponibilidadId);
+
+      if (!disponibilidad) throw new DisponibilidadNotFound(idDisponibilidad);
+
+      return disponibilidad;
+    });
   }
   verificarMedico(unMedico, medicoId) {
     if (!unMedico) {

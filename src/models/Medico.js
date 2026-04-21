@@ -61,4 +61,12 @@ export class Medico {
       (disponibilidad) => disponibilidad.id === idDisponibilidad,
     );
   }
+
+  validarHorarios(nuevaDisponibilidad) {
+    const noDisponible = this.disponibilidades
+      .filter((d) => d.diaSemana === nuevaDisponibilidad.diaSemana)
+      .some((d) => this.solapanHorario(d, nuevaDisponibilidad));
+
+    if (noDisponible) throw new DisponibilidadAlreadyExistsError();
+  }
 }
