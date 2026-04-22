@@ -1,10 +1,10 @@
-import { Medico } from "../models/Medico.js";
-import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
-import { Sede } from "../models/Sede.js";
+import { Medico } from "../models/medico.model.js";
+import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
+import { Sede } from "../models/sede.model.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidTimeError,
-} from "../errors/MedicoErrores.js";
+} from "../errors/medico.errores.js";
 
 describe("Funcionamiento de disponibilidad horaria", () => {
   const sede = new Sede(1, "sede1", "dir1");

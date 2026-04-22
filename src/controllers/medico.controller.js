@@ -1,6 +1,6 @@
-import { MedicoService } from "../services/MedicoService.js";
-import { disponibilidadSchema, sedeSchema } from "../utils/medicoZod.js";
-import validateZod from "../utils/ValidateZod.js";
+import { MedicoService } from "../services/medico.service.js";
+import { disponibilidadSchema, sedeSchema } from "../esquemas/medicoZod.js";
+import validateZod from "../esquemas/validateZod.js";
 
 export class MedicoController {
   constructor({ medicoService = new MedicoService() } = {}) {

@@ -1,5 +1,5 @@
 import express from "express";
-import { MedicoController } from "../controllers/MedicoController.js";
+import { MedicoController } from "../controllers/medico.controller.js";
 
 const medicoController = new MedicoController();
 

@@ -1,4 +1,4 @@
-import { MedicoError } from "../errors/MedicoErrores.js";
+import { MedicoError } from "../errors/medico.errores.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {

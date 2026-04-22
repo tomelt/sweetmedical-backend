@@ -1,5 +1,5 @@
-import { Medico } from "../models/Medico.js";
-import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
+import { Medico } from "../models/medico.model.js";
+import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
 
 export class MedicoRepository {
   constructor() {

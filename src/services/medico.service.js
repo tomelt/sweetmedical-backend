@@ -1,13 +1,13 @@
-import { MedicoRepository } from "../repositories/MedicoRepository.js";
-import { DisponibilidadHoraria } from "../models/DisponibilidadHoraria.js";
-import { DiaSemana } from "../models/DiaSemana.js";
-import { horarioSchema } from "../utils/medicoZod.js";
+import { MedicoRepository } from "../repositories/medico.repository.js";
+import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
+import { DiaSemana } from "../models/diaSemana.model.js";
+import { horarioSchema } from "../esquemas/medicoZod.js";
 import {
   InvalidTimeError,
   MedicoNotFound,
   DisponibilidadNotFound,
-} from "../errors/MedicoErrores.js";
-import { Sede } from "../models/Sede.js";
+} from "../errors/medico.errores.js";
+import { Sede } from "../models/sede.model.js";
 import { id } from "zod/v4/locales";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
