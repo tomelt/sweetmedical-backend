@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.route('/')
     .get((req, res) => turnoController.getTurnosDisponibles(req, res))
-    .post((req, res) => turnoController.reservarTurno(req, res));
+    .post((req, res) => turnoController.createTurno(req, res));
 
 router.route('/:id')
     .get((req, res) => turnoController.getTurnoById(req, res))
