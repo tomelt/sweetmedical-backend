@@ -1,8 +1,15 @@
+
+
 export default class PracticaService {
     contructor({especialidadRepository = EspecialidadRepository.instance(),
                practicaRepository = PracticaRepository.instance()} = {}) {
         this.especialidadRepository = especialidadRepository;
         this.practicaRepository = practicaRepository;
+    }
+
+    static instance() {
+        this._instance ||= new this();
+        return this._instance;
     }
 
     findByIdAndTipoPrestacion(prestacionId, tipoPrestacion) {
