@@ -44,6 +44,18 @@ export default class TurnoService {
         return this.turnoRepository.findById(idNumerico);
     };
 
+    actualizarEstado(id, nuevoEstado, motivo) {
+        return this.turnoRepository.findById(id)
+        .then(turno => {
+            if (!turno) throw new TurnoNotFound(id);
+            
+            // El Turno valida internamente la transición (cancelación tardía, etc.)
+            turno.actualizarEstado(nuevoEstado, turno.paciente, motivo ?? 'Actualización de estado');
+            
+            return this.turnoRepository.save(turno);
+        });
+}
+
     /*
     eliminarTurno(id, parametros){
         const idNumerico = Number(id);
