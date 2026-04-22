@@ -1,6 +1,6 @@
-import express from 'express'
-import errorHandler from './middleware/error.handler.middleware.js'
-import router from './routers/index.js';
+import express from 'express';
+import errorHandler from './middleware/error.handler.middleware.js';
+import router from './routes/index.js';
 
 const app = express();
 
