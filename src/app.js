@@ -8,6 +8,12 @@ dotenv.config();
 
 const app = express();
 
+app.get("/healthcheck", (req,res) => {
+    res.status(200);
+    res.json({
+        status: "ok"
+    });
+
 app.use(express.json());
 app.use(cors());
 app.use(router);
