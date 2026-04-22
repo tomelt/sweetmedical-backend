@@ -7,9 +7,9 @@ const TurnoSchema = z.object({
     //medico: z.medicoSchema(),
     //paciente: z.pacienteSchema(),
     fecha: z.date(),
-    sede: z.SedeSchema(),
+    //sede: z.SedeSchema(),
     //practica: z.PracticaSchema(),
-    estadoTurno: z.EstadoTurnoSchema(),
+    //estadoTurno: z.EstadoTurnoSchema(),
     historialEstados: z.array(z.any()).default([]),
     costo: z.number().nonnegative()
 })
@@ -70,6 +70,10 @@ export default class Turno{
             throw Error(); //TODO crear error personalizado para esto;
     }
 
+    estaEntre(fecha1, fecha2){
+        console.log("Comparacion entre fechas: \n Fecha1=", fecha1, " Fecha2=", fecha2)
+        return this.fecha < fecha2 && this.fecha > fecha1
+    }
 
     setCosto(costo) {
         this.costo = costo;
@@ -86,4 +90,17 @@ export default class Turno{
     getMedico() {
         return this.medico;
     }
+
+    getPaciente(){
+        return this.paciente;
+    }
+
+    getSede(){
+        return this.sede;
+    }
+    
+    getCosto(){
+        return this.costo;
+    }
+
 }
