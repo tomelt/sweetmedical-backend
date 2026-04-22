@@ -5,7 +5,7 @@ import Sede from "../models/sede.js";
 import Practica from "../models/practica.model.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
 
-export default class turnoRepository{
+export default class TurnoRepository{
     constructor(){
         this.turnos = [
             new Turno(1, new Medico(), new Paciente(), new Date("2025-07-15T10:30:00"),
@@ -14,6 +14,7 @@ export default class turnoRepository{
              new Sede(), new Practica(2, "dsa", "PRACTICA 2", 20, 1500), EstadoTurno.CONFIRMADO, [], 124),//futuro
             new Turno(3, new Medico(), new Paciente(), new Date(),
              new Sede(), new Practica(3, "ASDASD", "PRACTICA 3", 25, 1400), EstadoTurno.CONFIRMADO, [], 12355),//mismaFecha
+            
         ]
         this.nextId = 4
     }
@@ -38,31 +39,29 @@ export default class turnoRepository{
         return Promise.resolve(turnos);
     }
 
-save(turno) {
-    if (turno.getId() != null) {
+    save(turno) {
+        if (turno.getId() != null) {
 
-        const index = this.turnos.findIndex(t => t.id === turno.getId());
-        if (index === -1) return Promise.reject(new TurnoNotFound(turno.getId()));
+            const index = this.turnos.findIndex(t => t.id === turno.getId());
+            if (index === -1) return Promise.reject(new TurnoNotFound(turno.getId()));
 
-        this.turnos[index] = turno;
-        return Promise.resolve(turno);
+            this.turnos[index] = turno;
+            return Promise.resolve(turno);
+        }
+
+        const turnoNuevo = new Turno(
+            this.nextId,
+            turno.getMedico(),
+            turno.getPaciente(),
+            turno.getFecha(),
+            turno.getSede(),
+            turno.getPractica(),
+            turno.estadoTurno,
+            turno.historialEstados,
+            turno.getCosto()
+        );
+        this.turnos.push(turnoNuevo);
+        this.nextId++;
+        return Promise.resolve(turnoNuevo);
     }
-
-    const turnoNuevo = new Turno(
-        this.nextId,
-        turno.getMedico(),
-        turno.getPaciente(),
-        turno.getFecha(),
-        turno.getSede(),
-        turno.getPractica(),
-        turno.estadoTurno,
-        turno.historialEstados,
-        turno.getCosto()
-    );
-    this.turnos.push(turnoNuevo);
-    this.nextId++;
-    return Promise.resolve(turnoNuevo);
-}
-
-
 }

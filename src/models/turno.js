@@ -1,6 +1,6 @@
 import CambioEstadoTurno from "./cambioEstadoTurno.js";
 import EstadoTurno from "./estadoTurno.js";
-import { CancelacionTardiaError, TransicionEstadoInvalidaError, PracticaRequeridaError } from "../errors/turno.errors.js"
+import { CancelacionTardiaError, TransicionEstadoInvalidaError, PracticaRequeridaError } from "../errors/turno.errors.js";
 
 export default class Turno{
     constructor(id, medico, paciente, fecha, sede, practica, estadoTurno, historialEstados, costo) {

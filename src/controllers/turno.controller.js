@@ -2,7 +2,7 @@ import validateTurnoZod from '../utils/validateTurnoZod.js';
 import { TurnoNotFound } from '../errors/turno.errors.js';
 import TurnoService from '../services/turno.service.js';
 
-class TurnoController {
+export default class TurnoController {
     constructor({ turnoService = TurnoService.instance() } = {}) {
         this.turnoService = turnoService;
     }
@@ -41,5 +41,3 @@ class TurnoController {
             .then(turno => res.status(200).json(turno));
     }
 }
-
-export default TurnoController;

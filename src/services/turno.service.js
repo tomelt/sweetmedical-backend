@@ -1,8 +1,9 @@
 import TurnoRepository from '../repositories/turnoRepository.js';
-import Turno from '../models/turno.js'
+import Turno from '../models/turno.js';
 import Agenda from '../models/agenda.model.js';
-import PrestacionService from 'src/services/practica.service.js'
+import PrestacionService from '../services/practica.service.js';
 import EstadoTurno from "../models/estadoTurno.js";
+import { TurnoNotFound } from '../errors/turno.errors.js';
 
 export default class TurnoService {
     constructor({
