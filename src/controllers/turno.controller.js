@@ -35,7 +35,10 @@ class TurnoController {
     }
 
     updateTurno(req, res) {
-        return null;
+        const { estado, motivo } = validateTurnoZod.validarActualizarEstado(req.body);
+
+        return this.turnoService.actualizarEstado(req.params.id, estado, motivo)
+            .then(turno => res.status(200).json(turno));
     }
 }
 

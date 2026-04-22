@@ -1,4 +1,4 @@
-import { ReservarTurnoReqSchema, TurnosDisponiblesReqSchema } from '../schemas/turno.schemas.js';
+import { ReservarTurnoReqSchema, TurnosDisponiblesReqSchema, ActualizarEstadoReqSchema } from '../schemas/turno.schemas.js';
 import { ValidationError } from '../errors/turno.errors.js';
 
 export class ValidateTurnoZod {
@@ -14,6 +14,14 @@ export class ValidateTurnoZod {
         const result = TurnosDisponiblesReqSchema.safeParse(body);
         if (!result.success) {
             throw new ValidationError('Parámetros inválidos', result.error.issues);
+        }
+        return result.data;
+    }
+
+    validarActualizarEstado(body) {
+        const result = ActualizarEstadoReqSchema.safeParse(body);
+        if (!result.success) {
+            throw new ValidationError('Datos de actualización inválidos', result.error.issues);
         }
         return result.data;
     }
