@@ -62,7 +62,7 @@ export default class Turno{
 
     estaEntre(fecha1, fecha2){
         console.log("Comparacion entre fechas: \n Fecha1=", fecha1, " Fecha2=", fecha2)
-        return this.fecha < fecha2 && this.fecha > fecha1
+        return this.fecha <= fecha2 && this.fecha >= fecha1
     }
 
     setCosto(costo) {
