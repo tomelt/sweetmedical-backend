@@ -1,0 +1,11 @@
+//Deberiamos cambiarlo a como lo tenemos en zod?
+
+export const DiaSemana = Object.freeze({
+  LUNES: "LUNES",
+  MARTES: "MARTES",
+  MIERCOLES: "MIERCOLES",
+  JUEVES: "JUEVES",
+  VIERNES: "VIERNES",
+  SABADO: "SABADO",
+  DOMINGO: "DOMINGO",
+});
