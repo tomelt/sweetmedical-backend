@@ -1,17 +1,15 @@
 import express from 'express';
-const TurnoController = require('../controllers/turno.controller.js');
+import TurnoController from '../controllers/turno.controller.js';
 
 const turnoController = TurnoController.instance();
-
 const router = express.Router();
 
 router.route('/')
     .get((req, res) => turnoController.getTurnosDisponibles(req, res))
+    .post((req, res) => turnoController.reservarTurno(req, res));
 
 router.route('/:id')
-    .get((req, res) => turnoController.getTurnoPorId(req, res))
-    .put((req, res) => turnoController.updateTurno(req, res))
-    .delete((req, res) => turnoController.deleteTurno(req, res));
+    .get((req, res) => turnoController.getTurnoById(req, res))
+    .patch((req, res) => turnoController.updateTurno(req, res));
 
-    
 export default router;
