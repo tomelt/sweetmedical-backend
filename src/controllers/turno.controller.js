@@ -1,7 +1,9 @@
+import validateTurnoZod from '../utils/validateTurnoZod.js';
+import { TurnoNotFound } from '../errors/turno.errors.js';
 import TurnoService from '../services/turno.service.js';
 
 class TurnoController {
-    constructor({turnoService = TurnoService.instance()} = {}){
+    constructor({ turnoService = TurnoService.instance() } = {}) {
         this.turnoService = turnoService;
     }
 
@@ -10,30 +12,31 @@ class TurnoController {
         return this._instance;
     }
 
-    getTurnoPorId(req, res){
-        return this.turnoService.findBy(req.params.id).
-        then(turno => res.status(200).json(turno)).
-        catch(error => res.status(404).json({error: error.message}))
+    getTurnoById(req, res) {
+        return this.turnoService.findById(req.params.id)
+            .then(turno => {
+                if (!turno) throw new TurnoNotFound(req.params.id);
+                return res.status(200).json(turno);
+            });
     }
 
-    getTurnosDisponibles(req, res){
-        // return this.turnoService.findTurnosDisponibles(req.body) TODO: ver que recibe el body
+    getTurnosDisponibles(req, res,) {
+        const { medicoId, practicaId, fechaDesde, fechaHasta } = validateTurnoZod.validarTurnosDisponiblesQuery(req.body);
+
+        return this.turnoService.findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta)
+            .then(turnos => res.status(200).json(turnos));
     }
 
-    createTurno(req, res){
-        // return this.turnoService.reservarTurno(req.body) TODO: Ver tema body
+    createTurno(req, res) {
+        const data = validateTurnoZod.validarReservaTurno(req.body);
+
+        return this.turnoService.reservarTurno(data)
+            .then(turno => res.status(201).json(turno));
     }
 
-    updateTurno(req, res){
-        return this.turnoService.update(req.params.id, req.body).
-        then(turno => res.status(200).json(turno)).
-        catch(error => res.status(400).json({error: error.message})) // TODO: evaluar si no existe o no se puede modificar
+    updateTurno(req, res) {
+        return null;
     }
-
-    deleteTurno(req, res){
-        return this.turnoService.eliminarTurno(req.params.id, req.body).
-        then(turno => res.status(200).json(turno)).
-        catch(error => res.status(404).json({error: error.message}))
-    }
-
 }
+
+export default TurnoController;
