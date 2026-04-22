@@ -1,3 +1,4 @@
+import { TurnoError } from "../errors/turno.errors.js";
 
 function errorHandler(error, _req, res, next) {
     if (error instanceof SyntaxError && 'body' in error) {
@@ -5,6 +6,12 @@ function errorHandler(error, _req, res, next) {
             message: 'Error de parseo del JSON.',
             error: error.message
         });
+    }
+
+    if (error instanceof TurnoError) {
+        const response = { error: error.message };
+        if (error.detalles) response.detalles = error.detalles;
+        return res.status(error.status).json(response);
     }
 
     if (error instanceof Error) {
