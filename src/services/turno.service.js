@@ -3,7 +3,7 @@ import Turno from '../models/turno.js';
 import Agenda from '../models/agenda.model.js';
 import PrestacionService from '../services/practica.service.js';
 import EstadoTurno from "../models/estadoTurno.js";
-import { TurnoNotFound } from '../errors/turno.errors.js';
+import { TurnoNotFound, FechaPasadaError, SedeInvalidaError, PracticaNoOfrecidaError, TurnoNoDisponibleError } from '../errors/turno.errors.js';
 
 export default class TurnoService {
     constructor({
@@ -30,7 +30,7 @@ export default class TurnoService {
 
         const practica = this.practicaService.findById(practicaId);
 
-        if(!medico.atiendePractica(practica)) throw Error(); // TODO crear error personalizado;
+        if(!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
 
         fechaDesde = fechaDesde ?? new Date();
         fechaHasta = fechaHasta ?? this._sumarDias(fechaDesde, 7);
@@ -55,30 +55,11 @@ export default class TurnoService {
             
             return this.turnoRepository.save(turno);
         });
-}
-
-    /*
-    eliminarTurno(id, parametros){
-        const idNumerico = Number(id);
-        const turnoElegido = this.turnoRepository.findById(idNumerico);
-
-        if (turnoElegido.estadoTurno === 'CANCELADO') {
-            //throw new Error('El turno ya está cancelado');
-        }
-    
-    if (turnoElegido.estadoTurno === 'REALIZADO') {
-            //throw new Error('No se puede cancelar un turno ya realizado');
-        }
-
-        const estadoAnterior = turnoElegido.estadoTurno;
-
-        turnoElegido.estadoTurno = EstadoTurno.CANCELADO;
-
     }
-*/
+
     // TODO se puede generar un objeto reserva (como un dto)
     reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
-        if (fechaHora <= new Date()) throw new Error(); // TODO crear este error personalizado
+        if (fechaHora <= new Date()) throw new FechaPasadaError();
 
         const medico = this.medicoService.findById(medicoId);
         const paciente = this.pacienteService.findById(pacienteId);
@@ -86,13 +67,15 @@ export default class TurnoService {
         const practica = this.practicaService.findById(practicaId);
 
         const sede = medico.sedes.find(s => s.id === sedeId);
-        if(!sede) throw new Error(); // TODO generar este error personalizado
+        if(!sede) throw new SedeInvalidaError(sedeId);
+
+        if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
 
         const costo = paciente.plan.calcularCosto(practica);
 
         const turnoAReservar = new Turno(null, medico, paciente, fechaHora, sede, practica);
 
-        if(this._turnoYaReservado(turnoAReservar)) throw Error(); // TODO crear error personalizado
+        if(this._turnoYaReservado(turnoAReservar)) throw new TurnoNoDisponibleError();
 
         turnoAReservar.setCosto(costo);
         turnoAReservar.actualizarEstado(EstadoTurno.RESERVADO, paciente, 'Reserva de turno'); // TODO estaria bueno recibir el motivo
