@@ -5,25 +5,35 @@ class TurnoController {
         this.turnoService = turnoService;
     }
 
+    static instance() {
+        this._instance ||= new this();
+        return this._instance;
+    }
+
     getTurnoPorId(req, res){
-        return
+        return this.turnoService.findBy(req.params.id).
+        then(turno => res.status(200).json(turno)).
+        catch(error => res.status(404).json({error: error.message}))
     }
 
-    getTurnos(req, res){
-        return
+    getTurnosDisponibles(req, res){
+        // return this.turnoService.findTurnosDisponibles(req.body) TODO: ver que recibe el body
     }
 
-    // No es necesario crear un turno => la agenda crea turnos por defecto
     createTurno(req, res){
-        return
+        // return this.turnoService.reservarTurno(req.body) TODO: Ver tema body
     }
 
     updateTurno(req, res){
-        return
+        return this.turnoService.update(req.params.id, req.body).
+        then(turno => res.status(200).json(turno)).
+        catch(error => res.status(400).json({error: error.message})) // TODO: evaluar si no existe o no se puede modificar
     }
 
     deleteTurno(req, res){
-        return
+        return this.turnoService.eliminarTurno(req.params.id, req.body).
+        then(turno => res.status(200).json(turno)).
+        catch(error => res.status(404).json({error: error.message}))
     }
 
 }
