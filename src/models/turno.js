@@ -1,18 +1,6 @@
-import { z } from "zod";
-import CambioEstadoTurno from "./cambioEstadoTurno";
-import EstadoTurno from "./estadoTurno";
-
-const TurnoSchema = z.object({
-    id: z.string(),
-    //medico: z.medicoSchema(),
-    //paciente: z.pacienteSchema(),
-    fecha: z.date(),
-    //sede: z.SedeSchema(),
-    //practica: z.PracticaSchema(),
-    //estadoTurno: z.EstadoTurnoSchema(),
-    historialEstados: z.array(z.any()).default([]),
-    costo: z.number().nonnegative()
-})
+import CambioEstadoTurno from "./cambioEstadoTurno.js";
+import EstadoTurno from "./estadoTurno.js";
+import { CancelacionTardiaError, TransicionEstadoInvalidaError, PracticaRequeridaError } from "../errors/turno.errors.js"
 
 export default class Turno{
     constructor(id, medico, paciente, fecha, sede, practica, estadoTurno, historialEstados, costo) {
@@ -22,7 +10,7 @@ export default class Turno{
         this.fecha = fecha ?? new Date();
         this.sede = sede;
 
-        if(practica == null) throw new Error(); // TODO crear error personalizado;
+        if(practica == null) throw new PracticaRequeridaError();
 
         this.practica = practica;
         this.estadoTurno = estadoTurno ?? EstadoTurno.DISPONIBLE;
@@ -63,11 +51,13 @@ export default class Turno{
     _validarEstado(estado, fechaActual) {
         const cancelacionTardia = (this.fecha.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
 
-        if(estado === EstadoTurno.CANCELADO && cancelacionTardia)
-            throw Error(); //TODO crear error personalizado para esto;
+        if (estado === EstadoTurno.CANCELADO && cancelacionTardia)
+            throw new CancelacionTardiaError();
 
-        if(estado !== EstadoTurno.CANCELADO && this.estadoTurno === EstadoTurno.CANCELADO)
-            throw Error(); //TODO crear error personalizado para esto;
+
+        if (estado !== EstadoTurno.CANCELADO && this.estadoTurno === EstadoTurno.CANCELADO)
+            throw new TransicionEstadoInvalidaError(this.estadoTurno, estado);
+
     }
 
     estaEntre(fecha1, fecha2){
