@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
-import Agenda from '../services/agenda.js';
-import DiaSemana from '../models/diaSemana.js';
+import Agenda from '../models/agenda.model.js';
+import DiaSemana from '../models/diaSemana.model.js';
 
 describe('Agenda', () => {
     const agenda = new Agenda();
