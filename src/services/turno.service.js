@@ -4,12 +4,13 @@ import Agenda from '../models/agenda.model.js';
 import PrestacionService from '../services/practica.service.js';
 import EstadoTurno from "../models/estadoTurno.model.js";
 import { TurnoNotFound, FechaPasadaError, SedeInvalidaError, PracticaNoOfrecidaError, TurnoNoDisponibleError } from '../errors/turno.errors.js';
-
+import { MedicoService } from './medico.service.js';
+import PacienteService from './paciente.service.js';
 export default class TurnoService {
     constructor({
                     turnoRepository = TurnoRepository.instance(),
-                    medicoService = MedicoService.instance(),
-                    pacienteService = PacienteService.instance(),
+                    medicoService = new MedicoService(),
+                    pacienteService = new PacienteService(),
                     practicaService = PrestacionService.instance(),
                     agenda = new Agenda()
                 } = {}) {

@@ -1,6 +1,6 @@
 import convertirAMinutos from "../utils/utils.js";
 import { InvalidTimeError } from "../errors/medico.errores.js";
-import { Sede } from "./sede.model.js";
+import Sede  from "./sede.model.js";
 
 export class DisponibilidadHoraria {
   constructor(diaSemana, horaDesde, horaHasta, sede, id) {

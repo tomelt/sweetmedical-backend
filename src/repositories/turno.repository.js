@@ -4,6 +4,7 @@ import EstadoTurno from "../models/estadoTurno.model.js";
 import Sede from "../models/sede.model.js";
 import Practica from "../models/practica.model.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
+import  Medico from "../models/medico.model.js";
 
 export default class TurnoRepository{
     constructor(){

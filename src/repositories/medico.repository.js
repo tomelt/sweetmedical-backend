@@ -1,4 +1,4 @@
-import { Medico } from "../models/medico.model.js";
+import  Medico from "../models/medico.model.js";
 import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
 
 export class MedicoRepository {

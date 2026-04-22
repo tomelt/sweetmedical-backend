@@ -7,7 +7,7 @@ import {
   MedicoNotFound,
   DisponibilidadNotFound,
 } from "../errors/medico.errores.js";
-import { Sede } from "../models/sede.model.js";
+import Sede  from "../models/sede.model.js";
 import { id } from "zod/v4/locales";
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {

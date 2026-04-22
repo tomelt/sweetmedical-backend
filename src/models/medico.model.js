@@ -5,7 +5,7 @@ import {
 } from "../errors/medico.errores.js";
 import { DisponibilidadHoraria } from "./disponibilidadHoraria.model.js";
 
-export class Medico {
+export default class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
     this.id = id;
     this.usuario = usuario;
