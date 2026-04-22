@@ -19,6 +19,11 @@ export default class TurnoService {
         this.agenda = agenda;
     }
 
+    static instance() {
+        this._instance ||= new this();
+        return this._instance;
+    }
+
     findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta){
         const medico = this.medicoService.findById(medicoId);
 
@@ -35,9 +40,29 @@ export default class TurnoService {
     };
 
     findById(id) {
-        return this.turnoRepository.findById(id);
+        const idNumerico = Number(id);
+        return this.turnoRepository.findById(idNumerico);
     };
 
+    /*
+    eliminarTurno(id, parametros){
+        const idNumerico = Number(id);
+        const turnoElegido = this.turnoRepository.findById(idNumerico);
+
+        if (turnoElegido.estadoTurno === 'CANCELADO') {
+            //throw new Error('El turno ya está cancelado');
+        }
+    
+    if (turnoElegido.estadoTurno === 'REALIZADO') {
+            //throw new Error('No se puede cancelar un turno ya realizado');
+        }
+
+        const estadoAnterior = turnoElegido.estadoTurno;
+
+        turnoElegido.estadoTurno = EstadoTurno.CANCELADO;
+
+    }
+*/
     // TODO se puede generar un objeto reserva (como un dto)
     reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
         if (fechaHora <= new Date()) throw new Error(); // TODO crear este error personalizado
