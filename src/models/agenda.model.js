@@ -14,7 +14,7 @@ export default class Agenda{
 
         while(cursor <= fechaHasta) {
             const diaTurnos = this._obtenerDia(cursor);
-            const franjasHorariasDia = medico.disponibilidades.filter(d => d.diaSemana === diaTurnos); // puede tener varios horarios definidos para un mismo día
+            const franjasHorariasDia = medico.disponibilidades.filter(d => d.getDiaSemana() === diaTurnos); // puede tener varios horarios definidos para un mismo día
 
             franjasHorariasDia.forEach(franja => {
                 turnos.push(...this._dividirFranjaEnTurnos(cursor, franja, duracionTurnoMins, medico, prestacion));
