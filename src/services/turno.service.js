@@ -71,7 +71,7 @@ export default class TurnoService {
 
         if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
 
-        const costo = paciente.plan.calcularCosto(practica);
+        const costo = practica.getCosto() // TODO estaria bueno que se calculase en base al plan paciente.plan.calcularCosto(practica);
 
         const turnoAReservar = new Turno(null, medico, paciente, fechaHora, sede, practica);
 
