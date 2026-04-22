@@ -43,11 +43,9 @@ export class MedicoService {
   //Put
   updateDisponibilidadHoraria(
     medicoId,
-    idDisponibilidad,
+    disponibilidadId,
     disponibilidadActualizado,
   ) {
-    const disponibilidadId = parseInt(idDisponibilidad);
-
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
@@ -62,9 +60,7 @@ export class MedicoService {
   }
 
   //Delete
-  deleteHorarioDisponible(medicoId, idDisponibilidad) {
-    const disponibilidadId = parseInt(idDisponibilidad);
-
+  deleteHorarioDisponible(medicoId, disponibilidadId) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);

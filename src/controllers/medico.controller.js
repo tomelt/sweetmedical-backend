@@ -33,20 +33,19 @@ export class MedicoController {
 
   //Update Disponibilidad
   updateDisponibilidadHoraria(req, res) {
+    const disponibilidadId = parseInt(req.params.idDisponibilidad);
+
     const dataHorario = validateZod.validarDisponibilidad(req.body);
     return this.medicoService
-      .updateDisponibilidadHoraria(
-        req.params.id,
-        req.params.idDisponibilidad,
-        dataHorario,
-      )
+      .updateDisponibilidadHoraria(req.params.id, disponibilidadId, dataHorario)
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
   //Delete Disponibilidad
   deleteDisponibilidadHoraria(req, res) {
+    const disponibilidadId = parseInt(req.params.idDisponibilidad);
     return this.medicoService
-      .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
+      .deleteHorarioDisponible(req.params.id, disponibilidadId)
       .then(() => res.status(204).json({}));
   }
 
