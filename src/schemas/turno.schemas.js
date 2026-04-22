@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import EstadoTurno from '../models/estadoTurno.js';
+import EstadoTurno from '../models/estadoTurno.model.js';
 
 export const ReservarTurnoReqSchema = z.object({
     medicoId: z.string().min(1),

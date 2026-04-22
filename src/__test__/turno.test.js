@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
-import Turno from '../models/turno.js';
-import EstadoTurno from '../models/estadoTurno.js';
+import Turno from '../models/turno.model.js';
+import EstadoTurno from '../models/estadoTurno.model.js';
 
 describe('Turno', () => {
     const medicoMock = { id: 1, getId: () => 1 };

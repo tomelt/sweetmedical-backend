@@ -1,4 +1,4 @@
-import Turno from './Turno.js';
+import Turno from './turno.model.js';
 
 export default class Agenda{
     /*

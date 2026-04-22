@@ -1,7 +1,7 @@
-import Paciente from "../models/paciente.js";
-import Turno from "../models/turno.js";
-import EstadoTurno from "../models/estadoTurno.js";
-import Sede from "../models/sede.js";
+import Paciente from "../models/paciente.model.js";
+import Turno from "../models/turno.model.js";
+import EstadoTurno from "../models/estadoTurno.model.js";
+import Sede from "../models/sede.model.js";
 import Practica from "../models/practica.model.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
 
