@@ -1,5 +1,4 @@
 import {
-  paramsSchema,
   querySchema,
   disponibilidadSchema,
   horarioSchema,
@@ -15,13 +14,6 @@ import {
 
 export class ValidateZod {
   constructor() {}
-
-  validarIdMedico(idMedico) {
-    const resultadoId = paramsSchema.safeParse(idMedico);
-    if (!resultadoId.success) {
-      throw new InvalidId(idMedico);
-    }
-  }
 
   validarHorario(horario) {
     const resultadoHorario = horarioSchema.safeParse(horario);
@@ -45,13 +37,6 @@ export class ValidateZod {
       throw new InvalidDisponibilidadError(unaDisponibilidad);
     }
     return resultadoDisponibilidad.data;
-  }
-
-  validarIdDisponibilidad(id) {
-    const resultadoId = paramsSchema.safeParse(id);
-    if (!resultadoId.success) {
-      throw new InvalidId(id);
-    }
   }
 }
 

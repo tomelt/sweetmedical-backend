@@ -1,104 +1,134 @@
-import TurnoRepository from '../repositories/turno.repository.js';
-import Turno from '../models/turno.model.js';
-import Agenda from '../models/agenda.model.js';
-import PrestacionService from '../services/practica.service.js';
+import TurnoRepository from "../repositories/turno.repository.js";
+import Turno from "../models/turno.model.js";
+import Agenda from "../models/agenda.model.js";
+import PrestacionService from "../services/practica.service.js";
 import EstadoTurno from "../models/estadoTurno.model.js";
-import { TurnoNotFound, FechaPasadaError, SedeInvalidaError, PracticaNoOfrecidaError, TurnoNoDisponibleError } from '../errors/turno.errors.js';
-import { MedicoService } from './medico.service.js';
-import PacienteService from './paciente.service.js';
+import {
+  TurnoNotFound,
+  FechaPasadaError,
+  SedeInvalidaError,
+  PracticaNoOfrecidaError,
+  TurnoNoDisponibleError,
+} from "../errors/turno.errors.js";
+import { MedicoService } from "./medico.service.js";
+import PacienteService from "./paciente.service.js";
+
 export default class TurnoService {
-    constructor({
-                    turnoRepository = TurnoRepository.instance(),
-                    medicoService = new MedicoService(),
-                    pacienteService = new PacienteService(),
-                    practicaService = PrestacionService.instance(),
-                    agenda = new Agenda()
-                } = {}) {
-        this.turnoRepository = turnoRepository;
-        this.medicoService = medicoService;
-        this.pacienteService = pacienteService;
-        this.practicaService = practicaService;
-        this.agenda = agenda;
-    }
+  constructor({
+    turnoRepository = new TurnoRepository(),
+    medicoService = new MedicoService(),
+    pacienteService = new PacienteService(),
+    practicaService = new PrestacionService(),
+    agenda = new Agenda(),
+  } = {}) {
+    this.turnoRepository = turnoRepository;
+    this.medicoService = medicoService;
+    this.pacienteService = pacienteService;
+    this.practicaService = practicaService;
+    this.agenda = agenda;
+  }
 
-    static instance() {
-        this._instance ||= new this();
-        return this._instance;
-    }
+  findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta) {
+    const medico = this.medicoService.findById(medicoId);
 
-    findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta){
-        const medico = this.medicoService.findById(medicoId);
+    const practica = this.practicaService.findById(practicaId);
 
-        const practica = this.practicaService.findById(practicaId);
+    if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
 
-        if(!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
+    fechaDesde = fechaDesde ?? new Date();
+    fechaHasta = fechaHasta ?? this._sumarDias(fechaDesde, 7);
 
-        fechaDesde = fechaDesde ?? new Date();
-        fechaHasta = fechaHasta ?? this._sumarDias(fechaDesde, 7);
+    const turnosPosibles = this.agenda.generarTurnos(
+      practica,
+      medico,
+      fechaDesde,
+      fechaHasta,
+    );
 
-        const turnosPosibles = this.agenda.generarTurnos(practica, medico, fechaDesde, fechaHasta);
+    return turnosPosibles.filter((turno) => !this._turnoYaReservado(turno));
+  }
 
-        return turnosPosibles.filter(turno => !this._turnoYaReservado(turno));
-    };
+  findById(id) {
+    const idNumerico = Number(id);
+    return this.turnoRepository.findById(idNumerico);
+  }
 
-    findById(id) {
-        const idNumerico = Number(id);
-        return this.turnoRepository.findById(idNumerico);
-    };
+  actualizarEstado(id, nuevoEstado, motivo) {
+    return this.turnoRepository.findById(id).then((turno) => {
+      if (!turno) throw new TurnoNotFound(id);
 
-    actualizarEstado(id, nuevoEstado, motivo) {
-        return this.turnoRepository.findById(id)
-        .then(turno => {
-            if (!turno) throw new TurnoNotFound(id);
-            
-            // El Turno valida internamente la transición (cancelación tardía, etc.)
-            turno.actualizarEstado(nuevoEstado, turno.paciente, motivo ?? 'Actualización de estado');
-            
-            return this.turnoRepository.save(turno);
-        });
-    }
+      // El Turno valida internamente la transición (cancelación tardía, etc.)
+      turno.actualizarEstado(
+        nuevoEstado,
+        turno.paciente,
+        motivo ?? "Actualización de estado",
+      );
 
-    // TODO se puede generar un objeto reserva (como un dto)
-    reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
-        if (fechaHora <= new Date()) throw new FechaPasadaError();
+      return this.turnoRepository.save(turno);
+    });
+  }
 
-        const medico = this.medicoService.findById(medicoId);
-        const paciente = this.pacienteService.findById(pacienteId);
+  // TODO se puede generar un objeto reserva (como un dto)
+  reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
+    if (fechaHora <= new Date()) throw new FechaPasadaError();
 
-        const practica = this.practicaService.findById(practicaId);
+    const medico = this.medicoService.findById(medicoId);
+    const paciente = this.pacienteService.findById(pacienteId);
 
-        const sede = medico.sedes.find(s => s.id === sedeId);
-        if(!sede) throw new SedeInvalidaError(sedeId);
+    const practica = this.practicaService.findById(practicaId);
 
-        if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
+    const sede = medico.sedes.find((s) => s.id === sedeId);
+    if (!sede) throw new SedeInvalidaError(sedeId);
 
-        const costo = practica.getCosto() // TODO estaria bueno que se calculase en base al plan paciente.plan.calcularCosto(practica);
+    if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
 
-        const turnoAReservar = new Turno(null, medico, paciente, fechaHora, sede, practica);
+    const costo = practica.getCosto(); // TODO estaria bueno que se calculase en base al plan paciente.plan.calcularCosto(practica);
 
-        if(this._turnoYaReservado(turnoAReservar)) throw new TurnoNoDisponibleError();
+    const turnoAReservar = new Turno(
+      null,
+      medico,
+      paciente,
+      fechaHora,
+      sede,
+      practica,
+    );
 
-        turnoAReservar.setCosto(costo);
-        turnoAReservar.actualizarEstado(EstadoTurno.RESERVADO, paciente, 'Reserva de turno'); // TODO estaria bueno recibir el motivo
+    if (this._turnoYaReservado(turnoAReservar))
+      throw new TurnoNoDisponibleError();
 
-        return this.turnoRepository.save(turnoAReservar);
-    }
+    turnoAReservar.setCosto(costo);
+    turnoAReservar.actualizarEstado(
+      EstadoTurno.RESERVADO,
+      paciente,
+      "Reserva de turno",
+    ); // TODO estaria bueno recibir el motivo
 
-    _sumarDias(fecha, cantidadDias) {
-        const nuevaFecha = new Date(fecha);
-        nuevaFecha.setDate(fecha.getDate() + cantidadDias);
+    return this.turnoRepository.save(turnoAReservar);
+  }
 
-        return nuevaFecha;
-    }
+  _sumarDias(fecha, cantidadDias) {
+    const nuevaFecha = new Date(fecha);
+    nuevaFecha.setDate(fecha.getDate() + cantidadDias);
 
-    _turnoYaReservado(turno) {
-        const duracionTurnoMins = turno.getPractica().getDuracionTurnoEnMins();
+    return nuevaFecha;
+  }
 
-        const fechaDesde = turno.getFecha();
-        const fechaHasta = new Date( fechaDesde.getTime()+ duracionTurnoMins * 60 * 1000);
+  _turnoYaReservado(turno) {
+    const duracionTurnoMins = turno.getPractica().getDuracionTurnoEnMins();
 
-        const reservados = this.turnoRepository.findByMedicoAndFechaBetween(turno.getMedico(), turno.getFecha(), fechaHasta);
+    const fechaDesde = turno.getFecha();
+    const fechaHasta = new Date(
+      fechaDesde.getTime() + duracionTurnoMins * 60 * 1000,
+    );
 
-        return reservados.some(turnoReservado => turnoReservado.solapadoCon(turno));
-    }
+    const reservados = this.turnoRepository.findByMedicoAndFechaBetween(
+      turno.getMedico(),
+      turno.getFecha(),
+      fechaHasta,
+    );
+
+    return reservados.some((turnoReservado) =>
+      turnoReservado.solapadoCon(turno),
+    );
+  }
 }

@@ -29,7 +29,7 @@ describe("Disponibilidad Router", () => {
           expect(res.body.sede.id).toBe(1);
           expect(res.body.sede.nombre).toBe("sede1");
           expect(res.body.sede.direccion).toBe("dir1");
-          idDisponibilidad = res.body.id; // ← guardás el id real
+          idDisponibilidad = res.body.id;
         });
     });
   });
@@ -52,7 +52,7 @@ describe("Disponibilidad Router", () => {
   describe("PUT", () => {
     test("Si le mando datos validos actualiza la disponibilidad", () => {
       return request
-        .put(`/medicos/1/disponibilidades/${idDisponibilidad}`) // ← usa idDisponibilidad
+        .put(`/medicos/1/disponibilidades/${idDisponibilidad}`)
         .send({
           diaSemana: "LUNES",
           horaDesde: "18:00",
@@ -74,7 +74,7 @@ describe("Disponibilidad Router", () => {
   describe("DELETE", () => {
     test("Si le mando un id valido deberia darme un codigo 204", () => {
       return request
-        .delete(`/medicos/1/disponibilidades/${idDisponibilidad}`) // ← usa idDisponibilidad
+        .delete(`/medicos/1/disponibilidades/${idDisponibilidad}`)
         .then((res) => {
           expect(res.status).toBe(204);
         });

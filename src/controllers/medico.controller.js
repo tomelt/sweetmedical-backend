@@ -1,6 +1,5 @@
-import { MedicoService } from "../services/medico.service.js";
-import { disponibilidadSchema, sedeSchema } from "../esquemas/medicoZod.js";
 import validateZod from "../esquemas/validateZod.js";
+import { MedicoService } from "../services/medico.service.js";
 
 export class MedicoController {
   constructor({ medicoService = new MedicoService() } = {}) {
@@ -18,8 +17,6 @@ export class MedicoController {
 
   //Get Disponibilidades
   getDisponibilidadesHoraria(req, res) {
-    validateZod.validarIdMedico(req.params.id);
-
     const diaSemana = req.query.diaSemana;
 
     if (diaSemana) {
@@ -31,7 +28,16 @@ export class MedicoController {
       .then((disponibilidades) => res.status(200).json(disponibilidades));
   }
 
-  //Update Disponibilidad
+  //Get Disponibilidad
+  getDisponibilidadHoraria(req, res) {
+    return this.medicoService
+      .getDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad)
+      .then((disponibilidad) => res.status(200).json(disponibilidad));
+  }
+
+  //TENGO QUE FIJARME TEMA DE PARSEINT
+
+  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
   updateDisponibilidadHoraria(req, res) {
     const disponibilidadId = parseInt(req.params.idDisponibilidad);
 
@@ -41,21 +47,11 @@ export class MedicoController {
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
-  //Delete Disponibilidad
+  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
   deleteDisponibilidadHoraria(req, res) {
     const disponibilidadId = parseInt(req.params.idDisponibilidad);
     return this.medicoService
       .deleteHorarioDisponible(req.params.id, disponibilidadId)
       .then(() => res.status(204).json({}));
-  }
-
-  //Get Disponibilidad
-  getDisponibilidadHoraria(req, res) {
-    validateZod.validarIdMedico(req.params.id);
-    validateZod.validarIdDisponibilidad(req.params.idDisponibilidad);
-
-    return this.medicoService
-      .getDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 }

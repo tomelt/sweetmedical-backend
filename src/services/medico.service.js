@@ -1,14 +1,9 @@
 import { MedicoRepository } from "../repositories/medico.repository.js";
 import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
-import { DiaSemana } from "../models/diaSemana.model.js";
-import { horarioSchema } from "../esquemas/medicoZod.js";
-import {
-  InvalidTimeError,
-  MedicoNotFound,
-  DisponibilidadNotFound,
-} from "../errors/medico.errores.js";
-import Sede  from "../models/sede.model.js";
+import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
+//PARA QUE SE USA???
 import { id } from "zod/v4/locales";
+
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
@@ -17,26 +12,10 @@ export class MedicoService {
 
   //Post
   createDisponibilidadHoraria(medicoId, dataDisponibilidad) {
-    const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
-    const nSede = new Sede(sede.id, sede.nombre, sede.direccion);
-
-    const disponibilidad = new DisponibilidadHoraria(
-      diaSemana,
-      horaDesde,
-      horaHasta,
-      nSede,
-      this.nextIdDisponibilidad,
-    );
-
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
       this.verificarMedico(medico, medicoId);
-
-      medico.agregarDisponibilidad(disponibilidad);
-
       //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
-
-      this.nextIdDisponibilidad++;
-      return disponibilidad;
+      return this.medicoRepository.saveDisponibilidad(medico, dataDisponibilidad);
     });
   }
 

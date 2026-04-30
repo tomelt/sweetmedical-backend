@@ -10,8 +10,6 @@ const semana = [
   "DOMINGO",
 ];
 
-export const paramsSchema = z.string();
-
 export const querySchema = z.enum(semana);
 
 export const horarioSchema = z.object({
@@ -28,7 +26,7 @@ export const sedeSchema = z.object({
 
 export const disponibilidadSchema = z.object({
   diaSemana: z.enum(semana),
-  horaDesde: z.string().includes(":"),
-  horaHasta: z.string().includes(":"),
-  sede: sedeSchema
+  horaDesde: z.iso.time({ precision: -1 }),
+  horaHasta: z.iso.time({ precision: -1 }),
+  sede: sedeSchema,
 });
