@@ -20,14 +20,12 @@ export class MedicoService {
   }
 
   //Put
-  updateDisponibilidadHoraria(
-    medicoId,
-    disponibilidadId,
-    disponibilidadActualizado,
-  ) {
+  updateDisponibilidadHoraria(medicoId, disponibilidadId, disponibilidadActualizado) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
+      
       medico.validarHorarios(disponibilidadActualizado, disponibilidadId);
       medico.actualizarDisponibilidad(
         disponibilidadId,
@@ -41,6 +39,7 @@ export class MedicoService {
   //Delete
   deleteHorarioDisponible(medicoId, disponibilidadId) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
+
       this.verificarMedico(medico, medicoId);
       this.verificarDisponibilidad(disponibilidadId);
 

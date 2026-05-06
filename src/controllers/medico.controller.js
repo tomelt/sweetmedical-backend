@@ -35,23 +35,16 @@ export class MedicoController {
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
-  //TENGO QUE FIJARME TEMA DE PARSEINT
-
-  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
   updateDisponibilidadHoraria(req, res) {
-    const disponibilidadId = parseInt(req.params.idDisponibilidad);
-
     const dataHorario = validateZod.validarDisponibilidad(req.body);
     return this.medicoService
-      .updateDisponibilidadHoraria(req.params.id, disponibilidadId, dataHorario)
+      .updateDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad, dataHorario)
       .then((disponibilidad) => res.status(200).json(disponibilidad));
   }
 
-  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
   deleteDisponibilidadHoraria(req, res) {
-    const disponibilidadId = parseInt(req.params.idDisponibilidad);
     return this.medicoService
-      .deleteHorarioDisponible(req.params.id, disponibilidadId)
+      .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
       .then(() => res.status(204).json({}));
   }
 }
