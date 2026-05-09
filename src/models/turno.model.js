@@ -93,4 +93,8 @@ export default class Turno {
         return this.costo;
     }
 
+    esEnSede(sedeId) {
+        return this.sede.esSede(sedeId);
+    }
+
 }
