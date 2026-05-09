@@ -28,27 +28,49 @@ export default class TurnoService {
     this.agenda = agenda;
   }
 
-  findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta) {
-    const medico = this.medicoService.findById(medicoId);
+  getTurnosDisponibles({ medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
+    let medicosYPracticas = this._resolverMedicosYPracticas(medicoId, practicaId);
 
-    const practica = this.practicaService.findById(practicaId);
+    const {fechaDesde: desde, fechaHasta: hasta} = this._resolverFechas(fechaDesde, fechaHasta);
 
-    if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
-
-    fechaDesde = fechaDesde ?? new Date();
-    fechaHasta = fechaHasta ?? this._sumarDias(fechaDesde, 7);
-
-    const turnosPosibles = this.agenda.generarTurnos(
-      practica,
-      medico,
-      fechaDesde,
-      fechaHasta,
+    let turnosPosibles = medicosYPracticas.flatMap(({medico, practica}) =>
+        this.agenda.generarTurnos(medico, practica, desde, hasta)
     );
 
-    return turnosPosibles.filter((turno) => !this._turnoYaReservado(turno));
+    if(sedeId) {
+      turnosPosibles = turnosPosibles.filter(turno => turno.esEnSede(sedeId));
+    }
+
+    return turnosPosibles.filter(turno => !this._turnoYaReservado(turno));
   }
 
-  findById(id) {
+  // Si un medico viene con una practica puntual que NO tiene entonces se devuelve una lista vacia.
+  _resolverMedicosYPracticas(medicoId, practicaId) {
+    const medicosPromise = medicoId ? this.medicoService.getMedicoById(medicoId).then(medico => [medico]) : this.medicoService.getAll();
+
+    return medicosPromise.then(medicos => {
+      return this._combinarMedicosPracticas(medicos, practicaId);
+    });
+  }
+
+  _combinarMedicosPracticas(medicos, practicaId) {
+    //flatMap me permite eliminar medicos que no tengan esa practica, si es que se dá el caso en que se piden todos.
+    return medicos.flatMap(medico => {
+      if(practicaId) {
+        const practica = medico.practicaPorId(practicaId);
+        return practica ? [{medico, practica}] : [];
+      }
+      return medico.practicasQueOfrece().map(practica => ({medico, practica}));
+    });
+  }
+
+  _resolverFechas(desde, hasta) {
+    const fechaDesde = desde ?? new Date();
+    const fechaHasta = hasta ?? this._sumarDias(fechaDesde, 7);
+    return {fechaDesde, fechaHasta};
+  }
+
+  getById(id) {
     const idNumerico = Number(id);
     return this.turnoRepository.findById(idNumerico);
   }
@@ -68,7 +90,6 @@ export default class TurnoService {
     });
   }
 
-  // TODO se puede generar un objeto reserva (como un dto)
   reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
     if (fechaHora <= new Date()) throw new FechaPasadaError();
 
