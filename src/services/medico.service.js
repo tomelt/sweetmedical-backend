@@ -10,6 +10,20 @@ export class MedicoService {
     this.nextIdDisponibilidad = 1;
   }
 
+  getById(medicoId) {
+    return this.medicoRepository.findMedicoById(medicoId)
+        .then(medico => {
+          if(!medico) throw new MedicoNotFound(medicoId);
+          return medico;
+        })
+  }
+
+  getAll() {
+    return this.medicoRepository.findAll().then(medicos => {
+      return medicos;
+    })
+  }
+
   //Post
   createDisponibilidadHoraria(medicoId, dataDisponibilidad) {
     return this.medicoRepository.findMedicoById(medicoId).then((medico) => {

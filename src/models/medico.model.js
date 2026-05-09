@@ -68,5 +68,13 @@ export default class Medico {
 
     if (noDisponible) throw new DisponibilidadAlreadyExistsError();
   }
+
+  practicaPorId(practicaId) {
+    return this.practicas.find(practica => practicaId === practica.getId());
+  }
+
+  practicasQueOfrece() {
+    return this.practicas;
+  }
 }
 

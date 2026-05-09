@@ -18,6 +18,14 @@ export class MedicoRepository {
     });
   }
 
+  findAll() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        resolve(this.medicos);
+      })
+    })
+  }
+
   saveDisponibilidad(medico, dataDisponibilidad){
     const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
     const unaSede = new Sede(sede.id, sede.nombre, sede.direccion);
