@@ -3,7 +3,6 @@ import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
 } from "../errors/medico.errores.js";
-import { DisponibilidadHoraria } from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {

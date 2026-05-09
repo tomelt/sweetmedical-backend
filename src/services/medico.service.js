@@ -1,8 +1,5 @@
 import { MedicoRepository } from "../repositories/medico.repository.js";
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
 import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
-//PARA QUE SE USA???
-import { id } from "zod/v4/locales";
 
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
