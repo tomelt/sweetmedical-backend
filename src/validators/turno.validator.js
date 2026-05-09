@@ -15,7 +15,7 @@ export class TurnoValidator {
   }
 
   validarFiltroTurnosDisponibles(params) {
-    return FiltroTurnosDisponibles.safeParseAsync(params)
+    const result = FiltroTurnosDisponibles.safeParseAsync(params)
         .then(result => {
 
           if(!result.success) {
@@ -24,6 +24,8 @@ export class TurnoValidator {
 
           return result.data;
         })
+
+    return result.data;
   }
 
   validarActualizarEstado(body) {
