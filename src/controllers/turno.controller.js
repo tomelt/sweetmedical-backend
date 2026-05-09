@@ -8,7 +8,7 @@ export default class TurnoController {
   }
 
   getTurnoById(req, res) {
-    return this.turnoService.findById(req.params.id).then((turno) => {
+    return this.turnoService.getById(req.params.id).then((turno) => {
       if (!turno) throw new TurnoNotFound(req.params.id);
       return res.status(200).json(turno);
     });
@@ -16,7 +16,7 @@ export default class TurnoController {
 
   getTurnosDisponibles(req, res, next) {
       turnoValidator.validarFiltroTurnosDisponibles(req.query)
-          .then(filtro => this.turnoService.findTurnosDisponibles(filtro)) // TODO volver el service async
+          .then(filtro => this.turnoService.getTurnosDisponibles(filtro))
           .then(turnos => res.status(200).json(turnos))
           .catch(next); // pateo cualquier error que venga del validador o del service al handler.
   }
