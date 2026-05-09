@@ -1,7 +1,10 @@
 import TurnoRepository from "../repositories/turno.repository.js";
 import Turno from "../models/turno.model.js";
 import Agenda from "../models/agenda.model.js";
-import PrestacionService from "../services/practica.service.js";
+
+// import PrestacionService from "../services/practica.service.js";
+import { PracticaService } from "../services/practica.service.js"
+
 import EstadoTurno from "../models/estadoTurno.model.js";
 import {
   TurnoNotFound,
@@ -18,7 +21,10 @@ export default class TurnoService {
     turnoRepository = new TurnoRepository(),
     medicoService = new MedicoService(),
     pacienteService = new PacienteService(),
-    practicaService = new PrestacionService(),
+    
+    // practicaService = new PrestacionService(),
+    practicaService = new PracticaService(),
+    
     agenda = new Agenda(),
   } = {}) {
     this.turnoRepository = turnoRepository;

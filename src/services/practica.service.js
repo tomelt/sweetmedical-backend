@@ -1,3 +1,17 @@
+import { PracticaRepository } from "../repositories/practica.repository.js";
+import { MedicoService } from "./medico.service.js";
+export class PracticaService {
+    constructor(
+        { practicaRepository = new PracticaRepository(), medicoService = new MedicoService() } = {}) {
+
+        this.practicaRepository = practicaRepository;
+        this.medicoService = medicoService
+    }
+
+    //TODO
+}
+
+/*
 export default class PracticaService {
   contructor({
     especialidadRepository = EspecialidadRepository.instance(),
@@ -18,3 +32,4 @@ export default class PracticaService {
     return this.practicaRepository.findById(practicaId);
   }
 }
+*/
