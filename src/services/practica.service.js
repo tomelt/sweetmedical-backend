@@ -9,9 +9,15 @@ export class PracticaService {
     }
 
     //TODO
+    createPractica(medicoId,dataPractica){}
+    getpracticas(medicoId){}
+    getPractica(medicoId, practicaId){}
+    updatePractica(medicoId, practicaId, dataPractica) {}
+    deletePractica(medicoId,practicaId){}
 }
 
 /*
+//TODO: VER QUE ES ESTOOOOO
 export default class PracticaService {
   contructor({
     especialidadRepository = EspecialidadRepository.instance(),

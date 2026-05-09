@@ -10,4 +10,9 @@ export class EspecialidadService {
     }
 
     //TODO
+    createEspecialidad(medicoId,dataEspecialidad){}
+    getEspecialidades(medicoId){}
+    getEspecialidad(medicoId, especialidadId){}
+    updateEspecialidad(medicoId, especialidadId, dataEspecialidad) {}
+    deleteEspecialidad(medicoId,especialidadId){}
 }
