@@ -1,4 +1,4 @@
-import convertirAMinutos from "../utils/utils.js";
+import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
@@ -74,6 +74,14 @@ export default class Medico {
 
   practicasQueOfrece() {
     return this.practicas;
+  }
+
+  mismoMedico(medico) {
+    return this.id === medico.getId();
+  }
+
+  getId() {
+    return this.id;
   }
 }
 
