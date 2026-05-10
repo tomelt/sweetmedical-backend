@@ -31,21 +31,23 @@ export default class Turno {
         this.fecha = new Date()
     }
 
+    getInicio() {
+        return this.fecha;
+    }
+
+    getFin() {
+        return new Date(
+            this.fecha.getTime() + this.practica.getDuracionTurnoEnMins() * 60 * 1000
+        );
+    }
+
+    esDelMismoMedicoQue(otroTurno) {
+        return this.medico.mismoMedico(otroTurno.getMedico());
+    }
+
     solapadoCon(otroTurno) {
-        const mismoMedico = this.medico.getId() === otroTurno.getMedico().getId();
-
-        const inicioTurno = this.fecha.getTime()
-        const finTurno = inicioTurno + this.practica.getDuracionTurnoEnMins() * 60 * 1000;
-
-        const inicioOtroTurno = otroTurno.getFecha().getTime();
-        const finOtroTurno = inicioOtroTurno + otroTurno.getPractica().getDuracionTurnoEnMins() * 60 * 1000;
-
-        // Es la negacion de:
-        // - Este turno no empieza antes de que el otro termine
-        // - Este turno no termina despues de que el otro empiece
-        const horarioSolapado = inicioTurno < finOtroTurno && finTurno > inicioOtroTurno;
-
-        return mismoMedico && horarioSolapado;
+        if (!this.esDelMismoMedicoQue(otroTurno)) return false;
+        return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
     _validarEstado(estado, fechaActual) {

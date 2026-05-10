@@ -6,15 +6,18 @@ describe('Agenda', () => {
     const agenda = new Agenda();
 
     const practicaMock = {
-        duracionTurnoEnMins: 30
+        getDuracionTurnoEnMins: () => 30
     };
 
     const sedeMock = { id: 1, nombre: 'Centro' };
 
     const medicoMock = {
-        disponibilidades: [
-            { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '12:00', sede: sedeMock }
-        ]
+        disponibilidades: [{
+            getDiaSemana: () => DiaSemana.LUNES,
+            horaDesde: '09:00',
+            horaHasta: '12:00',
+            sede: sedeMock
+        }]
     };
 
     it('genera 6 turnos de 30min en una franja de 3 horas', () => {
@@ -61,7 +64,12 @@ describe('Agenda', () => {
         // Franja de 09:00 a 11:45 con turnos de 30min
         const medicoFranjaImpar = {
             disponibilidades: [
-                { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '11:45', sede: sedeMock }
+                {
+                    getDiaSemana: () => DiaSemana.LUNES,
+                    horaDesde: '09:00',
+                    horaHasta: '11:45',
+                    sede: sedeMock
+                }
             ]
         };
 
@@ -82,8 +90,18 @@ describe('Agenda', () => {
     it('genera turnos para múltiples días', () => {
         const medicoVariasDisp = {
             disponibilidades: [
-                { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '10:00', sede: sedeMock },
-                { diaSemana: DiaSemana.MARTES, horaDesde: '14:00', horaHasta: '15:00', sede: sedeMock }
+                {
+                    getDiaSemana: () => DiaSemana.LUNES,
+                    horaDesde: '09:00',
+                    horaHasta: '10:00',
+                    sede: sedeMock
+                },
+                {
+                    getDiaSemana: () => DiaSemana.MARTES,
+                    horaDesde: '14:00',
+                    horaHasta: '15:00',
+                    sede: sedeMock
+                }
             ]
         };
 
@@ -98,7 +116,9 @@ describe('Agenda', () => {
     });
 
     it('respeta la duración distinta según la práctica', () => {
-        const practicaCorta = { duracionTurnoEnMins: 15 };
+        const practicaCorta = {
+            getDuracionTurnoEnMins: () => 15
+        };
 
         const lunes = new Date('2026-05-04T00:00:00');
         const finLunes = new Date('2026-05-04T23:59:59');
