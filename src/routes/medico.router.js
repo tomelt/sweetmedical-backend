@@ -16,4 +16,8 @@ router
   .delete((req, res) => medicoController.deleteDisponibilidadHoraria(req, res))
   .get((req, res) => medicoController.getDisponibilidadHoraria(req, res));
 
+router
+  .route("/:id/turnos")  //Si quiero ver los detalles de algun turno que tiene, hace el get a /turnos/:idTurno
+  .get((req, res) => medicoController.getTurnosMedico(req, res));
+
 export default router;

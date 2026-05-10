@@ -1,12 +1,15 @@
 import { MedicoRepository } from "../repositories/medico.repository.js";
 import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
 import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
+import TurnoRepository from "../repositories/turno.repository.js";
 //PARA QUE SE USA???
 import { id } from "zod/v4/locales";
 
 export class MedicoService {
-  constructor({ medicoRepository = new MedicoRepository() } = {}) {
+  constructor({ medicoRepository = new MedicoRepository(),
+               turnoRepository = new TurnoRepository()} = {}) {
     this.medicoRepository = medicoRepository;
+    this.turnoRepository = turnoRepository;
     this.nextIdDisponibilidad = 1;
   }
 
@@ -75,6 +78,10 @@ export class MedicoService {
 
       return disponibilidad;
     });
+  }
+
+  getTurnosPorIdMedico(idMedico){
+    return this.turnoRepository.findTurnoByMedicoId(idMedico);
   }
 
   verificarMedico(unMedico, medicoId) {

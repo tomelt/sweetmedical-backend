@@ -47,4 +47,9 @@ export class MedicoController {
       .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
       .then(() => res.status(204).json({}));
   }
+
+  getTurnosMedico(req, res) {
+    return this.medicoService.getTurnosPorIdMedico(req.params.id)
+      .then(turnos => res.status(200).json(turnos));
+  }
 }
