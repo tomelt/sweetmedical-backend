@@ -6,6 +6,24 @@ export class MedicoError extends Error {
   }
 }
 
+export class InvalidMedicoError extends MedicoError {
+  constructor(medico) {
+    super(400, `Médico: ${medico} inválido`);
+  }
+}
+
+export class InvalidSedeError extends MedicoError {
+  constructor(sede) {
+    super(400, `Sede: ${sede} inválida`);
+  }
+}
+
+export class MedicoAlreadyExists extends MedicoError {
+  constructor(matricula) {
+    super(409, `El médico con matricula ${matricula} ya existe`);
+  }
+}
+
 export class InvalidTimeError extends MedicoError {
   constructor() {
     super(400, "Horario inválido");

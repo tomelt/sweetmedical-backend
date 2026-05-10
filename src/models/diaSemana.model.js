@@ -1,5 +1,3 @@
-//Deberiamos cambiarlo a como lo tenemos en zod?
-
 export const DiaSemana = Object.freeze({
   LUNES: "LUNES",
   MARTES: "MARTES",

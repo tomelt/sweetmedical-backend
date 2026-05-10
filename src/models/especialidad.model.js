@@ -1,12 +1,7 @@
-
 export default class Especialidad {
-    constructor(id, nombre, practicas) {
-        this.id = id ?? null;
+    constructor(nombre, practicas) {
         this.nombre = nombre;
-        this.practicas = practicas ?? [];
+        this.practicas = [];
     }
-
-    getPracticas() {
-        return this.practicas;
-    }
+    
 }

@@ -1,19 +1,27 @@
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
-import Sede from "../models/sede.model.js";
+import { DisponibilidadModel }  from "../schemas/bdSchemas/disponibilidad.schema.js";
 
-export class DisponibilidadRepository {
-  constructor() {
-    this.nextIdDisponibilidad = 1;
-  }
+export default class DisponibilidadRepository {
+    constructor() {
+        this.disponibilidadModel = DisponibilidadModel;
+    }
 
-  saveDisponibilidad(medico, dataDisponibilidad){
-    const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
-    const unaSede = new Sede(sede.id, sede.nombre, sede.direccion);
+    async save(disponibilidad) {
+        return await this.disponibilidadModel.create(disponibilidad);
+    }
 
-    const disponibilidad = new DisponibilidadHoraria(diaSemana, horaDesde, horaHasta, unaSede, this.nextIdDisponibilidad);
-    medico.agregarDisponibilidad(disponibilidad);
-    this.nextIdDisponibilidad++;
+    async findByMedicoId(medicoId) {
+        return await this.disponibilidadModel.find({ medico: medicoId });
+    }
 
-    return disponibilidad;
-  }
+    async delete(id) {
+        await this.disponibilidadModel.findByIdAndDelete(id);
+    }
+
+    async findById(id) {
+        return await this.disponibilidadModel.findById(id);
+    }
+
+    async update(id, disponibilidad) {
+        return await this.disponibilidadModel.findByIdAndUpdate(id, disponibilidad, { returnDocument: 'after' });
+    }
 }

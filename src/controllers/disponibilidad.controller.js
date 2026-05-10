@@ -1,50 +1,53 @@
-import validateZod from "../esquemas/validateZod.js";
-import { DisponibilidadService } from "../services/disponibilidad.service.js";
+import zodValidator from "../validators/zod.validator.js";
 
-export class DisponibilidadController {
-  constructor({ disponibilidadService = new DisponibilidadService() } = {}) {
+export default class DisponibilidadController {
+  constructor(disponibilidadService) {
     this.disponibilidadService = disponibilidadService;
   }
 
-  //Post Disponibilidad
-  createDisponibilidadHoraria(req, res) {
-    const dataDisponibilidad = validateZod.validarDisponibilidad(req.body);
-
-    return this.disponibilidadService
-      .createDisponibilidadHoraria(req.params.id, dataDisponibilidad)
-      .then((disp) => res.status(201).json(disp));
-  }
-
-  //Get Disponibilidades
-  getDisponibilidadesHoraria(req, res) {
-    const diaSemana = req.query.diaSemana;
-
-    if (diaSemana) {
-      validateZod.validarDiaSemana(req.query.diaSemana);
+  async create(req, res) {
+    try {
+      const data = zodValidator.validarDisponibilidad(req.body);
+      const disponibilidad = await this.disponibilidadService.create(req.params.id, data);
+      res.status(201).json(disponibilidad);
+    } catch (error) {
+      const status = error.status || 500;
+      res.status(status).json({ error: error.message });
     }
-
-    return this.disponibilidadService
-      .getHorariosDisponibles(req.params.id, req.query.diaSemana)
-      .then((disponibilidades) => res.status(200).json(disponibilidades));
   }
 
-  //Get Disponibilidad
-  getDisponibilidadHoraria(req, res) {
-    return this.disponibilidadService
-      .getDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
+  async delete(req, res) {
+    try {
+      await this.disponibilidadService.delete(req.params.disponibilidadId);
+      res.status(204).send();
+    } catch (error) {
+      const status = error.status || 500;
+      res.status(status).json({ error: error.message });
+    }
   }
 
-  updateDisponibilidadHoraria(req, res) {
-    const dataHorario = validateZod.validarDisponibilidad(req.body);
-    return this.disponibilidadService
-      .updateDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad, dataHorario)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
+  async findAll(req, res) {
+    try {
+      const disponibilidades = await this.disponibilidadService.findAll(req.params.id);
+      res.status(200).json(disponibilidades);
+    } catch (error) {
+      const status = error.status || 500;
+      res.status(status).json({ error: error.message });
+    }
   }
 
-  deleteDisponibilidadHoraria(req, res) {
-    return this.disponibilidadService
-      .deleteHorarioDisponible(req.params.id, req.params.idDisponibilidad)
-      .then(() => res.status(204).json({}));
+  async update(req, res) {
+    try {
+      const data = zodValidator.validarDisponibilidadUpdate(req.body);
+      const disponibilidad = await this.disponibilidadService.update(req.params.disponibilidadId, data);
+      res.status(200).json(disponibilidad);
+    } catch (error) {
+      const status = error.status || 500;
+      res.status(status).json({ error: error.message });
+    }
   }
+  
+
+
+  
 }

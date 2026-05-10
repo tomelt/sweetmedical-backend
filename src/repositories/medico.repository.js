@@ -1,35 +1,37 @@
-import {MedicoModel} from "../schemas/dbSchemas/medico.schema.js";
-import mongoose from 'mongoose';
+import { MedicoModel } from "../schemas/bdSchemas/medico.schema.js";
 
-export class MedicoRepository {
-  constructor() {
-    this.model = MedicoModel;
-  }
+export default class MedicoRepository {
+    constructor() {
+        this.medicoModel = MedicoModel;
+    }
 
-  findMedicoById(medicoId) {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        return this.model.findById(medicoId);
-      });
-    });
-  }
+    async create(medico) {
+        return await this.medicoModel.create(medico);
+    }
 
-  save(medico) {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        const medicoGuardado = new this.model(medico);
-        return medicoGuardado.save();
-      });
-    });
-  } 
+    async delete(medicoId) {
+        await this.medicoModel.findByIdAndDelete(medicoId);
+    }
 
-  findByName(nombre) {
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        return this.model.findOne({ nombre });
-      });
-    });
-  }
+    async findByMatricula(matricula) {
+        return await this.medicoModel.findOne({ matricula });
+    }
 
-     
+    async findById(medicoId) {
+        return await this.medicoModel.findById(medicoId);
+    }
+
+    // medico.repository.js
+    async addDisponibilidad(medicoId, disponibilidadId) {
+        return await this.medicoModel.findByIdAndUpdate(medicoId, 
+            {$push: { disponibilidades: disponibilidadId }}, 
+            { returnDocument: 'after' });
+    }
+
+    async findAllByMedicoId(idMedico) {
+        const medico = await this.medicoModel.findById(idMedico).populate('disponibilidades');
+        return medico ? medico.disponibilidades : [];
+    }
+
+
 }

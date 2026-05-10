@@ -1,50 +1,39 @@
 import express from "express";
-import { DisponibilidadController } from "../controllers/disponibilidad.controller.js";
-import { EspecialidadController } from "../controllers/especialidad.controller.js";
-import { PracticaController } from "../controllers/practica.controller.js";
-import { MedicoController } from "../controllers/medico.controller.js";
+import MedicoController from "../controllers/medico.controller.js";
+import MedicoService from "../services/medico.service.js";
+import MedicoRepository from "../repositories/medico.repository.js";
+import DisponibilidadController from "../controllers/disponibilidad.controller.js";
+import DisponibilidadService from "../services/disponibilidad.service.js";
+import DisponibilidadRepository from "../repositories/disponibilidad.repository.js";
 
-const disponibilidadController = new DisponibilidadController();
-const especialidadController = new EspecialidadController();
-const practicaController = new PracticaController()
-const medicoController = new MedicoController();
+const medicoRepository = new MedicoRepository();
+const medicoService = new MedicoService(medicoRepository);
+const medicoController = new MedicoController(medicoService);
+
+const disponibilidadRepository = new DisponibilidadRepository();
+const disponibilidadService = new DisponibilidadService(medicoRepository, disponibilidadRepository);
+const disponibilidadController = new DisponibilidadController(disponibilidadService);
 
 const router = express.Router();
 
 router
+  .route("/")
+  .post((req, res) => medicoController.create(req, res))
+
+router
+  .route("/:id")
+  .delete((req, res) => medicoController.delete(req, res));
+
+router
   .route("/:id/disponibilidades")
-  .get((req, res) => disponibilidadController.getDisponibilidadesHoraria(req, res))
-  .post((req, res) => disponibilidadController.createDisponibilidadHoraria(req, res));
+  .post((req, res) => disponibilidadController.create(req, res))
+  .get((req, res) => disponibilidadController.findAll(req, res));
 
 router
-  .route("/:id/disponibilidades/:idDisponibilidad")
-  .put((req, res) => disponibilidadController.updateDisponibilidadHoraria(req, res))
-  .delete((req, res) => disponibilidadController.deleteDisponibilidadHoraria(req, res))
-  .get((req, res) => disponibilidadController.getDisponibilidadHoraria(req, res));
+  .route("/:id/disponibilidades/:disponibilidadId")
+  .delete((req, res) => disponibilidadController.delete(req, res))
+  .patch((req, res) => disponibilidadController.update(req, res))
 
-router
-  .route("/:id/especialidades")
-  .get((req, res) => especialidadController.getEspecialidades(req, res))
-  .post((req, res) => especialidadController.createEspecialidad(req, res));
 
-router
-  .route("/:id/especialidades/:idEspecialidad")
-  .put((req, res) => especialidadController.updateEspecialidad(req, res))
-  .delete((req, res) => especialidadController.deleteEspecialidad(req, res))
-  .get((req, res) => especialidadController.getEspecialidad(req, res));
-
-router
-  .route("/:id/practicas")
-  .get((req, res) => practicaController.getpracticas(req, res))
-  .post((req, res) => practicaController.createPractica(req, res));
-
-router
-  .route("/:id/practicas/:idPractica")
-  .put((req, res) => practicaController.updatePractica(req, res))
-  .delete((req, res) => practicaController.deletePractica(req, res))
-  .get((req, res) => practicaController.getPractica(req, res));
-router
-  .route()
-  .post((req, res) => medicoController.create(req, res));
 
 export default router;

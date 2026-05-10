@@ -1,4 +1,4 @@
-import { InvalidTimeError } from "../errors/medico.errores.js";
+import { InvalidTimeError } from "../errors/medico.errors.js";
 
 // Medico - Disponibilidad Horaria: Convirte un horario formato "hh:mm" a minutos
 export default function convertirAMinutos(sHorario) {

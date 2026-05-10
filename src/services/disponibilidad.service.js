@@ -1,83 +1,63 @@
-import { MedicoService } from "./medico.service.js";
-import { DisponibilidadRepository } from "../repositories/disponibilidad.repository.js"
-import { DisponibilidadNotFound, } from "../errors/medico.errores.js";
-//PARA QUE SE USA???
-import { id } from "zod/v4/locales";
+import { MedicoNotFound, DisponibilidadNotFound } from '../errors/medico.errors.js';
+import Disponibilidad from '../models/disponibilidad.model.js';
 
-export class DisponibilidadService {
-  constructor(
-    { disponibilidadRepository = new DisponibilidadRepository(), medicoService = new MedicoService() } = {}) {
+export default class DisponibilidadService {
+    constructor(medicoRepository, disponibilidadRepository) {
+        this.medicoRepository = medicoRepository;
+        this.disponibilidadRepository = disponibilidadRepository;
+    }
 
-    this.disponibilidadRepository = disponibilidadRepository;
-    this.medicoService = medicoService
-  }
+    toDto(disponibilidad) {
+        return {
+            id: disponibilidad._id,
+            dia: disponibilidad.dia,
+            horaDesde: disponibilidad.horaDesde,
+            horaHasta: disponibilidad.horaHasta,
+            sede: disponibilidad.sede
+        };
+    }
 
-  //Post
-  createDisponibilidadHoraria(medicoId, dataDisponibilidad) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
+    async create(idMedico, data) {
+        const medico = await this.validarMedico(idMedico);
+        const nuevaDisponibilidad = new Disponibilidad(data.dia, data.horaDesde, data.horaHasta, data.sede);
 
-        //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
-        return this.disponibilidadRepository.saveDisponibilidad(medico, dataDisponibilidad);
-      })
-  }
+        const dispGuardada = await this.disponibilidadRepository.save({ ...nuevaDisponibilidad, medico: idMedico });
+        await this.medicoRepository.addDisponibilidad(idMedico, dispGuardada._id);
 
-  //Put
-  updateDisponibilidadHoraria(medicoId, disponibilidadId, disponibilidadActualizado) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-        this.verificarDisponibilidad(medico, disponibilidadId);
+        return this.toDto(dispGuardada);
+    }
 
-        medico.validarHorarios(disponibilidadActualizado, disponibilidadId);
-        medico.actualizarDisponibilidad(
-          disponibilidadId,
-          disponibilidadActualizado,
-        );
-
-        return disponibilidadActualizado;
-      })
-  }
-
-  //Delete
-  deleteHorarioDisponible(medicoId, disponibilidadId) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-        this.verificarDisponibilidad(medico, disponibilidadId);
-        medico.eliminarDisponibilidad(disponibilidadId);
-      })
-  }
-
-  //Get Disponibilidades seria mejor nombre tal vez getHorariosDiaSemana
-  getHorariosDisponibles(medicoId, diaSemana) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-
-        let disponibilidades = medico.disponibilidades;
-
-        if (diaSemana) {
-          disponibilidades = disponibilidades.filter(
-            (d) => d.diaSemana === diaSemana,
-          );
+    async validarMedico(medicoId) {
+        const medico = await this.medicoRepository.findById(medicoId);
+        if (!medico) {
+            throw new MedicoNotFound(medicoId);
         }
-        return disponibilidades;
-      })
-  }
+        return medico;
+    }
 
-  //Get Disponibilidad seria getHorariosPorIdDisponibilidad
-  getDisponibilidadHoraria(medicoId, idDisponibilidad) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-        const disponibilidadId = parseInt(idDisponibilidad);
-        const disponibilidad = medico.encontrarDisponibilidad(disponibilidadId);
+    async findAll(idMedico) {
+        await this.validarMedico(idMedico);
+        const disponibilidades = await this.disponibilidadRepository.findByMedicoId(idMedico);
+        return disponibilidades.map(disp => this.toDto(disp));
+    }
 
-        if (!disponibilidad) throw new DisponibilidadNotFound(idDisponibilidad);
+    async delete(idDisponibilidad) {
+        await this.validarDisponibilidad(idDisponibilidad);
+        await this.disponibilidadRepository.delete(idDisponibilidad);
+    }
 
+    async validarDisponibilidad(idDisponibilidad) {
+        const disponibilidad = await this.disponibilidadRepository.findById(idDisponibilidad);
+        if (!disponibilidad) {
+            throw new DisponibilidadNotFound(idDisponibilidad);
+        }
         return disponibilidad;
-      })
-  }
+    }
 
-  verificarDisponibilidad(medico, idDisponibilidad) {
-    if (!medico.tieneDisponibilidad(idDisponibilidad))
-      throw new DisponibilidadNotFound(idDisponibilidad);
-  }
+    async update(idDisponibilidad, data) {
+        await this.validarDisponibilidad(idDisponibilidad);
+        const disponibilidadActualizada = await this.disponibilidadRepository.update(idDisponibilidad, data);
+        return this.toDto(disponibilidadActualizada);
+    }
+        
 }
