@@ -41,12 +41,16 @@ export default class Turno {
         );
     }
 
-    esDelMismoMedicoQue(otroTurno) {
+    mismoMedico(otroTurno) {
         return this.medico.mismoMedico(otroTurno.getMedico());
     }
 
+    atendidoPor(medico) {
+        return this.medico.mismoMedico(medico);
+    }
+
     solapadoCon(otroTurno) {
-        if (!this.esDelMismoMedicoQue(otroTurno)) return false;
+        if (!this.mismoMedico(otroTurno)) return false;
         return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
@@ -65,6 +69,11 @@ export default class Turno {
     estaEntre(fecha1, fecha2){
         console.log("Comparacion entre fechas: \n Fecha1=", fecha1, " Fecha2=", fecha2)
         return this.fecha <= fecha2 && this.fecha >= fecha1
+    }
+
+    activo() {
+        return this.estadoTurno === EstadoTurno.CONFIRMADO
+            || this.estadoTurno === EstadoTurno.RESERVADO;
     }
 
     setCosto(costo) {
