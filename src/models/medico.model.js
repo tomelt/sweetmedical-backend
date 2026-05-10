@@ -6,14 +6,11 @@ import {
 import { DisponibilidadHoraria } from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
-  constructor(id, usuario, matricula, nombre, especialidades) {
-    this.id = id;
-    this.usuario = usuario;
+  constructor(matricula, nombre) {
+    // this.usuario = usuario;
     this.matricula = matricula;
     this.nombre = nombre;
-    this.especialidades = especialidades;
-    this.practicas = [];
-    this.sedes = [];
+    this.especialidades = [];
     this.disponibilidades = [];
   }
 

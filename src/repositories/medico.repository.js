@@ -1,16 +1,35 @@
-import  Medico from "../models/medico.model.js";
+import {MedicoModel} from "../schemas/dbSchemas/medico.schema.js";
+import mongoose from 'mongoose';
+
 export class MedicoRepository {
   constructor() {
-    const medico = new Medico("1", "usuario1", "MP1234", "Dr. Pérez", []);
-    this.medicos = [medico];
+    this.model = MedicoModel;
   }
 
   findMedicoById(medicoId) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
-        resolve(this.medicos.find((medico) => medico.id === medicoId));
+        return this.model.findById(medicoId);
       });
     });
-  }  
+  }
 
+  save(medico) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const medicoGuardado = new this.model(medico);
+        return medicoGuardado.save();
+      });
+    });
+  } 
+
+  findByName(nombre) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        return this.model.findOne({ nombre });
+      });
+    });
+  }
+
+     
 }

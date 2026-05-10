@@ -5,5 +5,10 @@ export class MedicoController {
   constructor({ medicoService = new MedicoService() } = {}) {
     this.medicoService = medicoService;
   }
-  // Lo elimino?? 
+  
+  create(req, res) {
+    return this.medicoService
+      .create(req.body)
+      .then((disp) => res.status(201).json(disp));
+  }
 }

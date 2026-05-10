@@ -2,10 +2,12 @@ import express from "express";
 import { DisponibilidadController } from "../controllers/disponibilidad.controller.js";
 import { EspecialidadController } from "../controllers/especialidad.controller.js";
 import { PracticaController } from "../controllers/practica.controller.js";
+import { MedicoController } from "../controllers/medico.controller.js";
 
 const disponibilidadController = new DisponibilidadController();
 const especialidadController = new EspecialidadController();
 const practicaController = new PracticaController()
+const medicoController = new MedicoController();
 
 const router = express.Router();
 
@@ -41,5 +43,8 @@ router
   .put((req, res) => practicaController.updatePractica(req, res))
   .delete((req, res) => practicaController.deletePractica(req, res))
   .get((req, res) => practicaController.getPractica(req, res));
+router
+  .route()
+  .post((req, res) => medicoController.create(req, res));
 
 export default router;
