@@ -2,7 +2,7 @@ import {
   querySchema,
   disponibilidadSchema,
   horarioSchema,
-} from "./medicoZod.js";
+} from "../schemas/medicoZod.js";
 
 import {
   InvalidTimeError,

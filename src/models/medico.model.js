@@ -39,7 +39,7 @@ export default class Medico {
 
   tieneDisponibilidad(id) {
     return this.disponibilidades.some(
-      (disponibilidad) => disponibilidad.id == id,
+      (disponibilidad) => disponibilidad.id === id,
     );
   }
 
@@ -58,7 +58,7 @@ export default class Medico {
 
   encontrarDisponibilidad(idDisponibilidad) {
     return this.disponibilidades.find(
-      (disponibilidad) => disponibilidad.id == idDisponibilidad,
+      (disponibilidad) => disponibilidad.id === idDisponibilidad,
     );
   }
 
