@@ -18,21 +18,21 @@ const router = express.Router();
 
 router
   .route("/")
-  .post((req, res) => medicoController.create(req, res))
+  .post((req, res, next) => medicoController.create(req, res, next));
 
 router
   .route("/:id")
-  .delete((req, res) => medicoController.delete(req, res));
+  .delete((req, res, next) => medicoController.delete(req, res, next));
 
 router
   .route("/:id/disponibilidades")
-  .post((req, res) => disponibilidadController.create(req, res))
-  .get((req, res) => disponibilidadController.findAll(req, res));
+  .post((req, res, next) => disponibilidadController.create(req, res, next))
+  .get((req, res, next) => disponibilidadController.findAll(req, res, next));
 
 router
   .route("/:id/disponibilidades/:disponibilidadId")
-  .delete((req, res) => disponibilidadController.delete(req, res))
-  .patch((req, res) => disponibilidadController.update(req, res))
+  .delete((req, res, next) => disponibilidadController.delete(req, res, next))
+  .patch((req, res, next) => disponibilidadController.update(req, res, next))
 
 
 

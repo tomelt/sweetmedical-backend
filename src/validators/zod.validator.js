@@ -37,6 +37,8 @@ export class zodValidator {
     }
     return resultadoSede.data;
   }
+
+  
 }
 
 export default new zodValidator();
