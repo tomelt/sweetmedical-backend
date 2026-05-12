@@ -32,8 +32,6 @@ router
 router
   .route("/:id/disponibilidades/:disponibilidadId")
   .delete((req, res, next) => disponibilidadController.delete(req, res, next))
-  .patch((req, res, next) => disponibilidadController.update(req, res, next))
-
-
+  .patch((req, res, next) => disponibilidadController.update(req, res, next));
 
 export default router;

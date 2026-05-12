@@ -7,16 +7,6 @@ export default class DisponibilidadService {
         this.disponibilidadRepository = disponibilidadRepository;
     }
 
-    toDto(disponibilidad) {
-        return {
-            id: disponibilidad._id,
-            dia: disponibilidad.dia,
-            horaDesde: disponibilidad.horaDesde,
-            horaHasta: disponibilidad.horaHasta,
-            sede: disponibilidad.sede
-        };
-    }
-
     create(idMedico, data) {
         return this.validarMedico(idMedico)
             .then(() => {
@@ -27,7 +17,7 @@ export default class DisponibilidadService {
                 return this.medicoRepository.addDisponibilidad(idMedico, dispGuardada._id)
                     .then(() => dispGuardada);
             })
-            .then((dispGuardada) => this.toDto(dispGuardada));
+            .then((dispGuardada) => (dispGuardada));
     }
 
     validarMedico(medicoId) {
@@ -42,8 +32,7 @@ export default class DisponibilidadService {
 
     findAll(idMedico) {
         return this.validarMedico(idMedico)
-            .then(() => this.disponibilidadRepository.findByMedicoId(idMedico))
-            .then((disponibilidades) => disponibilidades.map((disp) => this.toDto(disp)));
+            .then(() => this.disponibilidadRepository.findByMedicoId(idMedico));
     }
 
     delete(idDisponibilidad) {
@@ -63,7 +52,6 @@ export default class DisponibilidadService {
 
     update(idDisponibilidad, data) {
         return this.validarDisponibilidad(idDisponibilidad)
-            .then(() => this.disponibilidadRepository.update(idDisponibilidad, data))
-            .then((disponibilidadActualizada) => this.toDto(disponibilidadActualizada));
+            .then(() => this.disponibilidadRepository.update(idDisponibilidad, data));
     }
 }

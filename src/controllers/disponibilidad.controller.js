@@ -9,7 +9,9 @@ export default class DisponibilidadController {
     const data = zodValidator.validarDisponibilidad(req.body);
     return this.disponibilidadService
       .create(req.params.id, data)
-      .then((disponibilidad) => res.status(201).json(disponibilidad))
+      .then((disponibilidad) => {
+        return res.status(201).json(disponibilidad.toDto());
+      })
       .catch(next);
   }
 
@@ -23,7 +25,7 @@ export default class DisponibilidadController {
   findAll(req, res, next) {
     return this.disponibilidadService
       .findAll(req.params.id)
-      .then((disponibilidades) => res.status(200).json(disponibilidades))
+      .then((disponibilidades) => res.status(200).json(disponibilidades.map((d) => d.toDto())))
       .catch(next);
   }
 
@@ -31,7 +33,7 @@ export default class DisponibilidadController {
     const data = zodValidator.validarDisponibilidadUpdate(req.body);
     return this.disponibilidadService
       .update(req.params.disponibilidadId, data)
-      .then((disponibilidad) => res.status(200).json(disponibilidad))
+      .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
       .catch(next);
   }
 }

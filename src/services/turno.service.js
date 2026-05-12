@@ -3,11 +3,6 @@ export default class TurnoService {
         this.turnoRepository = turnoRepository;
     }
     //TODO necesito ayuda de rama
-    toDto(turno) {
-        return {
-            
-        };
-    }
     
     findById(id) {
         return this.turnoRepository.findById(id).then(turno => {

@@ -2,7 +2,8 @@ import convertirAMinutos from "../utils/utils.js";
 import { InvalidTimeError } from "../errors/medico.errors.js";
 
 export default class Disponibilidad{
-    constructor(dia, horaDesde, horaHasta, sede){
+    constructor(id, dia, horaDesde, horaHasta, sede){      
+        this.id = id;
         this.dia = dia;
         this.sede = sede;
         this.validarHoras(horaDesde, horaHasta);
@@ -17,5 +18,13 @@ export default class Disponibilidad{
         if (desde >= hasta) throw new InvalidTimeError();
     }
 
-    
+    toDto() {
+        return {
+            id: this.id,
+            dia: this.dia,
+            horaDesde: this.horaDesde,
+            horaHasta: this.horaHasta,
+            sede: this.sede
+        };
+    }
 }
