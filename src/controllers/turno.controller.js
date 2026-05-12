@@ -15,7 +15,7 @@ export default class TurnoController {
   }
 
   getTurnosDisponibles(req, res, next) {
-      turnoValidator.validarFiltroTurnosDisponibles(req.query)
+      return turnoValidator.validarFiltroTurnosDisponibles(req.query)
           .then(filtro => this.turnoService.getTurnosDisponibles(filtro))
           .then(turnos => {
             const turnosDisponibles = turnos.map(turno => turno.toTurnoDisponible());

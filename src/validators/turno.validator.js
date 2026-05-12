@@ -15,17 +15,7 @@ export class TurnoValidator {
   }
 
   validarFiltroTurnosDisponibles(params) {
-    const result = FiltroTurnosDisponibles.safeParseAsync(params)
-        .then(result => {
-
-          if(!result.success) {
-            throw new ValidationError("Parámetros inválidos", result.error.issues);
-          }
-
-          return result.data;
-        })
-
-    return result.data;
+    return FiltroTurnosDisponibles.parseAsync(params);
   }
 
   validarActualizarEstado(body) {

@@ -26,4 +26,8 @@ export class DisponibilidadHoraria {
     this.diaSemana = diaSemana;
     this.sede = sede;
   }
+
+  getDiaSemana() {
+    return this.diaSemana;
+  }
 }
