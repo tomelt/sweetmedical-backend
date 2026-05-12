@@ -1,14 +1,11 @@
-import  Medico from "../models/medico.model.js";
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
-import Sede from "../models/sede.model.js";
-import DiaSemana from "../models/diaSemana.model.js";
-import Especialidad from "../models/especialidad.model.js";
-import Practica from "../models/practica.model.js";
+import { MedicoModel } from "../schemas/bdschemas/medico.schema.js"
 
 
-export class MedicoRepository {
+export default class MedicoRepository {
   constructor() {
-    // ─── Sedes ───────────────────────────────────────────────
+    this.medicoModel = MedicoModel;
+    
+    /* // ─── Sedes ───────────────────────────────────────────────
     const sedeCentro = new Sede("1", "Sede Centro", "Av. Corrientes 1234, CABA");
     const sedePalermo = new Sede("2", "Sede Palermo", "Av. Santa Fe 3456, CABA");
     const sedeBelgrano = new Sede("3", "Sede Belgrano", "Av. Cabildo 2200, CABA");
@@ -62,16 +59,19 @@ export class MedicoRepository {
     ];
 
     this.medicos = [drPerez, draLopez, drGomez];
-    this.nextIdDisponibilidad = 10;
+    this.nextIdDisponibilidad = 10; */
+
+
+
   }
 
-  findMedicoById(medicoId) {
+  /* findMedicoById(medicoId) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         resolve(this.medicos.find((medico) => medico.id === medicoId));
       });
     });
-  }
+  } */
 
   findAll() {
     return new Promise((resolve, reject) => {
@@ -92,9 +92,35 @@ export class MedicoRepository {
     return disponibilidad;
   }
 
-  existeDisponibilidad(idDisponibilidad) {
+  /* existeDisponibilidad(idDisponibilidad) {
     return this.medicos.some((medico) =>
       medico.tieneDisponibilidad(idDisponibilidad),
     );
+  } */
+
+  findMedicoById(id) {
+    return this.medicoModel.findById(id);
   }
+
+  update(medico) {
+    return this.medicoModel.findByIdAndUpdate(medico.id, medico, { returnDocument: 'after' }).populate("disponibilidades.sede");
+  }
+
+  findByMatricula(matricula) {
+    return this.medicoModel.findOne({ matricula });
+  }
+
+  create(medico) {
+    return this.medicoModel.create(medico);
+  }
+
+  delete(id) {
+    return this.medicoModel.findByIdAndDelete(id);
+  }
+
+  findAllDisponibilidades(idMedico){
+    return this.findMedicoById(idMedico).populate("disponibilidades.sede");
+  }
+
+  
 }

@@ -1,10 +1,10 @@
-import { MedicoRepository } from "../repositories/medico.repository.js";
-import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
+import MedicoRepository from "../repositories/medico.repository.js";
+import DisponibilidadHoraria from "../models/disponibilidadHoraria.model.js";
+import { MedicoNotFound, DisponibilidadNotFound, MedicoAlreadyExistsError} from "../errors/medico.errors.js";
 
-export class MedicoService {
+export default class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
-    this.nextIdDisponibilidad = 1;
   }
 
   getById(medicoId) {
@@ -21,82 +21,70 @@ export class MedicoService {
     })
   }
 
-  //Post
-  createDisponibilidadHoraria(medicoId, dataDisponibilidad) {
-    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-      this.verificarMedico(medico, medicoId);
-      //en un futuro le agregamos un funcion a repository para q refleje el cambio en la bd
-      return this.medicoRepository.saveDisponibilidad(medico, dataDisponibilidad);
+  create(data) {
+    return this.validarExistencia(data.matricula)
+    .then(() => this.medicoRepository.create(data));
+  }
+
+  validarExistenciaId(idMedico) {
+    return this.medicoRepository.findMedicoById(idMedico)
+      .then(medico => {
+        if (!medico) throw new MedicoNotFound(idMedico);
+        return medico;
+      });
+  }
+
+  delete(idMedico) {
+    return this.validarExistenciaId(idMedico)
+      .then(() => this.medicoRepository.delete(idMedico));
+  }
+
+  validarExistencia(matricula) {
+    return this.medicoRepository.findByMatricula(matricula)
+      .then(medico => {
+        if (medico) throw new MedicoAlreadyExistsError(matricula);
     });
   }
 
-  //Put
-  updateDisponibilidadHoraria(medicoId, disponibilidadId, disponibilidadActualizado) {
-    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-
-      this.verificarMedico(medico, medicoId);
-      this.verificarDisponibilidad(disponibilidadId);
-      
-      medico.validarHorarios(disponibilidadActualizado, disponibilidadId);
-      medico.actualizarDisponibilidad(
-        disponibilidadId,
-        disponibilidadActualizado,
-      );
-
-      return disponibilidadActualizado;
-    });
-  }
-
-  //Delete
-  deleteHorarioDisponible(medicoId, disponibilidadId) {
-    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-
-      this.verificarMedico(medico, medicoId);
-      this.verificarDisponibilidad(disponibilidadId);
-
-      medico.eliminarDisponibilidad(disponibilidadId);
-    });
-  }
-
-  //Get Disponibilidades seria mejor nombre tal vez getHorariosDiaSemana
-  getHorariosDisponibles(medicoId, diaSemana) {
-    return this.medicoRepository.findMedicoById(medicoId).then((medico) => {
-      this.verificarMedico(medico, medicoId);
-
-      let disponibilidades = medico.disponibilidades;
-
-      if (diaSemana) {
-        disponibilidades = disponibilidades.filter(
-          (d) => d.diaSemana === diaSemana,
-        );
-      }
-      return disponibilidades;
-    });
-  }
-
-  //Get Disponibilidad seria getHorariosPorIdDisponibilidad
-  getDisponibilidadHoraria(idMedico, idDisponibilidad) {
+  createDisponibilidad(idMedico, data) {
     return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
-      this.verificarMedico(medico, idMedico);
+      if (!medico) throw new MedicoNotFound(idMedico);
+      const nuevaDisponibilidad = new DisponibilidadHoraria(data.diaSemana, data.horaDesde, data.horaHasta, data.sede);
+      medico.agregarDisponibilidad(nuevaDisponibilidad);
+      return this.medicoRepository.update(medico);
+    })
+    .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
+  }
 
-      const disponibilidadId = parseInt(idDisponibilidad);
-      const disponibilidad = medico.encontrarDisponibilidad(disponibilidadId);
-
-      if (!disponibilidad) throw new DisponibilidadNotFound(idDisponibilidad);
-
-      return disponibilidad;
+  deleteDisponibilidad(idMedico, idDisponibilidad) {
+    return this.medicoRepository.findMedicoById(idMedico)
+      .then((medico) => {
+        if (!medico) throw new MedicoNotFound(idMedico);
+        medico.eliminarDisponibilidad(idDisponibilidad);
+        return this.medicoRepository.update(medico);
     });
   }
 
-  verificarMedico(unMedico, medicoId) {
-    if (!unMedico) {
-      throw new MedicoNotFound(medicoId);
-    }
+  findAllDisponibilidades(idMedico){
+    return this.medicoRepository.findAllDisponibilidades(idMedico)
+      .then((medico) => {
+        if (!medico) throw new MedicoNotFound(idMedico);
+        return medico.disponibilidades;
+      })
   }
 
-  verificarDisponibilidad(idDisponibilidad) {
-    if (!this.medicoRepository.existeDisponibilidad(idDisponibilidad)) {
-      throw new DisponibilidadNotFound(idDisponibilidad);
-    }
-  }
+  updateDisponibilidad(idMedico, idDisponibilidad, data) {
+    return this.medicoRepository.findMedicoById(idMedico)
+      .then(medico => {
+        if (!medico) throw new MedicoNotFound(idMedico);
+        medico.actualizarDisponibilidad(idDisponibilidad, data);
+        return this.medicoRepository.update(medico);
+    })
+      .then(medicoGuardado => {
+        return medicoGuardado.disponibilidades.id(idDisponibilidad);
+    });
+}
+
+  
+
 }

@@ -12,9 +12,21 @@ export class InvalidTimeError extends MedicoError {
   }
 }
 
+export class InvalidMedicoError extends MedicoError {
+  constructor(medico) {
+    super(400, `Médico: ${medico} inválido`);
+  }
+}
+
 export class InvalidadDiaDeSemanaError extends MedicoError {
   constructor(diaSemana) {
     super(400, `DiaDeSemana: ${diaSemana} inválido`);
+  }
+}
+
+export class MedicoAlreadyExistsError extends MedicoError {
+  constructor(matricula) {
+    super(409, `Ya existe un médico con matrícula: ${matricula}`);
   }
 }
 
