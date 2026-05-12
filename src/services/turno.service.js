@@ -33,10 +33,6 @@ export default class TurnoService {
 
     return this._resolverMedicosYPracticas(medicoId, practicaId)
         .then(medicosYPracticas => {
-          console.log('=== DEBUG ===');
-          console.log('medicoId pedido:', medicoId);
-          console.log('practicaId pedido:', practicaId);
-          console.log('medicosYPracticas resueltos:', medicosYPracticas.length);
           let turnosPosibles = medicosYPracticas.flatMap(({medico, practica}) =>
               this.agenda.generarTurnos(practica, medico, desde, hasta)
           );
