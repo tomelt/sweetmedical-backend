@@ -21,7 +21,8 @@ export class zodValidator {
     }
     return resultadoDisponibilidad.data;
   }
-
+  
+  //delegar a validador de medico
   validarMedico(unMedico) {
     const resultadoMedico = medicoSchema.safeParse(unMedico);
     if (!resultadoMedico.success) {
@@ -30,6 +31,7 @@ export class zodValidator {
     return resultadoMedico.data;
   }
 
+  //delegar a validador de sede
   validarSede(unaSede) {
     const resultadoSede = sedeSchema.safeParse(unaSede);
     if (!resultadoSede.success) {

@@ -122,7 +122,6 @@ export default class Turno {
         return this.sede.esSede(sedeId);
     }
 
-<<<<<<< HEAD
     toTurnoDisponible() {
         return {
             fechaYHora: this.fechaYHora,
@@ -142,6 +141,4 @@ export default class Turno {
             },
         };
     }
-=======
->>>>>>> 21-feature-busqueda-filtrada
 }

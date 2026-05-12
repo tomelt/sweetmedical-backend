@@ -1,14 +1,3 @@
-<<<<<<< HEAD
-export default class Medico{
-    constructor(id, nombre, matricula){
-        this.id = id;
-        this.nombre = nombre;
-        this.matricula = matricula;
-        this.especialidades = [];
-        this.disponibilidades = [];
-    }
-}
-=======
 import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
@@ -96,4 +85,3 @@ export default class Medico {
   }
 }
 
->>>>>>> 21-feature-busqueda-filtrada
