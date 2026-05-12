@@ -1,7 +1,7 @@
-import zodValidator from "../validators/zod.validator.js";
-
+import DisponibilidadService from "../services/disponibilidad.service.js"
+import medicoValidator from "../validators/medico.validator.js";
 export default class DisponibilidadController {
-  constructor(disponibilidadService) {
+  constructor({ disponibilidadService = new DisponibilidadService() } = {}) {
     this.disponibilidadService = disponibilidadService;
   }
 

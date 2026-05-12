@@ -1,13 +1,10 @@
-import validateZod from "../esquemas/validateZod.js";
-import { MedicoService } from "../services/medico.service.js";
-
-import zodValidator from "../validators/zod.validator.js";
-
+import MedicoService from "../services/medico.service.js"
+import medicoValidator from "../validators/medico.validator.js";
 export default class MedicoController {
-    constructor(medicoService) {
+    constructor({medicoService = new MedicoService()} = {}) {
         this.medicoService = medicoService;
     }
-
+    //Post
     create(req, res, next) {
         const data = zodValidator.validarMedico(req.body);
         return this.medicoService
@@ -16,6 +13,7 @@ export default class MedicoController {
             .catch(next);
     }
 
+    //Pelete
     delete(req, res, next) {
         return this.medicoService
             .delete(req.params.id)

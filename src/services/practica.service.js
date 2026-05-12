@@ -1,50 +1,34 @@
-import { PracticaRepository } from "../repositories/practica.repository.js";
-import { MedicoService } from "./medico.service.js";
-export class PracticaService {
-  constructor(
-    { practicaRepository = new PracticaRepository(), medicoService = new MedicoService() } = {}) {
-
-    this.practicaRepository = practicaRepository;
-    this.medicoService = medicoService
+import { PracticaNotFound } from "../errors/servicio.errores.js";
+import PracticaRepository from "../repositories/practica.repository.js";
+export default class PracticaService {
+  constructor({practicaRepository = new PracticaRepository()} = {}) {
+      this.practicaRepository = practicaRepository;
   }
 
-  //Post
-  createPractica(medicoId, dataPractica) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-        return this.practicaRepository.savePractica(medico, dataPractica)
+  createPractica(nuevaPractica) {
+    return this.practicaRepository.createPractica(nuevaPractica)
+    /*
+    .then((practica) => {
+        return practica
+      })*/
+  }
+
+  findPracticas() {
+    return this.practicaRepository.findPracticas()
+    /*  
+    .then((practicas) => {
+        return practicas
       })
+    */
   }
 
-  //Put
-  updatePractica(medicoId, practicaId, dataPractica) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
+  findPractica(idPractica) {
+    return this.practicaRepository.findPractica(idPractica)
+    .then((practica) => {
+        if (!practica)
+          throw new PracticaNotFound(idPractica)
 
-      })
-  }
-
-  //Delete
-  deletePractica(medicoId, practicaId) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-
-      })
-  }
-
-  //Get Ps
-  getpracticas(medicoId) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-
-      })
-  }
-
-  //Get P
-  getPractica(medicoId, practicaId) {
-    return this.medicoService.buscarMedicoById(medicoId)
-      .then((medico) => {
-
+          return practica
       })
   }
 

@@ -1,11 +1,42 @@
-import { EspecialidadService } from "../services/especialidad.service.js";
-// import zodValidator from "../validators/zod.validator.js";
-
-export class EspecialidadController {
+import EspecialidadService from "../services/especialidad.service.js";
+import ServiciosValidador from "../validators/servicios.validator.js";
+export default class EspecialidadController {
     constructor({ especialidadService = new EspecialidadService() } = {}) {
         this.especialidadService = especialidadService;
+        this.serviciosValidador = new ServiciosValidador();
+    }
+    /*
+    En la bd voy a guardar una lista de especialidades para estandarizar
+    {
+    nombre:
+    id: 
+    }
+    */
+    createEspecialidad(req, res, next){
+        const dataEspecialidad = this.serviciosValidador.validarEspecialidad(req.body);
+        return this.especialidadService
+            .createEspecialidad(dataEspecialidad)
+            .then((especialidad) => res.status(201).json(especialidad))
+            .catch(next)
     }
 
+    getEspecialidades(req, res, next){
+          return this.especialidadService
+            .findEspecialidades()
+            .then((especialidades) => res.status(200).json(especialidades))
+            .catch(next);
+    }
+
+    getEspecialidad(req, res, next){
+            return this.especialidadService
+            .findEspecialidad(req.params.id)
+            .then((especialidad) => res.status(200).json(especialidad))
+            .catch(next);
+    }
+}   
+    
+
+/*
     //Post 
     createEspecialidad(req, res) {
         const dataEspecialidad = validateZod.validarEspecialidad(req.body);
@@ -14,7 +45,7 @@ export class EspecialidadController {
             .then((especialidad) => res.status(201).json(especialidad))
             .catch(next);
     }
-    
+     
     //Delete 
     deleteEspecialidad(req, res) {
         return this.especialidadService
@@ -48,4 +79,4 @@ export class EspecialidadController {
             .then((especialidad) => res.status(200).json(especialidad))
             .catch(next);
     }
-}
+    */

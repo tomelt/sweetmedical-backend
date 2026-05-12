@@ -1,48 +1,34 @@
-import { PracticaService } from "../services/practica.service.js";
-import zodValidator from "../validators/zod.validator.js";
-export class PracticaController {
+import PracticaService from "../services/practica.service.js"
+import ServiciosValidador from "../validators/servicios.validator.js";
+
+export default class PracticaController {
     constructor({ practicaService = new PracticaService() } = {}) {
         this.practicaService = practicaService;
+        this.serviciosValidador = new ServiciosValidador();  
     }
-
-    //Post 
-    createPractica(req, res) {
-        const dataPractica = validateZod.validarPractica(req.body);
+    /*
+     En la bd voy a guardar una lista de practicas para estandarizar
+    {
+        id: 
+        nombre:
+    }
+    */
+    createPractica(req, res, next) {
+        const dataPractica = this.serviciosValidador.validarPractica(req.body);
         return this.practicaService
-            .createPractica(req.params.id, dataPractica)
+            .createPractica(dataPractica)
             .then((practica) => res.status(201).json(practica))
+            .catch(next)
+    }
+    getPracticas(req, res, next) {
+        return this.practicaService
+            .findPracticas()
+            .then((practicas) => res.status(200).json(practicas))
             .catch(next);
     }
-
-    //Delete 
-    deletePractica(req, res) {
+    getPractica(req, res, next) {
         return this.practicaService
-            .deletePractica(req.params.id, req.params.idPractica)
-            .then(() => res.status(204).json({}))
-            .catch(next);
-    }
-    
-    //Get Ps
-    getpracticas(req, res) {
-        return this.practicaService
-            .getpracticas(req.params.id)
-            .then((practica) => res.status(200).json(practica))
-            .catch(next);
-    }
-
-    //Get P
-    getPractica(req, res) {
-        return this.practicaService
-            .getPractica(req.params.id, req.params.idPractica)
-            .then((practica) => res.status(200).json(practica))
-            .catch(next);
-    }
-
-    //Patch 
-    updatePractica(req, res) {
-        const dataPractica = validateZod.validarPracticaUpdate(req.body);
-        return this.practicaService
-            .updatePractica(req.params.idPractica, dataPractica)
+            .findPractica(req.params.id)
             .then((practica) => res.status(200).json(practica))
             .catch(next);
     }

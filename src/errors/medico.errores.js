@@ -48,15 +48,3 @@ export class InvalidId extends MedicoError {
   }
 }
 
-//TODO: VER QUE ONDA
-export class InvalidPracticaError extends MedicoError {
-  constructor(practica) {
-    super(400, `Práctica: ${practica} inválida`);
-  }
-}
-
-export class InvalidEspecialidadError extends MedicoError {
-  constructor(especialidad) {
-    super(400, `Especialidad: ${especialidad} inválida`);
-  }
-}

@@ -1,7 +1,8 @@
+import MedicoRepository from "../repositories/medico.repository.js";
 import { MedicoNotFound, MedicoAlreadyExists } from "../errors/medico.errors.js";
 
 export default class MedicoService {
-    constructor(medicoRepository) {
+    constructor({medicoRepository = new MedicoRepository()} = {}) {
         this.medicoRepository = medicoRepository;
     }
 
@@ -12,19 +13,22 @@ export default class MedicoService {
             matricula: medico.matricula
         };
     }
-
+    
+    //Post
     create(medicoData) {
         return this.validarExistencia(medicoData.matricula)
             .then(() => this.medicoRepository.create(medicoData))
             .then((medicoGuardado) => this.toDto(medicoGuardado));
     }
 
+    //Delete
     delete(medicoId) {
-        return this.validarMedico(medicoId)
+        return this.buscarMedicoById(medicoId)
             .then(() => this.medicoRepository.delete(medicoId));
     }
 
-    validarMedico(medicoId) {
+    //---------------------------------------------------------
+    buscarMedicoById(medicoId) {
         return this.medicoRepository.findById(medicoId)
             .then((medico) => {
                 if (!medico) {
