@@ -3,7 +3,6 @@ import {
   FiltroTurnosDisponibles,
   ActualizarEstadoReqSchema,
 } from "../schemas/turno.schemas.js";
-import { ValidationError } from "../errors/turno.errors.js";
 
 export class TurnoValidator {
   validarReservaTurno(body) {
