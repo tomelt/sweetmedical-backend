@@ -1,13 +1,19 @@
 import { EspecialidadNotFound } from "../errors/servicio.errores.js";
 import EspecialidadRepository from "../repositories/especialidad.repository.js";
-
+import PracticaService from "./practica.service.js";
 export default class EspecialidadService {
-    constructor({ especialidadRepository = new EspecialidadRepository() } = {}) {
+    constructor({ especialidadRepository = new EspecialidadRepository(), practicaService= new PracticaService()} = {}) {
         this.especialidadRepository = especialidadRepository;
+        this.practicaService = practicaService;
     }
 
     createEspecialidad(nuevaEspecialidad) {
-        return this.especialidadRepository.createEspecialidad(nuevaEspecialidad)
+        return this.existenLasPracticas(nuevaEspecialidad.practicas).then((existen) =>{
+            if(!existen)
+                throw new InvalidEspecialidadError(nuevaEspecialidad)
+
+            return this.especialidadRepository.createEspecialidad(nuevaEspecialidad)
+        })
         /*    
         .then((especialidad) => {
                 return especialidad
@@ -33,4 +39,17 @@ export default class EspecialidadService {
                 return especialidad
             })
     }
+
+ 
+    existenLasPracticas(practicas){
+        if(!practicas || practicas.length === 0)
+            return Promise.resolve(true)
+        
+        return this.practicaService.findPracticasByIds(practicas)
+        .then(((practicasBd) => {
+            return practicasBd.length === practicas.length
+        }))
+    }
+
+    //todo: agregar practicassss
 }

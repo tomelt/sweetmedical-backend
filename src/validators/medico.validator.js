@@ -6,6 +6,7 @@ import { especialidadSchema } from '../schemas/zodSchemas/especialidad.schema.js
 import { practicaSchema } from '../schemas/zodSchemas/practica.schema.js'
 
 export default class medicoValidator {
+  /*
   validarDisponibilidad(unaDisponibilidad) {
     const resultadoDisponibilidad = disponibilidadSchema.safeParse(unaDisponibilidad);
     if (!resultadoDisponibilidad.success) {
@@ -21,7 +22,7 @@ export default class medicoValidator {
     }
     return resultadoDisponibilidad.data;
   }
-
+  */
   validarMedico(unMedico) {
     const resultadoMedico = medicoSchema.safeParse(unMedico);
     if (!resultadoMedico.success) {

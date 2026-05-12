@@ -8,7 +8,7 @@ export default class PracticaRepository {
         return this.practicaModel
             .create(nuevaPractica)
             .then((practica) => {
-                this.toDTO(practica)
+                return this.toDTO(practica)
             });
     }
     findPracticas() {
@@ -19,6 +19,10 @@ export default class PracticaRepository {
         return this.practicaModel.findById(idPractica).select('_id nombre');
     }
 
+      findPracticasByIds(idsPracticas) {
+        return this.practicaModel.find({ _id: { $in: idsPracticas } });
+    }
+    
     toDTO(practica) {
         return {
             _id: practica._id,

@@ -1,11 +1,16 @@
 import {InvalidEspecialidadError, InvalidPracticaError} from "../errors/servicio.errores.js"
 export default class ServiciosValidador {
-    servicioSchema = z.object({
+    especialidadSchema = z.object({
+        nombre: z.string().trim().min(1),
+        practicas: z.array(z.string()).optional()
+    });
+
+    practicaSchema = z.object({
         nombre: z.string().trim().min(1)
     });
 
     validarEpecialidad(unaEspecialidad) {
-        const resultadoEspecialidad = this.servicioSchema.safeParse(unaEspecialidad);
+        const resultadoEspecialidad = this.especialidadSchema.safeParse(unaEspecialidad);
         if (!resultadoEspecialidad.success) {
             throw new InvalidEspecialidadError(unaEspecialidad);
         }
@@ -13,7 +18,7 @@ export default class ServiciosValidador {
     }
 
     validarPractica(unaPractica) {
-        const resultadoPractica = this.servicioSchema.safeParse(unaPractica);
+        const resultadoPractica = this.practicaSchema.safeParse(unaPractica);
         if (!resultadoPractica.success) {
             throw new InvalidPracticaError(unaPractica);
         }

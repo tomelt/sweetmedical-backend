@@ -8,7 +8,7 @@ export default class EspecialidadRepository {
         return this.especialidadModel
             .create(nuevaEspecialidad)
             .then((especialidad) => {
-                this.toDTO(especialidad)
+                return this.toDTO(especialidad)
             })
     }
     findEspecialidades() {
@@ -20,8 +20,10 @@ export default class EspecialidadRepository {
     }
 
     toDTO(especialidad) {
-    return {
-        _id: especialidad._id,
-        nombre: especialidad.nombre};
+        return {
+            _id: especialidad._id,
+            nombre: especialidad.nombre,
+            practicas: especialidad.practicas
+        }
     }
 }

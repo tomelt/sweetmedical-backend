@@ -32,4 +32,8 @@ export default class PracticaService {
       })
   }
 
+  findPracticasById(){
+     return this.practicaRepository.findPracticasById()
+  }
+
 }

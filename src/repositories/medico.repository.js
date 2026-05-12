@@ -2,39 +2,69 @@
 import { MedicoModel } from "../schemas/bdSchemas/medico.schema.js";
 
 export default class MedicoRepository {
-    constructor() {
-        this.medicoModel = MedicoModel;
-    }
+  constructor() {
+    this.medicoModel = MedicoModel;
+  }
+  //MEDICO --------------------------------------------------------------
+  create(medico) {
+    return this.medicoModel.create(medico);
+  }
 
-    create(medico) {
-        return this.medicoModel.create(medico);
-    }
+  delete(medicoId) {
+    return this.medicoModel.findByIdAndUpdate(medicoId, { eliminado: true })
+  }
 
-    delete(medicoId) {
-        return this.medicoModel.findByIdAndDelete(medicoId);
-    }
+  //SERVICIOS ---------------------------------------------------------------
+  findById(medicoId) {
+    return this.medicoModel.findById(medicoId);
+  }
+  
+  addEspecialidad(medicoId, especialidad){
+    return this.medicoModel.findByIdAndUpdate(
+      medicoId,
+      {
+      $addToSet: { 
+        especialidades: {
+          _id: especialidad._id,
+          nombre: especialidad.nombre}
+        }
+      },
+      { new: true }
+    )
+  }
 
-    findByMatricula(matricula) {
-        return this.medicoModel.findOne({ matricula });
-    }
+  deleteEspecialidad(medicoId, especialidadId){
+      return this.medicoModel.findOneAndUpdate(
+    {
+      _id: medicoId,
+      "especialidades._id": especialidadId
+    },
+    {
+      $set: {
+        "especialidades.$.eliminado": true
+      }
+    },
+    { new: true }
+  );
+    
+  }
 
-    findById(medicoId) {
-        return this.medicoModel.findById(medicoId);
-    }
-
-    addDisponibilidad(medicoId, disponibilidadId) {
-        return this.medicoModel.findByIdAndUpdate(
-            medicoId,
-            { $push: { disponibilidades: disponibilidadId } },
-            { returnDocument: 'after' }
-        );
-    }
-
-    findAllByMedicoId(idMedico) {
-        return this.medicoModel.findById(idMedico)
-            .populate('disponibilidades')
-            .then((medico) => (medico ? medico.disponibilidades : []));
-    }
+ 
+  /*
+  addDisponibilidad(medicoId, disponibilidadId) {
+    return this.medicoModel.findByIdAndUpdate(
+      medicoId,
+      { $push: { disponibilidades: disponibilidadId } },
+      { returnDocument: 'after' }
+    );
+  }
+  
+  findAllByMedicoId(idMedico) {
+    return this.medicoModel.findById(idMedico)
+      .populate('disponibilidades')
+      .then((medico) => (medico ? medico.disponibilidades : []));
+  }
+  */
 }
 /*/
 import  Medico from "../models/medico.model.js";
