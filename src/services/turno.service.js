@@ -13,25 +13,6 @@ export default class TurnoService {
         });
     }
 
-<<<<<<< HEAD
-    findAllDisponibles(filtro) {
-        return this.turnoRepository.findAllDisponibles(filtro).then(turnos => {
-            return turnos.map(turno => this.toDto(turno));
-        });
-    }
-
-    create(data) {
-        return this.turnoRepository.save(data).then(turno => {
-            return this.toDto(turno);
-        });
-    }
-
-    update(id, data) {
-        return this.turnoRepository.update(id, data).then(turno => {
-            return this.toDto(turno);
-        });
-    }
-=======
   getTurnosDisponibles({ medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
     let medicosYPracticas = this._resolverMedicosYPracticas(medicoId, practicaId);
 
@@ -156,5 +137,4 @@ export default class TurnoService {
       turnoReservado.solapadoCon(turno),
     );
   }
->>>>>>> 21-feature-busqueda-filtrada
 }
