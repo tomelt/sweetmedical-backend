@@ -7,23 +7,22 @@ const router = express.Router();
 
 router
   .route("/")
-  .post((req, res, next) => medicoController.create(req, res, next));
+  .post((req, res, next) => medicoController.createMedico(req, res, next));
 
 router
   .route("/:id")
-  .delete((req, res, next) => medicoController.delete(req, res, next));
-/*
+  .delete((req, res, next) => medicoController.deleteMedico(req, res, next));
+
 router
   .route("/:id/disponibilidades")
-  .get((req, res, next) => medicoController.getDisponibilidadesHoraria(req, res, next))
+  .get((req, res, next) => medicoController.findAllDisponibilidadesHoraria(req, res, next))
   .post((req, res, next) => medicoController.createDisponibilidadHoraria(req, res, next));
 
 router
   .route("/:id/disponibilidades/:idDisponibilidad")
   .put((req, res, next) => medicoController.updateDisponibilidadHoraria(req, res, next))
   .delete((req, res, next) => medicoController.deleteDisponibilidadHoraria(req, res, next))
-  .get((req, res, next) => medicoController.getDisponibilidadHoraria(req, res, next));
-*/
+
 router
   .route("/:id/especialidades")
   .get((req, res, next) => medicoController.getEspecialidades(req, res, next))
