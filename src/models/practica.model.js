@@ -6,6 +6,7 @@ export default class Practica {
         this.nombre = nombre;
         this.duracionTurnoEnMins = duracionTurnoEnMins;
         this.costo = costo;
+        //TODO: SEDE??
     }
 
     getDuracionTurnoEnMins() {
