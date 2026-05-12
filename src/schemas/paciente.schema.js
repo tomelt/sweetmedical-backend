@@ -5,7 +5,7 @@ const PacienteSchema = new mongoose.Schema({
 
     usuario:{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Usuario',
+        ref: 'Usuarios',
         required: true,
         unique: true
     },
@@ -28,15 +28,13 @@ const PacienteSchema = new mongoose.Schema({
     },
 
     obraSocial:{
-        type: String,
-        required: true,
-        trim: true
+        type: mongoose.Schema.Types.ObjectId, 
+        ref: 'ObraSocial'
     },
 
     plan:{
-        type: String,
-        required: true,
-        trim: true
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Plan'
     }},
     {
 

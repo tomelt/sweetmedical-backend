@@ -13,7 +13,9 @@ export class PacienteRepository{
 
     findById(id) {
         return this.model
-            .findById(id);
+            .findById(id)
+            .populate("Plan")
+            .populate("ObraSocial");
     }
 
     findByDni(dni) {
@@ -33,7 +35,7 @@ export class PacienteRepository{
                 new: true,
                 runValidators: true
             }
-        ).populate("usuario");  //quizas no es necesario el join
+        );
     }
 
     delete(id) {
