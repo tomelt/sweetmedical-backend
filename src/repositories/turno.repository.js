@@ -1,6 +1,6 @@
 import TurnoModel from '../schemas/bdSchemas/turno.schema.js';
 
-class TurnoRepository {
+export default class TurnoRepository {
     constructor(){
         this.turno = TurnoModel;
     }

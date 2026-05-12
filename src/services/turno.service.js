@@ -1,4 +1,4 @@
-class TurnoService {
+export default class TurnoService {
     constructor(turnoRepository) {
         this.turnoRepository = turnoRepository;
     }

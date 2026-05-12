@@ -12,4 +12,8 @@ export default class SedeRepository {
     delete(sedeId) {
         return this.sedeModel.findByIdAndDelete(sedeId);
     }
+
+    findById(sedeId) {
+        return this.sedeModel.findById(sedeId);
+    }
 }
