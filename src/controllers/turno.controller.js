@@ -1,36 +1,41 @@
-import zodValidator from '../validators/zod.validator.js';
+import turnoValidator from "../validators/turno.validator.js";
+import { TurnoNotFound } from "../errors/turno.errors.js";
+import TurnoService from "../services/turno.service.js";
 
 export default class TurnoController {
     constructor(turnoService) {
         this.turnoService = turnoService;
     }
 
-    findById(req, res, next){
-        return this.turnoService.findById(req.params.id)
-            .then(turno => res.json(turno))
-            .catch(err => next(err));
-    }
+  getTurnoById(req, res) {
+    return this.turnoService.getById(req.params.id).then((turno) => {
+      if (!turno) throw new TurnoNotFound(req.params.id);
+      return res.status(200).json(turno);
+    });
+  }
 
-    findAllDisponibles(req, res, next){
-        return this.turnoService.findAllDisponibles()
-            .then(filtro => this.turnoService.findAllDisponibles(filtro))
-            .then(turnos => res.json(turnos))
-            .catch(err => next(err));
-    }
+  getTurnosDisponibles(req, res, next) {
+      turnoValidator.validarFiltroTurnosDisponibles(req.query)
+          .then(filtro => this.turnoService.getTurnosDisponibles(filtro))
+          .then(turnos => res.status(200).json(turnos))
+          .catch(next); // pateo cualquier error que venga del validador o del service al handler.
+  }
 
-    create(req, res, next){
-        const data = zodValidator.validarReservaTurno(req.body);
+  createTurno(req, res) {
+    const data = turnoValidator.validarReservaTurno(req.body);
 
-        return this.turnoService.create(data)
-            .then(turno => res.status(201).json(turno))
-            .catch(err => next(err));
-    }
+    return this.turnoService
+      .reservarTurno(data)
+      .then((turno) => res.status(201).json(turno));
+  }
 
-    update(req, res, next){
-        const data = zodValidator.validarActualizarEstado(req.body);
+  updateTurno(req, res) {
+    const { estado, motivo } = turnoValidator.validarActualizarEstado(
+      req.body,
+    );
 
-        return this.turnoService.update(req.params.id, data)
-            .then(turno => res.json(turno))
-            .catch(err => next(err));
-    }
+    return this.turnoService
+      .actualizarEstado(req.params.id, estado, motivo)
+      .then((turno) => res.status(200).json(turno));
+  }
 }

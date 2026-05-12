@@ -49,8 +49,22 @@ export default class Turno {
         return this.medico.mismoMedico(medico);
     }
 
+    getInicio() {
+        return this.fecha;
+    }
+
+    getFin() {
+        return new Date(
+            this.fecha.getTime() + this.practica.getDuracionTurnoEnMins() * 60 * 1000
+        );
+    }
+
+    esDelMismoMedicoQue(otroTurno) {
+        return this.medico.mismoMedico(otroTurno.getMedico());
+    }
+
     solapadoCon(otroTurno) {
-        if (!this.mismoMedico(otroTurno)) return false;
+        if (!this.esDelMismoMedicoQue(otroTurno)) return false;
         return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
@@ -108,6 +122,7 @@ export default class Turno {
         return this.sede.esSede(sedeId);
     }
 
+<<<<<<< HEAD
     toTurnoDisponible() {
         return {
             fechaYHora: this.fechaYHora,
@@ -127,4 +142,6 @@ export default class Turno {
             },
         };
     }
+=======
+>>>>>>> 21-feature-busqueda-filtrada
 }

@@ -16,6 +16,17 @@ export default class MedicoRepository {
     findByMatricula(matricula) {
         return this.medicoModel.findOne({ matricula });
     }
+  findAll() {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        resolve(this.medicos);
+      })
+    })
+  }
+
+  saveDisponibilidad(medico, dataDisponibilidad){
+    const { diaSemana, horaDesde, horaHasta, sede } = dataDisponibilidad;
+    const unaSede = new Sede(sede.id, sede.nombre, sede.direccion);
 
     findById(medicoId) {
         return this.medicoModel.findById(medicoId);
