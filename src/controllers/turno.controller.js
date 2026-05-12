@@ -17,7 +17,10 @@ export default class TurnoController {
   getTurnosDisponibles(req, res, next) {
       turnoValidator.validarFiltroTurnosDisponibles(req.query)
           .then(filtro => this.turnoService.getTurnosDisponibles(filtro))
-          .then(turnos => res.status(200).json(turnos))
+          .then(turnos => {
+            const turnosDisponibles = turnos.map(turno => turno.toTurnoDisponible());
+            res.status(200).json(turnosDisponibles);
+          })
           .catch(next); // pateo cualquier error que venga del validador o del service al handler.
   }
 

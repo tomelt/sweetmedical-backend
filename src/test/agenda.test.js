@@ -44,8 +44,8 @@ describe('Agenda', () => {
 
         const turnos = agenda.generarTurnos(practicaMock, medicoMock, lunes, finLunes);
 
-        expect(turnos[0].fecha.getHours()).toBe(9);
-        expect(turnos[0].fecha.getMinutes()).toBe(0);
+        expect(turnos[0].fechaYHora.getHours()).toBe(9);
+        expect(turnos[0].fechaYHora.getMinutes()).toBe(0);
     });
 
     it('los turnos están separados por la duración de la práctica', () => {
@@ -54,7 +54,7 @@ describe('Agenda', () => {
 
         const turnos = agenda.generarTurnos(practicaMock, medicoMock, lunes, finLunes);
 
-        const diferenciaMs = turnos[1].fecha.getTime() - turnos[0].fecha.getTime();
+        const diferenciaMs = turnos[1].fechaYHora.getTime() - turnos[0].fechaYHora.getTime();
         const diferenciaMin = diferenciaMs / (1000 * 60);
 
         expect(diferenciaMin).toBe(30);
@@ -83,8 +83,8 @@ describe('Agenda', () => {
 
         // El último turno debería empezar a las 11:00
         const ultimo = turnos[turnos.length - 1];
-        expect(ultimo.fecha.getHours()).toBe(11);
-        expect(ultimo.fecha.getMinutes()).toBe(0);
+        expect(ultimo.fechaYHora.getHours()).toBe(11);
+        expect(ultimo.fechaYHora.getMinutes()).toBe(0);
     });
 
     it('genera turnos para múltiples días', () => {

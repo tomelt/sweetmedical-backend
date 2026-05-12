@@ -169,7 +169,7 @@ describe('TurnoService.getTurnosDisponibles', () => {
             // 6 slots originales - 1 reservado = 5
             expect(turnos).toHaveLength(5);
 
-            const horas = turnos.map(t => `${t.fecha.getHours()}:${t.fecha.getMinutes()}`);
+            const horas = turnos.map(t => `${t.fechaYHora.getHours()}:${t.fechaYHora.getMinutes()}`);
             expect(horas).not.toContain('10:0');
         });
     });
