@@ -6,10 +6,8 @@ import {
 
 import {
   InvalidTimeError,
-  MedicoNotFound,
   InvalidDisponibilidadError,
   InvalidadDiaDeSemanaError,
-  InvalidId,
 } from "../errors/medico.errors.js";
 
 export class ValidateZod {
