@@ -1,4 +1,4 @@
-import zodValidator from '../validators/zod.validator.js';
+import medicoValidator from '../validators/medico.validator.js';
 
 export default class SedeController {
     constructor(sedeService) {
@@ -6,7 +6,7 @@ export default class SedeController {
     }
 
     create(req, res, next) {
-        const data = zodValidator.validarSede(req.body);
+        const data = medicoValidator.validarSede(req.body);
         return this.sedeService
             .create(data)
             .then((sede) => res.status(201).json(sede))

@@ -1,10 +1,8 @@
-import { disponibilidadSchema } from '../schemas/zodSchemas/disponibilidad.schema.js';
-import { InvalidDisponibilidadError, InvalidMedicoError, InvalidSedeError, InvalidPracticaError, InvalidEspecialidadError } from '../errors/medico.errors.js';
-import { medicoSchema } from '../schemas/zodSchemas/medico.schema.js';
-import { sedeSchema } from '../schemas/zodSchemas/sede.schema.js';
-import { especialidadSchema } from '../schemas/zodSchemas/especialidad.schema.js';
-import { practicaSchema } from '../schemas/zodSchemas/practica.schema.js'
+import { disponibilidadSchema } from '../schemas/disponibilidad.schema.js';
+import { medicoSchema } from '../schemas/medico.schema.js';
+import { sedeSchema } from '../schemas/sede.schema.js';
 import { modificacionPracticaSchema } from '../schemas/modificacionPractica.schema.js';
+import { InvalidMedicoError, InvalidPractica, InvalidSedeError } from '../errors/medico.errores.js';
 export default class medicoValidator {
   /*
   validarDisponibilidad(unaDisponibilidad) {
@@ -31,6 +29,7 @@ export default class medicoValidator {
     return resultadoMedico.data;
   }
 
+  
   validarSede(unaSede) {
     const resultadoSede = sedeSchema.safeParse(unaSede);
     if (!resultadoSede.success) {
@@ -39,10 +38,11 @@ export default class medicoValidator {
     return resultadoSede.data;
   }
 
+
   validarModificacionPractica(unaPractica) {
     const resultadoPractica = modificacionPracticaSchema.safeParse(unaPractica);
     if (!resultadoPractica.success) {
-      throw new InvalidPracticaError(unaPractica);
+      throw new InvalidPractica(unaPractica);
     }
     return resultadoPractica.data;
   }

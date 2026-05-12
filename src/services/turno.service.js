@@ -10,7 +10,7 @@ import {
   PracticaNoOfrecidaError,
   TurnoNoDisponibleError,
 } from "../errors/turno.errors.js";
-import { MedicoService } from "./medico.service.js";
+import MedicoService  from "./medico.service.js";
 import PacienteService from "./paciente.service.js";
 
 export default class TurnoService {

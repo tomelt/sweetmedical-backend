@@ -6,12 +6,16 @@ export class MedicoError extends Error {
   }
 }
 
+export class InvalidMedicoError extends MedicoError {
+  constructor(medico) {
+    super(400, `Medico: ${medico} inválido`);
+  }
+}
 export class InvalidTimeError extends MedicoError {
   constructor() {
     super(400, "Horario inválido");
   }
 }
-
 export class InvalidadDiaDeSemanaError extends MedicoError {
   constructor(diaSemana) {
     super(400, `DiaDeSemana: ${diaSemana} inválido`);
@@ -75,5 +79,11 @@ export class PracticaAlredyExists extends MedicoError {
 export class CamposInsuficientes extends MedicoError{
   constructor(){
     super(400,`Se debe modificar algun campo` )
+  }
+}
+
+export class InvalidSedeError extends MedicoError {
+  constructor(medico) {
+    super(400, `Medico: ${medico} inválido`);
   }
 }

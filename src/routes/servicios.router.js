@@ -6,12 +6,13 @@ const especialidadController = new EspecialidadController();
 const practicaController = new PracticaController();
 
 const router = express.Router();
-//TODO EL ROUTER USE
+
 router
     .route("/especialidades")
         .post((req, res, next) => especialidadController.createEspecialidad(req, res, next))
         .get((req, res, next) => especialidadController.getEspecialidades(req, res, next))
 
+router
     .route("/especialidades/:id")
         .get((req, res, next) => especialidadController.getEspecialidad(req, res, next))
 
@@ -20,6 +21,7 @@ router
         .post((req, res, next) => practicaController.createPractica(req, res, next))
         .get((req, res, next) => practicaController.getPracticas(req, res, next))
 
+router
     .route("/practicas/:id")
         .get((req, res, next) => practicaController.getPractica(req, res, next))
    

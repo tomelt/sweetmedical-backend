@@ -1,5 +1,4 @@
 import z from 'zod';
-import { CamposInsuficientes } from '../errors/medico.errores';
 
 export const modificacionPracticaSchema = z.object({
     duracionTurnoEnMins: z.number().int().positive().optional(),

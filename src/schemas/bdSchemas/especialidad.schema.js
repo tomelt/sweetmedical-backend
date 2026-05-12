@@ -20,5 +20,5 @@ const especialidadSchema = new mongoose.Schema({
     }
 });
 
-medicoSchema.loadClass(Especialidad);
+especialidadSchema.loadClass(Especialidad);
 export const EspecialidadModel = mongoose.model("Especialidad", especialidadSchema);

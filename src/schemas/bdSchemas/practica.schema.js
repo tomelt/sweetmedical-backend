@@ -10,5 +10,5 @@ const practicaSchema = new mongoose.Schema({
     }
 });
 
-medicoSchema.loadClass(Practica);
+practicaSchema.loadClass(Practica);
 export const PracticaModel = mongoose.model("Practica", practicaSchema);

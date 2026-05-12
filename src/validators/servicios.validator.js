@@ -1,3 +1,4 @@
+import z from 'zod';
 import {InvalidEspecialidadError, InvalidPracticaError} from "../errors/servicio.errores.js"
 export default class ServiciosValidador {
     especialidadSchema = z.object({
