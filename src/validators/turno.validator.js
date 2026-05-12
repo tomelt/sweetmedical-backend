@@ -7,11 +7,7 @@ import { ValidationError } from "../errors/turno.errors.js";
 
 export class TurnoValidator {
   validarReservaTurno(body) {
-    const result = ReservarTurnoReqSchema.parseAsync(body);
-    if (!result.success) {
-      throw new ValidationError("Datos de reserva inválidos", result.error.issues);
-    }
-    return result.data;
+    return ReservarTurnoReqSchema.parseAsync(body);
   }
 
   validarFiltroTurnosDisponibles(params) {
@@ -19,11 +15,7 @@ export class TurnoValidator {
   }
 
   validarActualizarEstado(body) {
-    const result = ActualizarEstadoReqSchema.parseAsync(body);
-    if (!result.success) {
-      throw new ValidationError("Datos de actualización inválidos",result.error.issues);
-    }
-    return result.data;
+    return ActualizarEstadoReqSchema.parseAsync(body);
   }
 }
 
