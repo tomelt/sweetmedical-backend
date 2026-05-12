@@ -1,9 +1,9 @@
-import convertirAMinutos from "../utils/utils.js";
+import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
 } from "../errors/medico.errores.js";
-import { DisponibilidadHoraria } from "./disponibilidadHoraria.model.js";
+import DisponibilidadHoraria from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
@@ -15,6 +15,19 @@ export default class Medico {
     this.practicas = [];
     this.sedes = [];
     this.disponibilidades = [];
+  }
+
+  toDto() {
+    return {
+      id: this.id,
+      matricula: this.matricula,
+      nombre: this.nombre,
+      //DTOS?
+      especialidades: this.especialidades.map((e) => e.toDto()),
+      practicas: this.practicas.map((p) => p.toDto()),
+      sedes: this.sedes,
+      disponibilidades: this.disponibilidades.map((d) => d.toDto()),
+    };
   }
 
   agregarDisponibilidad(nuevaDisponibilidad) {
@@ -46,7 +59,17 @@ export default class Medico {
   actualizarDisponibilidad(idDisponibilidad, disponibilidadActualizado) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
-    disponibilidad.actualizar(disponibilidadActualizado);
+
+    const disponibilidadNueva = new DisponibilidadHoraria(
+      disponibilidadActualizado.diaSemana ?? disponibilidad.diaSemana,
+      disponibilidadActualizado.horaDesde ?? disponibilidad.horaDesde,
+      disponibilidadActualizado.horaHasta ?? disponibilidad.horaHasta,
+      disponibilidadActualizado.sede ?? disponibilidad.sede,
+    );
+
+    this.validarHorarios(disponibilidadNueva, idDisponibilidad);
+
+    disponibilidad.actualizar(disponibilidadNueva);
   }
 
   eliminarDisponibilidad(idDisponibilidad) {
@@ -68,6 +91,22 @@ export default class Medico {
       .some((d) => this.solapanHorario(d, nuevaDisponibilidad) && disponibilidadId !== d.id);
 
     if (noDisponible) throw new DisponibilidadAlreadyExistsError();
+  }
+
+  practicaPorId(practicaId) {
+    return this.practicas.find(practica => practicaId === practica.getId());
+  }
+
+  practicasQueOfrece() {
+    return this.practicas;
+  }
+
+  mismoMedico(medico) {
+    return this.id === medico.getId();
+  }
+
+  getId() {
+    return this.id;
   }
 }
 

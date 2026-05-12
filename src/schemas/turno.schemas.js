@@ -9,9 +9,10 @@ export const ReservarTurnoReqSchema = z.object({
     practicaId: z.string().min(1)
 });
 
-export const TurnosDisponiblesReqSchema = z.object({
-    medicoId: z.string().min(1),
-    practicaId: z.string().min(1),
+export const FiltroTurnosDisponibles = z.object({
+    medicoId: z.string().optional(),
+    practicaId: z.string().optional(),
+    sedeId: z.string().optional(),
     fechaDesde: z.coerce.date().optional(),
     fechaHasta: z.coerce.date().optional()
 });

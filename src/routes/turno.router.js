@@ -4,14 +4,15 @@ import TurnoController from "../controllers/turno.controller.js";
 const turnoController = new TurnoController();
 const router = express.Router();
 
+router.get("/disponibles", (req, res, next) => turnoController.getTurnosDisponibles(req, res, next));
+
 router
   .route("/")
-  .get((req, res) => turnoController.getTurnosDisponibles(req, res))
-  .post((req, res) => turnoController.createTurno(req, res));
+  .post((req, res, next) => turnoController.createTurno(req, res, next));
 
 router
   .route("/:id")
-  .get((req, res) => turnoController.getTurnoById(req, res))
-  .patch((req, res) => turnoController.updateTurno(req, res));
+  .get((req, res, next) => turnoController.getTurnoById(req, res, next))
+  .patch((req, res, next) => turnoController.updateTurno(req, res, next));
 
 export default router;

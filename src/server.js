@@ -6,9 +6,17 @@ dotenv.config();
 
 await connectDB();
 
-const port = process.env.PORT || 3000;
-const host = process.env.HOST || "localhost";
+const PORT = process.env.PORT || 3000;
 
-app.listen(port, host, () => {
-  console.log("server listening on port " + port);
-});
+const start = async () => {
+  try {
+    await MongoDBClient.connect();
+    app.listen(PORT, () => {
+      console.log("server listening on port " + PORT);
+    });
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+start();
