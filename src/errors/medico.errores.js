@@ -48,3 +48,32 @@ export class InvalidId extends MedicoError {
   }
 }
 
+export class PracticaNotFound extends MedicoError {
+  constructor(id) {
+    super(404,`Práctica ${id} no encontrada` );
+  }
+}
+
+export class EspecialidadNotFound extends MedicoError {
+  constructor(id) {
+    super(404,`Especialidad ${id} no encontrada` );
+  }
+}
+
+export class InvalidPractica extends MedicoError {
+  constructor(pracitca) {
+    super(400,`La practica ${practica} inválida` );
+  }
+}
+
+export class PracticaAlredyExists extends MedicoError {
+  constructor(id) {
+    super(400,`La practica ${id} ya existe` );
+  }
+}
+
+export class CamposInsuficientes extends MedicoError{
+  constructor(){
+    super(400,`Se debe modificar algun campo` )
+  }
+}

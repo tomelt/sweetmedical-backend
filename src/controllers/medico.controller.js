@@ -22,7 +22,6 @@ export default class MedicoController {
     }
 
     //SERVICIOS -------------------------------------------------------------
-    //TODO: VALIDACIONES ZOD
     createEspecialidad(req, res, next) {
         return this.medicoService.createEspecialidad(req.params.id, req.body)
             .then((especialidad) => res.status(201).json(especialidad))
@@ -66,7 +65,8 @@ export default class MedicoController {
     }
 
     updatePractica(req, res, next) {
-        return this.medicoService.updatePractica(req.params.id, req.params.idPractica, req.body)
+        const data = medicoValidator.validarModificacionPractica(req.body);
+        return this.medicoService.updatePractica(req.params.id, req.params.idPractica, data)
             .then((practica) => res.status(200).json(practica))
             .catch(next);
     }

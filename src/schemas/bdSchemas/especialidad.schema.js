@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import Especialidad from "../../models/especialidad.model.js";
 
 const especialidadSchema = new mongoose.Schema({
     nombre: {
@@ -19,4 +20,5 @@ const especialidadSchema = new mongoose.Schema({
     }
 });
 
+medicoSchema.loadClass(Especialidad);
 export const EspecialidadModel = mongoose.model("Especialidad", especialidadSchema);

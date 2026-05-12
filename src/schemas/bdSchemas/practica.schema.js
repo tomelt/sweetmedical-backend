@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import Practica from "../../models/practica.model.js";
 
 const practicaSchema = new mongoose.Schema({
     nombre: {
@@ -9,4 +10,5 @@ const practicaSchema = new mongoose.Schema({
     }
 });
 
+medicoSchema.loadClass(Practica);
 export const PracticaModel = mongoose.model("Practica", practicaSchema);

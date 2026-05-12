@@ -1,13 +1,13 @@
 import MedicoRepository from "../repositories/medico.repository.js";
-import { MedicoNotFound } from "../errors/medico.errores.js";
+import { MedicoNotFound, EspecialidadNotFound, PracticaNotFound, PracticaAlredyExists, InvalidPractica } from "../errors/medico.errores.js";
 import EspecialidadService from "./especialidad.service.js";
 import PracticaService from "./practica.service.js";
-import { EspecialidadNotFound, PracticaNotFound } from "../errors/servicio.errores.js";
+import Especialidad from "../models/especialidad.model.js";
 export default class MedicoService {
     constructor({
         medicoRepository = new MedicoRepository(),
         especialidadService = new EspecialidadService(),
-        practicaService = new PracticaService }
+        practicaService = new PracticaService() }
         = {}) {
         this.medicoRepository = medicoRepository;
         this.especialidadService = especialidadService;
@@ -50,7 +50,7 @@ export default class MedicoService {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
 
-                return medico.especialidades;
+                return medico.especialidades.filter(e => !e.eliminado);
             })
     }
 
@@ -59,11 +59,11 @@ export default class MedicoService {
             .then((medico) => {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
-                
-                const especialidad = medico.especialidades.find(e => e._id.toString() === especialidadId )
+
+                const especialidad = medico.especialidades.find(e => e._id.toString() === especialidadId)
                 if (!especialidad)
                     throw new EspecialidadNotFound(especialidadId)
-                
+
                 return especialidad
             })
     }
@@ -73,26 +73,38 @@ export default class MedicoService {
             .then((medico) => {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
-                    
+
                 return this.medicoRepository.deleteEspecialidad(medicoId, especialidadId)
-                 .then((med) => {
-                    if (!med)
-                        throw new EspecialidadNotFound()
-                    return med
-                 })
-        
+                    .then((med) => {
+                        if (!med)
+                            throw new EspecialidadNotFound(especialidadId)
+                        return med
+                    })
+
             })
     }
 
-    createPractica(medicoId, practicaId) {
+    createPractica(medicoId, data) {
         return this.medicoRepository.findMedicoById(medicoId)
             .then((medico) => {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
-                
-                return this.practicaService.findPractica(practicaId)
-                    .then(() => {
-                        return this.medicoRepository.addPractica(medicoId, practicaId)
+
+                const yaExiste = medico.practicas.find(p => p._id.toString() === data.id)
+                if (yaExiste)
+                    throw new PracticaAlredyExists(data.id)
+
+                return this.practicaService.findPractica(data.id)
+                    .then((practica) => {
+                        const practicaBd = {
+                            _id: practica._id,
+                            nombre: practica.nombre,
+                            duracionTurnoEnMins: data.duracionTurnoEnMins,
+                            costo: data.costo,
+                            codigo: data.codigo
+                        }
+
+                        return this.medicoRepository.addPractica(medicoId, practicaBd)
                     })
             })
     }
@@ -103,7 +115,7 @@ export default class MedicoService {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
 
-                return this.medicoRepository.getPracticas(medicoId)
+                return medico.practicas.filter(p => !p.eliminado);
             })
     }
 
@@ -113,19 +125,25 @@ export default class MedicoService {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
 
-                return this.medicoRepository.getPractica(medicoId, practicaId)
+                const practica = medico.practicas.find(p => p._id.toString() === practicaId)
+                if (!practica)
+                    throw new PracticaNotFound(practicaId)
+
+                return practica
             })
     }
 
     updatePractica(medicoId, practicaId, nuevaPractica) {
-        return this.getPractica(mediocoId, practicaId)
-        .then((practica) => {
-            if(!practica)
-                throw new PracticaNotFound(practicaId)
-            
-            return this.medicoRepository.updatePractica(medicoId, practicaId, nuevaPractica)
-        })
+        return this.medicoRepository.findMedicoById(medicoId)
+            .then((medico) => {
+                if (!medico)
+                    throw new MedicoNotFound(medicoId)
 
+                const existe = medico.practicas.find(p => p._id.toString() === practicaId);
+                if (!existe) throw new PracticaNotFound(practicaId);
+                
+                return this.medicoRepository.updatePractica(medicoId, practicaId, nuevaPractica)
+            })
     }
 
     deletePractica(medicoId, practicaId) {
@@ -135,6 +153,11 @@ export default class MedicoService {
                     throw new MedicoNotFound(medicoId)
 
                 return this.medicoRepository.deletePractica(medicoId, practicaId)
+                    .then((med) => {
+                        if (!med)
+                            throw new PracticaNotFound(practicaId)
+                        return med
+                    })
             })
     }
 

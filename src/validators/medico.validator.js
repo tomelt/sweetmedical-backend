@@ -4,7 +4,7 @@ import { medicoSchema } from '../schemas/zodSchemas/medico.schema.js';
 import { sedeSchema } from '../schemas/zodSchemas/sede.schema.js';
 import { especialidadSchema } from '../schemas/zodSchemas/especialidad.schema.js';
 import { practicaSchema } from '../schemas/zodSchemas/practica.schema.js'
-
+import { modificacionPracticaSchema } from '../schemas/modificacionPractica.schema.js';
 export default class medicoValidator {
   /*
   validarDisponibilidad(unaDisponibilidad) {
@@ -39,37 +39,11 @@ export default class medicoValidator {
     return resultadoSede.data;
   }
 
-  /*
-  validarPractica(unaPractica) {
-    const resultadoPractica = practicaSchema.safeParse(unaPractica);
+  validarModificacionPractica(unaPractica) {
+    const resultadoPractica = modificacionPracticaSchema.safeParse(unaPractica);
     if (!resultadoPractica.success) {
       throw new InvalidPracticaError(unaPractica);
     }
     return resultadoPractica.data;
   }
-
-  validarPracticaUpdate(unaPracticaActualizada) {
-    const resultadoPractica = practicaSchema.partial().safeParse(unaPracticaActualizada);
-    if (!resultadoPractica.success) {
-      throw new InvalidPracticaError(unaPracticaActualizada);
-    }
-    return resultadoPractica.data;
-  }
-
-  validarEspecialidad(unaEspecialidad) {
-    const resultadoEspecialidad = especialidadSchema.safeParse(unaDisponibilidad);
-    if (!resultadoEspecialidad.success) {
-      throw new InvalidEspecialidadError(unaEspecialidad);
-    }
-    return resultadoEspecialidad.data;
-  }
-
-  validarEspecialidadUpdate(unaEspecialidadActualizada) {
-    const resultadoEspecialidad = especialidadSchema.partial().safeParse(unaEspecialidadActualizada);
-    if (!resultadoEspecialidad.success) {
-      throw new InvalidEspecialidadError(unaEspecialidadActualizada);
-    }
-    return resultadoEspecialidad.data;
-  }
-*/
 }

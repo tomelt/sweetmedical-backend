@@ -15,57 +15,111 @@ export default class MedicoRepository {
   }
 
   //SERVICIOS ---------------------------------------------------------------
-  findById(medicoId) {
+  findMedicoById(medicoId) {
     return this.medicoModel.findById(medicoId);
   }
-  
-  addEspecialidad(medicoId, especialidad){
+
+  addEspecialidad(medicoId, especialidad) {
     return this.medicoModel.findByIdAndUpdate(
       medicoId,
       {
-      $addToSet: { 
-        especialidades: {
-          _id: especialidad._id,
-          nombre: especialidad.nombre}
+        $addToSet: {
+          especialidades: {
+            _id: especialidad._id,
+            nombre: especialidad.nombre
+          }
         }
       },
       { new: true }
     )
   }
 
-  deleteEspecialidad(medicoId, especialidadId){
-      return this.medicoModel.findOneAndUpdate(
-    {
-      _id: medicoId,
-      "especialidades._id": especialidadId
-    },
-    {
-      $set: {
-        "especialidades.$.eliminado": true
-      }
-    },
-    { new: true }
-  );
-    
+  deleteEspecialidad(medicoId, especialidadId) {
+    return this.medicoModel.findOneAndUpdate(
+      {
+        _id: medicoId,
+        "especialidades._id": especialidadId
+      },
+      {
+        $set: {
+          "especialidades.$.eliminado": true
+        }
+      },
+      { new: true }
+    );
+
   }
 
- 
-  /*
-  addDisponibilidad(medicoId, disponibilidadId) {
+  addPractica(medicoId, practicaBd) {
     return this.medicoModel.findByIdAndUpdate(
       medicoId,
-      { $push: { disponibilidades: disponibilidadId } },
-      { returnDocument: 'after' }
+      {
+        $addToSet: {
+          practicas: practicaBd
+        }
+      },
+      { new: true }
+    )
+  }
+
+  updatePractica(medicoId, practicaId, nuevaPractica) {
+    const set = {};
+
+    if (nuevaPractica.duracionTurnoEnMins !== undefined) {
+      set["practicas.$.duracionTurnoEnMins"] =
+        nuevaPractica.duracionTurnoEnMins;
+    }
+
+    if (nuevaPractica.costo !== undefined) {
+      set["practicas.$.costo"] = nuevaPractica.costo;
+    }
+
+    if (nuevaPractica.codigo !== undefined) {
+      set["practicas.$.codigo"] = nuevaPractica.codigo;
+    }
+
+    return this.medicoModel.findOneAndUpdate(
+      {
+        _id: medicoId,
+        "practicas._id": practicaId
+      },
+      {
+        $set: set
+      },
+      { new: true }
     );
   }
-  
-  findAllByMedicoId(idMedico) {
-    return this.medicoModel.findById(idMedico)
-      .populate('disponibilidades')
-      .then((medico) => (medico ? medico.disponibilidades : []));
+
+  deletePractica(medicoId, practicaId) {
+    return this.medicoModel.findOneAndUpdate(
+      {
+        _id: medicoId,
+        "practicas._id": practicaId
+      },
+      {
+        $set: {
+          "practicas.$.eliminado": true
+        }
+      },
+      { new: true }
+    );
   }
-  */
-}
+    /*
+    addDisponibilidad(medicoId, disponibilidadId) {
+      return this.medicoModel.findByIdAndUpdate(
+        medicoId,
+        { $push: { disponibilidades: disponibilidadId } },
+        { returnDocument: 'after' }
+      );
+    }
+    
+    findAllByMedicoId(idMedico) {
+      return this.medicoModel.findById(idMedico)
+        .populate('disponibilidades')
+        .then((medico) => (medico ? medico.disponibilidades : []));
+    }
+    */
+  }
 /*/
 import  Medico from "../models/medico.model.js";
 import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
