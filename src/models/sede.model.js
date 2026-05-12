@@ -4,4 +4,8 @@ export default class Sede {
     this.nombre = nombre;
     this.direccion = direccion;
   }
+
+  esSede(sedeId) {
+    return this.id === sedeId;
+  }
 }

@@ -28,27 +28,50 @@ export default class TurnoService {
     this.agenda = agenda;
   }
 
-  findTurnosDisponibles(medicoId, practicaId, fechaDesde, fechaHasta) {
-    const medico = this.medicoService.findById(medicoId);
+  getTurnosDisponibles({ medicoId, practicaId, sedeId, fechaDesde, fechaHasta }) {
+    const {fechaDesde: desde, fechaHasta: hasta} = this._resolverFechas(fechaDesde, fechaHasta);
 
-    const practica = this.practicaService.findById(practicaId);
+    return this._resolverMedicosYPracticas(medicoId, practicaId)
+        .then(medicosYPracticas => {
+          let turnosPosibles = medicosYPracticas.flatMap(({medico, practica}) =>
+              this.agenda.generarTurnos(practica, medico, desde, hasta)
+          );
 
-    if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
+          if(sedeId) {
+            turnosPosibles = turnosPosibles.filter(turno => turno.esEnSede(sedeId));
+          }
 
-    fechaDesde = fechaDesde ?? new Date();
-    fechaHasta = fechaHasta ?? this._sumarDias(fechaDesde, 7);
-
-    const turnosPosibles = this.agenda.generarTurnos(
-      practica,
-      medico,
-      fechaDesde,
-      fechaHasta,
-    );
-
-    return turnosPosibles.filter((turno) => !this._turnoYaReservado(turno));
+          return this._filtrarNoDisponibles(turnosPosibles);
+        });
   }
 
-  findById(id) {
+  // Si un medico viene con una practica puntual que NO tiene entonces se devuelve una lista vacia.
+  _resolverMedicosYPracticas(medicoId, practicaId) {
+    const medicosPromise = medicoId ? this.medicoService.getById(medicoId).then(medico => [medico]) : this.medicoService.getAll();
+
+    return medicosPromise.then(medicos => {
+      return this._combinarMedicosPracticas(medicos, practicaId);
+    });
+  }
+
+  _combinarMedicosPracticas(medicos, practicaId) {
+    //flatMap me permite eliminar medicos que no tengan esa practica, si es que se dá el caso en que se piden todos.
+    return medicos.flatMap(medico => {
+      if(practicaId) {
+        const practica = medico.practicaPorId(practicaId);
+        return practica ? [{medico, practica}] : [];
+      }
+      return medico.practicasQueOfrece().map(practica => ({medico, practica}));
+    });
+  }
+
+  _resolverFechas(desde, hasta) {
+    const fechaDesde = desde ?? new Date();
+    const fechaHasta = hasta ?? this._sumarDias(fechaDesde, 7);
+    return {fechaDesde, fechaHasta};
+  }
+
+  getById(id) {
     const idNumerico = Number(id);
     return this.turnoRepository.findById(idNumerico);
   }
@@ -68,14 +91,13 @@ export default class TurnoService {
     });
   }
 
-  // TODO se puede generar un objeto reserva (como un dto)
   reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
     if (fechaHora <= new Date()) throw new FechaPasadaError();
 
-    const medico = this.medicoService.findById(medicoId);
-    const paciente = this.pacienteService.findById(pacienteId);
+    const medico = this.medicoService.getById(medicoId);
+    const paciente = this.pacienteService.getById(pacienteId);
 
-    const practica = this.practicaService.findById(practicaId);
+    const practica = this.practicaService.getById(practicaId);
 
     const sede = medico.sedes.find((s) => s.id === sedeId);
     if (!sede) throw new SedeInvalidaError(sedeId);
@@ -113,22 +135,13 @@ export default class TurnoService {
     return nuevaFecha;
   }
 
+  _filtrarNoDisponibles(turnosPosibles) {
+    return Promise.all(turnosPosibles.map(turno => this._turnoYaReservado(turno)))
+        .then(ocupaciones => turnosPosibles.filter((turno, i) => !ocupaciones[i]));
+  }
+
   _turnoYaReservado(turno) {
-    const duracionTurnoMins = turno.getPractica().getDuracionTurnoEnMins();
-
-    const fechaDesde = turno.getFecha();
-    const fechaHasta = new Date(
-      fechaDesde.getTime() + duracionTurnoMins * 60 * 1000,
-    );
-
-    const reservados = this.turnoRepository.findByMedicoAndFechaBetween(
-      turno.getMedico(),
-      turno.getFecha(),
-      fechaHasta,
-    );
-
-    return reservados.some((turnoReservado) =>
-      turnoReservado.solapadoCon(turno),
-    );
+    return this.turnoRepository.findByActivoAndSolapadoCon(turno)
+        .then(turnos => turnos.length > 0);
   }
 }

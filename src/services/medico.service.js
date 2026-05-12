@@ -1,13 +1,24 @@
 import { MedicoRepository } from "../repositories/medico.repository.js";
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
 import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
-//PARA QUE SE USA???
-import { id } from "zod/v4/locales";
 
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
     this.medicoRepository = medicoRepository;
     this.nextIdDisponibilidad = 1;
+  }
+
+  getById(medicoId) {
+    return this.medicoRepository.findMedicoById(medicoId)
+        .then(medico => {
+          if(!medico) throw new MedicoNotFound(medicoId);
+          return medico;
+        })
+  }
+
+  getAll() {
+    return this.medicoRepository.findAll().then(medicos => {
+      return medicos;
+    })
   }
 
   //Post

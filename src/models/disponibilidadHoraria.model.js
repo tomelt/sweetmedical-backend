@@ -1,6 +1,5 @@
-import convertirAMinutos from "../utils/utils.js";
+import { convertirAMinutos } from "../utils/utils.js";
 import { InvalidTimeError } from "../errors/medico.errores.js";
-import Sede  from "./sede.model.js";
 
 export class DisponibilidadHoraria {
   constructor(diaSemana, horaDesde, horaHasta, sede, id) {
@@ -26,5 +25,9 @@ export class DisponibilidadHoraria {
     this.horaHasta = horaHasta;
     this.diaSemana = diaSemana;
     this.sede = sede;
+  }
+
+  getDiaSemana() {
+    return this.diaSemana;
   }
 }

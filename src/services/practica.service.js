@@ -9,12 +9,12 @@ export default class PracticaService {
 
   findByIdAndTipoPrestacion(prestacionId, tipoPrestacion) {
     if (tipoPrestacion === TipoPrestacion.ESPECIALIDAD)
-      this.especialidadRepository.findById(prestacionId);
+      this.especialidadRepository.getById(prestacionId);
     if (tipoPrestacion === TipoPrestacion.PRACTICA)
-      this.practicaRepository.findById(prestacionId);
+      this.practicaRepository.getById(prestacionId);
   }
 
   findPracticaById(practicaId) {
-    return this.practicaRepository.findById(practicaId);
+    return this.practicaRepository.getById(practicaId);
   }
 }

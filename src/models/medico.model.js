@@ -1,9 +1,8 @@
-import convertirAMinutos from "../utils/utils.js";
+import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
 } from "../errors/medico.errores.js";
-import { DisponibilidadHoraria } from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
@@ -68,6 +67,22 @@ export default class Medico {
       .some((d) => this.solapanHorario(d, nuevaDisponibilidad) && disponibilidadId !== d.id);
 
     if (noDisponible) throw new DisponibilidadAlreadyExistsError();
+  }
+
+  practicaPorId(practicaId) {
+    return this.practicas.find(practica => practicaId === practica.getId());
+  }
+
+  practicasQueOfrece() {
+    return this.practicas;
+  }
+
+  mismoMedico(medico) {
+    return this.id === medico.getId();
+  }
+
+  getId() {
+    return this.id;
   }
 }
 
