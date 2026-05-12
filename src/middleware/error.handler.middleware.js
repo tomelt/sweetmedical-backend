@@ -1,5 +1,5 @@
 import { TurnoError } from "../errors/turno.errors.js";
-import { MedicoError } from "../errors/medico.errores.js";
+import { MedicoError } from "../errors/medico.errors.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {

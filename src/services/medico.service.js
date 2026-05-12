@@ -1,5 +1,5 @@
 import { MedicoRepository } from "../repositories/medico.repository.js";
-import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errores.js";
+import { MedicoNotFound, DisponibilidadNotFound, } from "../errors/medico.errors.js";
 
 export class MedicoService {
   constructor({ medicoRepository = new MedicoRepository() } = {}) {
