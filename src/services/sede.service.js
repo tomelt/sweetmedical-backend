@@ -1,15 +1,26 @@
+import { SedeNotFound } from "../errors/sede.errors.js";
+
 export default class SedeService {
     constructor(sedeRepository) {
         this.sedeRepository = sedeRepository;
     }
 
-    async create(data) {
-        
-        return await this.sedeRepository.create(data);
+    create(data) {
+        return this.sedeRepository.create(data);
     }
 
-    async delete(id) {
-        this.validarSede(id);
-        await this.sedeRepository.delete(id);
+    delete(id) {
+        return this.validarSede(id)
+            .then(() => this.sedeRepository.delete(id));
+    }
+
+    validarSede(sedeId) {
+        return this.sedeRepository.findById(sedeId)
+            .then((sede) => {
+                if (!sede) {
+                    throw new SedeNotFound(sedeId);
+                }
+                return sede;
+            });
     }
 }

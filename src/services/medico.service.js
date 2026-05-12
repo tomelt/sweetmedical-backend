@@ -13,29 +13,33 @@ export default class MedicoService {
         };
     }
 
-    async create(medicoData) {
-        await this.validarExistencia(medicoData.matricula);
-        const medicoGuardado = await this.medicoRepository.create(medicoData);
-        return this.toDto(medicoGuardado);
+    create(medicoData) {
+        return this.validarExistencia(medicoData.matricula)
+            .then(() => this.medicoRepository.create(medicoData))
+            .then((medicoGuardado) => this.toDto(medicoGuardado));
     }
 
-    async delete(medicoId) {
-        const medico = await this.validarMedico(medicoId);
-        await this.medicoRepository.delete(medicoId);
+    delete(medicoId) {
+        return this.validarMedico(medicoId)
+            .then(() => this.medicoRepository.delete(medicoId));
     }
 
-    async validarMedico(medicoId) {
-        const medico = await this.medicoRepository.findById(medicoId);
-        if (!medico) {
-            throw new MedicoNotFound(medicoId);
-        }
-        return medico;
+    validarMedico(medicoId) {
+        return this.medicoRepository.findById(medicoId)
+            .then((medico) => {
+                if (!medico) {
+                    throw new MedicoNotFound(medicoId);
+                }
+                return medico;
+            });
     }
 
-    async validarExistencia(matricula) {
-        const medico = await this.medicoRepository.findByMatricula(matricula);
-        if (medico) {
-            throw new MedicoAlreadyExists(matricula);
-        }
+    validarExistencia(matricula) {
+        return this.medicoRepository.findByMatricula(matricula)
+            .then((medico) => {
+                if (medico) {
+                    throw new MedicoAlreadyExists(matricula);
+                }
+            });
     }
 }

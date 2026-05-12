@@ -5,45 +5,33 @@ export default class DisponibilidadController {
     this.disponibilidadService = disponibilidadService;
   }
 
-  async create(req, res, next) {
-    try {
-      const data = zodValidator.validarDisponibilidad(req.body);
-      const disponibilidad = await this.disponibilidadService.create(req.params.id, data);
-      res.status(201).json(disponibilidad);
-    } catch (error) {
-      next(error);
-    }
+  create(req, res, next) {
+    const data = zodValidator.validarDisponibilidad(req.body);
+    return this.disponibilidadService
+      .create(req.params.id, data)
+      .then((disponibilidad) => res.status(201).json(disponibilidad))
+      .catch(next);
   }
 
-  async delete(req, res, next) {
-    try {
-      await this.disponibilidadService.delete(req.params.disponibilidadId);
-      res.status(204).send();
-    } catch (error) {
-      next(error);
-    }
+  delete(req, res, next) {
+    return this.disponibilidadService
+      .delete(req.params.disponibilidadId)
+      .then(() => res.status(204).send())
+      .catch(next);
   }
 
-  async findAll(req, res, next) {
-    try {
-      const disponibilidades = await this.disponibilidadService.findAll(req.params.id);
-      res.status(200).json(disponibilidades);
-    } catch (error) {
-      next(error);
-    }
+  findAll(req, res, next) {
+    return this.disponibilidadService
+      .findAll(req.params.id)
+      .then((disponibilidades) => res.status(200).json(disponibilidades))
+      .catch(next);
   }
 
-  async update(req, res, next) {
-    try {
-      const data = zodValidator.validarDisponibilidadUpdate(req.body);
-      const disponibilidad = await this.disponibilidadService.update(req.params.disponibilidadId, data);
-      res.status(200).json(disponibilidad);
-    } catch (error) {
-      next(error);
-    }
+  update(req, res, next) {
+    const data = zodValidator.validarDisponibilidadUpdate(req.body);
+    return this.disponibilidadService
+      .update(req.params.disponibilidadId, data)
+      .then((disponibilidad) => res.status(200).json(disponibilidad))
+      .catch(next);
   }
-  
-
-
-  
 }

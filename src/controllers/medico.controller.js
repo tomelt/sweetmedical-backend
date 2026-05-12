@@ -1,26 +1,22 @@
+import zodValidator from "../validators/zod.validator.js";
+
 export default class MedicoController {
     constructor(medicoService) {
         this.medicoService = medicoService;
     }
 
-    async create(req, res, next) {
+    create(req, res, next) {
         const data = zodValidator.validarMedico(req.body);
-        try {
-            const medico = await this.medicoService.create(data);
-            res.status(201).json(medico);
-        } catch (error) {
-            next(error);
-        }
+        return this.medicoService
+            .create(data)
+            .then((medico) => res.status(201).json(medico))
+            .catch(next);
     }
 
-    async delete(req, res, next) {
-        try {
-            await this.medicoService.delete(req.params.id);
-            res.status(204).send();
-        } catch (error) {
-            next(error);
-        }
+    delete(req, res, next) {
+        return this.medicoService
+            .delete(req.params.id)
+            .then(() => res.status(204).send())
+            .catch(next);
     }
-    
 }
-

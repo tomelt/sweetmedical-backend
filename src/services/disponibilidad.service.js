@@ -17,47 +17,53 @@ export default class DisponibilidadService {
         };
     }
 
-    async create(idMedico, data) {
-        const medico = await this.validarMedico(idMedico);
-        const nuevaDisponibilidad = new Disponibilidad(data.dia, data.horaDesde, data.horaHasta, data.sede);
-
-        const dispGuardada = await this.disponibilidadRepository.save({ ...nuevaDisponibilidad, medico: idMedico });
-        await this.medicoRepository.addDisponibilidad(idMedico, dispGuardada._id);
-
-        return this.toDto(dispGuardada);
+    create(idMedico, data) {
+        return this.validarMedico(idMedico)
+            .then(() => {
+                const nuevaDisponibilidad = new Disponibilidad(data.dia, data.horaDesde, data.horaHasta, data.sede);
+                return this.disponibilidadRepository.save({ ...nuevaDisponibilidad, medico: idMedico });
+            })
+            .then((dispGuardada) => {
+                return this.medicoRepository.addDisponibilidad(idMedico, dispGuardada._id)
+                    .then(() => dispGuardada);
+            })
+            .then((dispGuardada) => this.toDto(dispGuardada));
     }
 
-    async validarMedico(medicoId) {
-        const medico = await this.medicoRepository.findById(medicoId);
-        if (!medico) {
-            throw new MedicoNotFound(medicoId);
-        }
-        return medico;
+    validarMedico(medicoId) {
+        return this.medicoRepository.findById(medicoId)
+            .then((medico) => {
+                if (!medico) {
+                    throw new MedicoNotFound(medicoId);
+                }
+                return medico;
+            });
     }
 
-    async findAll(idMedico) {
-        await this.validarMedico(idMedico);
-        const disponibilidades = await this.disponibilidadRepository.findByMedicoId(idMedico);
-        return disponibilidades.map(disp => this.toDto(disp));
+    findAll(idMedico) {
+        return this.validarMedico(idMedico)
+            .then(() => this.disponibilidadRepository.findByMedicoId(idMedico))
+            .then((disponibilidades) => disponibilidades.map((disp) => this.toDto(disp)));
     }
 
-    async delete(idDisponibilidad) {
-        await this.validarDisponibilidad(idDisponibilidad);
-        await this.disponibilidadRepository.delete(idDisponibilidad);
+    delete(idDisponibilidad) {
+        return this.validarDisponibilidad(idDisponibilidad)
+            .then(() => this.disponibilidadRepository.delete(idDisponibilidad));
     }
 
-    async validarDisponibilidad(idDisponibilidad) {
-        const disponibilidad = await this.disponibilidadRepository.findById(idDisponibilidad);
-        if (!disponibilidad) {
-            throw new DisponibilidadNotFound(idDisponibilidad);
-        }
-        return disponibilidad;
+    validarDisponibilidad(idDisponibilidad) {
+        return this.disponibilidadRepository.findById(idDisponibilidad)
+            .then((disponibilidad) => {
+                if (!disponibilidad) {
+                    throw new DisponibilidadNotFound(idDisponibilidad);
+                }
+                return disponibilidad;
+            });
     }
 
-    async update(idDisponibilidad, data) {
-        await this.validarDisponibilidad(idDisponibilidad);
-        const disponibilidadActualizada = await this.disponibilidadRepository.update(idDisponibilidad, data);
-        return this.toDto(disponibilidadActualizada);
+    update(idDisponibilidad, data) {
+        return this.validarDisponibilidad(idDisponibilidad)
+            .then(() => this.disponibilidadRepository.update(idDisponibilidad, data))
+            .then((disponibilidadActualizada) => this.toDto(disponibilidadActualizada));
     }
-        
 }

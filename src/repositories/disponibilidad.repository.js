@@ -1,27 +1,27 @@
-import { DisponibilidadModel }  from "../schemas/bdSchemas/disponibilidad.schema.js";
+import { DisponibilidadModel } from "../schemas/bdSchemas/disponibilidad.schema.js";
 
 export default class DisponibilidadRepository {
     constructor() {
         this.disponibilidadModel = DisponibilidadModel;
     }
 
-    async save(disponibilidad) {
-        return await this.disponibilidadModel.create(disponibilidad);
+    save(disponibilidad) {
+        return this.disponibilidadModel.create(disponibilidad);
     }
 
-    async findByMedicoId(medicoId) {
-        return await this.disponibilidadModel.find({ medico: medicoId });
+    findByMedicoId(medicoId) {
+        return this.disponibilidadModel.find({ medico: medicoId });
     }
 
-    async delete(id) {
-        await this.disponibilidadModel.findByIdAndDelete(id);
+    delete(id) {
+        return this.disponibilidadModel.findByIdAndDelete(id);
     }
 
-    async findById(id) {
-        return await this.disponibilidadModel.findById(id);
+    findById(id) {
+        return this.disponibilidadModel.findById(id);
     }
 
-    async update(id, disponibilidad) {
-        return await this.disponibilidadModel.findByIdAndUpdate(id, disponibilidad, { returnDocument: 'after' });
+    update(id, disponibilidad) {
+        return this.disponibilidadModel.findByIdAndUpdate(id, disponibilidad, { returnDocument: 'after' });
     }
 }

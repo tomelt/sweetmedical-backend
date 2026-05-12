@@ -5,11 +5,11 @@ export default class SedeRepository {
         this.sedeModel = SedeModel;
     }
 
-    async create(sede) {
-        return await this.sedeModel.create(sede);
+    create(sede) {
+        return this.sedeModel.create(sede);
     }
 
-    async delete(sedeId) {
-        await this.sedeModel.findByIdAndDelete(sedeId);
+    delete(sedeId) {
+        return this.sedeModel.findByIdAndDelete(sedeId);
     }
 }

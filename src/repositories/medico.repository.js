@@ -5,33 +5,33 @@ export default class MedicoRepository {
         this.medicoModel = MedicoModel;
     }
 
-    async create(medico) {
-        return await this.medicoModel.create(medico);
+    create(medico) {
+        return this.medicoModel.create(medico);
     }
 
-    async delete(medicoId) {
-        await this.medicoModel.findByIdAndDelete(medicoId);
+    delete(medicoId) {
+        return this.medicoModel.findByIdAndDelete(medicoId);
     }
 
-    async findByMatricula(matricula) {
-        return await this.medicoModel.findOne({ matricula });
+    findByMatricula(matricula) {
+        return this.medicoModel.findOne({ matricula });
     }
 
-    async findById(medicoId) {
-        return await this.medicoModel.findById(medicoId);
+    findById(medicoId) {
+        return this.medicoModel.findById(medicoId);
     }
 
-    // medico.repository.js
-    async addDisponibilidad(medicoId, disponibilidadId) {
-        return await this.medicoModel.findByIdAndUpdate(medicoId, 
-            {$push: { disponibilidades: disponibilidadId }}, 
-            { returnDocument: 'after' });
+    addDisponibilidad(medicoId, disponibilidadId) {
+        return this.medicoModel.findByIdAndUpdate(
+            medicoId,
+            { $push: { disponibilidades: disponibilidadId } },
+            { returnDocument: 'after' }
+        );
     }
 
-    async findAllByMedicoId(idMedico) {
-        const medico = await this.medicoModel.findById(idMedico).populate('disponibilidades');
-        return medico ? medico.disponibilidades : [];
+    findAllByMedicoId(idMedico) {
+        return this.medicoModel.findById(idMedico)
+            .populate('disponibilidades')
+            .then((medico) => (medico ? medico.disponibilidades : []));
     }
-
-
 }

@@ -5,22 +5,18 @@ export default class SedeController {
         this.sedeService = sedeService;
     }
 
-    async create(req, res, next) {
-        try {
-            const data = zodValidator.validarSede(req.body);
-            const sede = await this.sedeService.create(data);
-            res.status(201).json(sede);
-        } catch (error) {
-            next(error);
-        }
+    create(req, res, next) {
+        const data = zodValidator.validarSede(req.body);
+        return this.sedeService
+            .create(data)
+            .then((sede) => res.status(201).json(sede))
+            .catch(next);
     }
 
-    async delete(req, res, next) {
-        try {
-            await this.sedeService.delete(req.params.id);
-            res.status(204).send();
-        } catch (error) {
-            next(error);
-        }
+    delete(req, res, next) {
+        return this.sedeService
+            .delete(req.params.id)
+            .then(() => res.status(204).send())
+            .catch(next);
     }
 }
