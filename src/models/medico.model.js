@@ -23,8 +23,8 @@ export default class Medico {
       matricula: this.matricula,
       nombre: this.nombre,
       //DTOS?
-      especialidades: this.especialidades,
-      practicaIds: this.practicas,
+      especialidades: this.especialidades.map((e) => e.toDto()),
+      practicas: this.practicas.map((p) => p.toDto()),
       sedes: this.sedes,
       disponibilidades: this.disponibilidades.map((d) => d.toDto()),
     };

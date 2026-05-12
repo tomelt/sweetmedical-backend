@@ -1,31 +1,25 @@
 import mongoose from 'mongoose';
+import Turno from '../../models/turno.model.js';
+import { medicoSchema } from './medico.schema.js';
+import { pacienteSchema } from './paciente.schema.js';
+import { sedeSchema } from './sede.schema.js';
+import { practicaSchema } from './practica.schema.js';
+import { cambioEstadoTurnoSchema } from './cambioEstadoTurno.schema.js';
 
 const turnoSchema = new mongoose.Schema({
-    fechaYHora: { type: Date, required: true },
-    costo: { type: Number, required: true },
-    medico: { type: mongoose.Schema.Types.ObjectId, ref: 'Medico', required: true },
-    practica: { type: mongoose.Schema.Types.ObjectId, ref: 'Practica', required: true },
-    sede: { type: mongoose.Schema.Types.ObjectId, ref: 'Sede', required: true },
-});
+  medico:    { medicoSchema },
+  paciente:  { pacienteSchema },
+  fechaHora: { type: Date, required: true },
+  sede:      { sedeSchema },
+  practica:  { practicaSchema },
+  estado: {
+    type: String,
+    enum: ["DISPONIBLE", "RESERVADO", "CONFIRMADO", "CANCELADO", "REALIZADO"],
+    default: "DISPONIBLE",
+  },
+  costo: { type: Number },
+  historialEstados: [cambioEstadoTurnoSchema],
+}, { timestamps: true });
 
-turnoSchema.methods.toTurnoDisponible = function() {
-    return {
-        fechaYHora: this.fechaYHora,
-        costo: this.costo,
-        medico: {
-            id: this.medico.id,
-            nombre: this.medico.nombre,
-        },
-        practica: {
-            id: this.practica.id,
-            nombre: this.practica.nombre,
-            duracionMins: this.practica.duracionTurnoEnMins
-        },
-        sede: {
-            id: this.sede.id,
-            nombre: this.sede.nombre,
-        },
-    };
-};
-
+turnoSchema.loadClass(Turno);
 export const TurnoModel = mongoose.model('Turno', turnoSchema);

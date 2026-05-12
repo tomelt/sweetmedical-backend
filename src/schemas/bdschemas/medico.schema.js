@@ -2,11 +2,13 @@ import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
 import {disponibilidadSchema}  from "./disponibilidad.schema.js";
 
-const medicoSchema = new mongoose.Schema({
+export const medicoSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
     matricula: { type: String, required: true },
     disponibilidades: [disponibilidadSchema],
-    especialidades: [{ type: mongoose.Schema.Types.ObjectId, ref: "Especialidad" }]
+    //Tienen que ir embeida TODO: hacerlas embeidas
+    especialidades: [{ type: mongoose.Schema.Types.ObjectId, ref: "Especialidad" }],
+    practicas: [{type: mongoose.Schema.Types.ObjectId, ref: "Practica"}]
 });
 
 medicoSchema.loadClass(Medico);

@@ -1,8 +1,55 @@
 import Turno from "../models/turno.model.js";
 import EstadoTurno from "../models/estadoTurno.model.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
+import { TurnoModel } from "../schemas/bdschemas/turno.schema.js";
 
-export default class TurnoRepository {
+export default class TurnoRepository{
+  constructor(){
+    this.turnoModel = TurnoModel;
+  }
+
+  findById(idTurno){
+    return this.turnoModel.findById(idTurno);
+  }
+
+  findByActivoAndMedicoAndFechaBetween(medicoId, fechaDesde, fechaHasta) {
+    return this.turnoModel.find({
+      medico:    medicoId,
+      fechaHora: { $gte: fechaDesde, $lte: fechaHasta },
+      estado:    { $in: ["RESERVADO", "CONFIRMADO"] },
+    }).populate("paciente sede practica");
+  }
+
+  findByActivoAndSolapadoCon(turno) {
+    return this.turnoModel.find({
+      medico:    turno.medico?._id ?? turno.medico,
+      fechaHora: turno.fechaHora,
+      estado:    { $in: ["RESERVADO", "CONFIRMADO"] },
+    });
+  }
+
+  save(turno) {
+    return turno.save()
+      .then(guardado => guardado.populate("medico paciente sede practica"));
+  }
+
+  create(turnoData) {
+    return this.turnoModel.create(turnoData)
+      .then(turno => turno.populate("medico paciente sede practica"));
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* export default class TurnoRepository {
+  //como yo lo implementaria
   constructor(turnosIniciales = []) {
     this.turnos = [...turnosIniciales];
     this.nextId = turnosIniciales.length > 0
@@ -10,12 +57,15 @@ export default class TurnoRepository {
         : 1;
   }
 
+
+  //Como yo lo implementaria
   findById(id) {
     const turno = this.turnos.find((t) => t.id === id);
     if (!turno) return Promise.reject(new TurnoNotFound(id));
     return Promise.resolve(turno);
   }
 
+  //Como yo lo implementaria
   findByActivoAndMedicoAndFechaBetween(medico, fechaDesde, fechaHasta) {
     const turnos = this.turnos.filter(
       (t) =>
@@ -26,14 +76,18 @@ export default class TurnoRepository {
     );
     return Promise.resolve(turnos);
   }
+  
 
+  //Como yo lo haria
   findByActivoAndSolapadoCon(turno) {
     const turnos = this.turnos.filter(reservado => {
       return reservado.activo() && turno.solapadoCon(reservado);
     });
     return Promise.resolve(turnos);
   }
+ 
 
+  //Como yo lo implementaria
   save(turno) {
     if (turno.getId() != null) {
       const index = this.turnos.findIndex((t) => t.id === turno.getId());
@@ -58,4 +112,5 @@ export default class TurnoRepository {
     this.nextId++;
     return Promise.resolve(turnoNuevo);
   }
-}
+  
+} */
