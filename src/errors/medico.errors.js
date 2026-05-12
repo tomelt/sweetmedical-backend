@@ -62,6 +62,18 @@ export class DisponibilidadAlreadyExistsError extends MedicoError {
 
 export class InvalidId extends MedicoError {
   constructor(id) {
-    super(400,`Id ${id} inválido` );
+    super(400, `Id ${id} inválido`);
+  }
+}
+
+export class InvalidPracticaError extends MedicoError {
+  constructor(practica) {
+    super(400, `Práctica: ${practica} inválida`);
+  }
+}
+
+export class InvalidEspecialidadError extends MedicoError {
+  constructor(especialidad) {
+    super(400, `Especialidad: ${especialidad} inválida`);
   }
 }

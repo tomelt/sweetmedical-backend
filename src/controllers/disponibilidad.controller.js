@@ -5,6 +5,7 @@ export default class DisponibilidadController {
     this.disponibilidadService = disponibilidadService;
   }
 
+  //Post
   create(req, res, next) {
     const data = zodValidator.validarDisponibilidad(req.body);
     return this.disponibilidadService
@@ -13,6 +14,7 @@ export default class DisponibilidadController {
       .catch(next);
   }
 
+  //Delete
   delete(req, res, next) {
     return this.disponibilidadService
       .delete(req.params.disponibilidadId)
@@ -20,6 +22,7 @@ export default class DisponibilidadController {
       .catch(next);
   }
 
+  //Get
   findAll(req, res, next) {
     return this.disponibilidadService
       .findAll(req.params.id)
@@ -27,6 +30,7 @@ export default class DisponibilidadController {
       .catch(next);
   }
 
+  //Patch
   update(req, res, next) {
     const data = zodValidator.validarDisponibilidadUpdate(req.body);
     return this.disponibilidadService

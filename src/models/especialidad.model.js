@@ -1,5 +1,6 @@
 export default class Especialidad {
-    constructor(nombre, practicas) {
+    //TODO: revisar si se pasan practicas
+    constructor(nombre, practicas = [] ) {
         this.nombre = nombre;
         this.practicas = [];
     }
