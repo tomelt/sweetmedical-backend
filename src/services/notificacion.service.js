@@ -1,0 +1,38 @@
+import { NotificacionRepository } from "../repositories/notificacion.repository.js";
+import { Notificacion } from "../models/notificacion.model.js";
+import { NotificacionNotFound } from "../errors/notificacion.errores.js";
+
+export class NotificacionService{
+    constructor({ notificacionRepository = new NotificacionRepository() } = {}) {
+        this.notificacionRepository = notificacionRepository;
+    }
+
+    getNotificaciones(idUsuario, filtros ={}){
+        return this.notificacionRepository.findByDestinatario(idUsuario, filtros)
+    }
+
+    createNotificacion(idUsuario, data){
+
+        const notificacion = new Notificacion(
+            idUsuario,
+            data.remitente,
+            data.mensaje,
+        )
+        return this.notificacionRepository.save(notificacion)
+    
+    }
+
+  updateNotificacion(idUsuario, idNotificacion) {
+    return this.notificacionRepository
+      .findByIdAndDestinatario(idNotificacion, idUsuario)
+      .then((notificacion) => {
+        if (!notificacion) {
+          throw new NotificacionNotFound(idNotificacion);
+        }
+
+        notificacion.marcarComoLeida();
+
+        return this.notificacionRepository.update(notificacion);
+      });
+  }
+}

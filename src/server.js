@@ -1,8 +1,24 @@
+import "dotenv/config";
 import app from "./app.js";
+import { MongoDBClient } from "./config/database.js";
 
-const port = process.env.PORT || 3000;
-const host = process.env.HOST || "localhost";
 
-app.listen(port, host, () => {
-  console.log("server listening on port " + port);
-});
+const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || "localhost";
+
+const start = async () => {
+  try {
+    await MongoDBClient.connect();
+      console.log("MongoDB connected");
+
+
+    app.listen(PORT, HOST, () => {
+      console.log("server listening on port " + PORT);
+    });
+
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+start();

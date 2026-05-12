@@ -1,5 +1,6 @@
 import { TurnoError } from "../errors/turno.errors.js";
 import { MedicoError } from "../errors/medico.errores.js";
+import { NotificacionError } from "../errors/notificacion.errores.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {
@@ -20,6 +21,12 @@ function errorHandler(error, _req, res, next) {
       error: error.message,
     });
   }
+  
+  if (error instanceof NotificacionError) {
+  return res.status(error.status).json({
+    error: error.message,
+  });
+}
 
   if (error instanceof Error) {
     return res.status(500).json({
