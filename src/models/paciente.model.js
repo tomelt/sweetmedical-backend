@@ -14,6 +14,7 @@ export default class Paciente {
         id: this._id,
         dni: this.dni,
         nombre: this.nombre,
+        apellido: this.apellido,
         obraSocial: this.obraSocial.toDto(),
         plan: this.plan,
         };

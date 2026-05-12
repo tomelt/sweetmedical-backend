@@ -47,4 +47,4 @@ const PacienteSchema = new mongoose.Schema({
 
 PacienteSchema.loadClass(Paciente);
 
-export const PacienteModel = mongoose.model('Paciente', PacienteSchema);
+export const PacienteModel = mongoose.models.Paciente || mongoose.model('Paciente', PacienteSchema);
