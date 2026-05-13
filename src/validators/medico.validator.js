@@ -1,8 +1,7 @@
 import { medicoSchema } from "../schemas/zodSchemas/medico.schema.js";
 import { InvalidMedicoError } from "../errors/medico.errores.js";
-import { disponibilidadSchema } from '../schemas/disponibilidad.schema.js';
-import { sedeSchema } from '../schemas/sede.schema.js';
-import { modificacionPracticaSchema } from '../schemas/modificacionPractica.schema.js';
+import { sedeSchema } from '../schemas/zodSchemas/sede.schema.js';
+import { modificacionPracticaSchema } from '../schemas/zodSchemas/modificacionPractica.schema.js';
 import { InvalidPractica, InvalidSedeError } from '../errors/medico.errores.js';
 
 export default class MedicoValidator {

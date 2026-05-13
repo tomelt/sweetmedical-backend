@@ -1,4 +1,5 @@
 import { PracticaModel } from "../schemas/bdSchemas/practica.schema.js";
+import Practica from "../models/practica.model.js";
 
 export default class PracticaRepository {
     constructor() {
@@ -31,10 +32,13 @@ export default class PracticaRepository {
         return this.practicaModel.find({ _id: { $in: idsPracticas } });
     }
 
-    toDTO(practica) {
-        return {
-            _id: practica._id,
-            nombre: practica.nombre
-        };
-    }
+toDTO(practica) {
+    return new Practica(
+        practica._id,
+        practica._id,
+        practica.nombre,
+        practica.duracionTurnoEnMins,
+        practica.costo
+    );
+}
 }

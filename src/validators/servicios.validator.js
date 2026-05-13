@@ -11,8 +11,11 @@ export default class ServiciosValidador {
     });
 
     practicaSchema = z.object({
-        nombre: z.string().trim().min(1)
-    });
+    nombre: z.string().trim().min(1),
+    costo: z.number().positive(),
+    codigo: z.number().int().positive(),
+    duracionTurnoEnMins: z.number().int().positive()
+});
 
     validarEspecialidad(unaEspecialidad) {
         const resultadoEspecialidad = this.especialidadSchema.safeParse(unaEspecialidad);

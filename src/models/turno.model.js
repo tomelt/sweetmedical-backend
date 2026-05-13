@@ -18,14 +18,26 @@ export default class Turno {
         this.costo = costo ?? null;
     }
 
-    toDto(){
-        return {
-            id: this.id,
-            medico: this.medico.toDto(),
-            practica: this.practica.toDto(),
-            sede: this.sede.toDto()
-        }
+toDto() {
+    return {
+        id: this.id,
+        medico: {
+            nombre: this.medico.nombre,
+            matricula: this.medico.matricula
+        },
+        practica: {
+            nombre: this.practica.nombre,
+            costo: this.practica.costo,
+            duracionTurnoEnMins: this.practica.duracionTurnoEnMins
+        },
+        sede: {
+            nombre: this.sede.nombre,
+            direccion: this.sede.direccion
+        },
+        estado: this.estadoTurno,
+        fechaHora: this.fechaYHora
     }
+}
 
     actualizarEstado(nuevoEstado, quien, motivo){
         const fechaActual = new Date();
@@ -37,7 +49,6 @@ export default class Turno {
         );
 
         this.estadoTurno = nuevoEstado;
-        this.fechaYHora = new Date()
     }
 
     getInicio() {
@@ -63,10 +74,16 @@ export default class Turno {
         return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
+    puedeSerCancelado() {
+        const ahora = new Date();
+        const diferenciaEnHoras = (this.fechaYHora.getTime() - ahora.getTime()) / (1000 * 60 * 60);
+        return diferenciaEnHoras >= 1;
+    }
+    
     _validarEstado(estado, fechaActual) {
         const cancelacionTardia = (this.fechaYHora.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
 
-        if (estado === EstadoTurno.CANCELADO && cancelacionTardia)
+        if (estado === EstadoTurno.CANCELADO && cancelacionTardia)  // puedo cambiarlo por puedeSerCancelado(), no quiero probar
             throw new CancelacionTardiaError();
 
 

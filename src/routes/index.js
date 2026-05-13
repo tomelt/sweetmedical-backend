@@ -1,5 +1,7 @@
 import express from "express";
 import turnoRouter from "./turno.router.js";
+import pacienteRouter from "./paciente.router.js";
+import usuarioRouter from "./usuario.router.js";
 import medicoRouter from "./medico.router.js";
 import notificacionRouter from "./notificacionRouter.js"
 import sedeRouter from "./sede.router.js";
@@ -18,5 +20,7 @@ router.use("/medicos", medicoRouter);
 router.use("/usuarios", notificacionRouter);
 router.use("/sedes", sedeRouter);
 router.use("/servicios", servicioRouter);
+router.use("/pacientes", pacienteRouter);
+router.use("/usuario", usuarioRouter);
 
 export default router;

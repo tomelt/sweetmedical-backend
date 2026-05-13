@@ -3,6 +3,6 @@ import CambioEstadoTurno from "../../models/cambioEstadoTurno.model.js";
 
 export const cambioEstadoTurnoSchema = new mongoose.Schema({
     fechaHoraIngreso: {type: Date, default: Date.now},
-    estado: {type: String, required: true},
+    estado: {type: String},
     motivo: {type: String}
 }, {_id: false});

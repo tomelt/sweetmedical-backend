@@ -1,7 +1,7 @@
 import {
   notificacionSchema,
   filtroNotificacionSchema,
-} from "../schemas/notificacion.schema.js";
+} from "../schemas/zodSchemas/notificacion.schema.js";
 
 import {
   InvalidNotificacionError,

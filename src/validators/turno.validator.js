@@ -2,29 +2,34 @@ import {
   ReservarTurnoReqSchema,
   FiltroTurnosDisponibles,
   ActualizarEstadoReqSchema,
-} from "../schemas/turno.schemas.js";
+} from "../schemas/zodSchemas/turno.schemas.js";
 import { ValidationError } from "../errors/turno.errors.js";
 
 export class TurnoValidator {
-  validarReservaTurno(body) {
-    const result = ReservarTurnoReqSchema.parseAsync(body);
-    if (!result.success) {
-      throw new ValidationError("Datos de reserva inválidos", result.error.issues);
+  
+    validarReservaTurno(body) {
+        const result = ReservarTurnoReqSchema.safeParse(body);
+        if (!result.success) {
+            throw new ValidationError("Datos de reserva inválidos", result.error.issues);
+        }
+        return Promise.resolve(result.data);
     }
-    return result.data;
-  }
-
-  validarFiltroTurnosDisponibles(params) {
-    return FiltroTurnosDisponibles.parseAsync(params);
-  }
-
-  validarActualizarEstado(body) {
-    const result = ActualizarEstadoReqSchema.parseAsync(body);
-    if (!result.success) {
-      throw new ValidationError("Datos de actualización inválidos",result.error.issues);
+    
+    validarFiltroTurnosDisponibles(params) {
+        const result = FiltroTurnosDisponibles.safeParse(params);
+        if (!result.success) {
+            throw new ValidationError("Filtro inválido", result.error.issues);
+        }
+        return Promise.resolve(result.data);
     }
-    return result.data;
-  }
+
+    validarActualizarEstado(body) {
+        const result = ActualizarEstadoReqSchema.safeParse(body);
+        if (!result.success) {
+            throw new ValidationError("Datos de actualización inválidos", result.error.issues);
+        }
+        return Promise.resolve(result.data);
+    }
 }
 
 export default new TurnoValidator();

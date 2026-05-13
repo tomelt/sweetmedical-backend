@@ -1,5 +1,5 @@
 export class CambioEstadoTurno {
-    constructor(fechaHoraCambio, estadoTurno, turno, usuario, motivo) {
+    constructor(fechaHoraCambio, estadoTurno, usuario, motivo) {
         this.fechaHoraCambio = fechaHoraCambio;
         this.estadoTurno = estadoTurno;
         this.usuario = usuario;
