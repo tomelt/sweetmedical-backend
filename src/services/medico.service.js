@@ -106,6 +106,10 @@ export default class MedicoService {
                 if (!medico)
                     throw new MedicoNotFound(medicoId)
 
+                const especialidad = medico.especialidades.find(e => e._id.toString() === especialidadId)
+                if (!especialidad)
+                    throw new EspecialidadNotFound(especialidadId)
+
                 return this.especialidadService.findEspecialidad(especialidadId)
                     .then((especialidad) => {
                         return this.medicoRepository.addEspecialidad(medicoId, especialidad)
