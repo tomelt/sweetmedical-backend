@@ -42,7 +42,6 @@ export default class TurnoController {
             .then(turno => res.status(200).json(turno.toDto()))
             .catch(next);
     }
-
 }
 
 
