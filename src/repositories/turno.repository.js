@@ -1,4 +1,4 @@
-import { TurnoModel } from "../schemas/bdschemas/turno.schema.js";
+import { TurnoModel } from "../schemas/bdSchemas/turno.schema.js";
 
 export default class TurnoRepository {
   constructor() {
@@ -14,7 +14,7 @@ export default class TurnoRepository {
   }
 
 findByPacienteId(pacienteId) {
-    return this.model.find({ paciente: pacienteId })
+    return this.turnoModel.find({ paciente: pacienteId })
         .populate('paciente')
         .populate('medico')
         .populate('sede')
@@ -22,7 +22,7 @@ findByPacienteId(pacienteId) {
 }
 
 findByMedico(medicoId) {
-    return this.model.find({ medico: medicoId })
+    return this.turnoModel.find({ medico: medicoId })
         .populate('paciente')
         .populate('medico')
         .populate('sede')
@@ -41,7 +41,7 @@ update(id, data) {
 }
 
 findByFilter(filter) {
-    return this.model.find(filter)
+    return this.turnoModel.find(filter)
         .populate(["medico", "paciente", "sede", "practica"]);
 }
 
@@ -64,12 +64,37 @@ findByFilter(filter) {
   }
 
   save(turno) {
-    return turno.save()
+    return this.turnoModel.save()
         .then(guardado => guardado.populate("medico paciente sede practica"));
   }
 
+create(turno) {
+    const turnoData = {
+        medico: turno.medico._id ?? turno.medico,
+        paciente: turno.paciente._id ?? turno.paciente,
+        sede: turno.sede._id ?? turno.sede,
+        practica: turno.practica.id ?? turno.practica,
+        fechaHora: turno.fechaYHora,
+        estado: turno.estadoTurno,
+        costo: turno.costo,
+    };
+
+    if (turno.historialEstados?.length > 0) {
+        turnoData.historialEstados = turno.historialEstados.map(h => ({
+            fechaHoraIngreso: h.fechaHora,
+            estado: h.estado,
+            motivo: h.motivo
+        }));
+    }
+
+    return this.turnoModel.create(turnoData)
+        .then(t => t.populate("medico paciente sede practica"));
+}
+
+/*
   create(turnoData) {
     return this.turnoModel.create(turnoData)
         .then(turno => turno.populate("medico paciente sede practica"));
   }
+        */
 }

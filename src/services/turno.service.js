@@ -1,7 +1,6 @@
 import TurnoRepository from "../repositories/turno.repository.js";
 import Turno from "../models/turno.model.js";
 import Agenda from "../models/agenda.model.js";
-import PrestacionService from "../services/practica.service.js";
 import EstadoTurno from "../models/estadoTurno.model.js";
 import {
   TurnoNotFound,
@@ -11,15 +10,20 @@ import {
   TurnoNoDisponibleError,
   CancelacionTardiaError,
 } from "../errors/turno.errors.js";
-import MedicoService  from "./medico.service.js";
-import PacienteService from "./paciente.service.js";
 import { DatabaseError } from "../errors/mongoose.errors.js";
+import PrestacionService from "../services/practica.service.js";
+import MedicoRepository from "../repositories/medico.repository.js";
+import { PacienteRepository } from "../repositories/paciente.repository.js";
 
 export default class TurnoService{
-  constructor({turnoRepository = new TurnoRepository(), medicoService = new MedicoService(), pacienteService = new PacienteService(), practicaService = new PrestacionService(), agenda = new Agenda()} = {}){
+  constructor({turnoRepository = new TurnoRepository(),
+     medicoRepository = new MedicoRepository(),
+      pacienteRepository = new PacienteRepository(),
+      practicaService = new PrestacionService(),
+      agenda = new Agenda()} = {}){
     this.turnoRepository = turnoRepository;
-    this.medicoService = medicoService;
-    this.pacienteService = pacienteService;
+    this.medicoRepository = medicoRepository;
+    this.pacienteRepository = pacienteRepository;
     this.practicaService = practicaService;
     this.agenda = agenda;
   }
@@ -56,15 +60,18 @@ findByFilter(filter) {
         });
 }
 
-  reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
+reservarTurno({ medico: medicoId, paciente: pacienteId, fechaHora, sede: sedeId, practica: practicaId }) {
   if (new Date(fechaHora) <= new Date()) throw new FechaPasadaError();
-
-  return Promise.all([ this.medicoService.getById(medicoId), this.pacienteService.getById(pacienteId), this.practicaService.getById(practicaId)])
+  return Promise.all([ this.medicoRepository.findMedicoById(medicoId),
+     this.pacienteRepository.findById(pacienteId),
+     this.practicaService.findPractica(practicaId)])
     .then(([medico, paciente, practica]) => {
-      const sede = medico.sedes.find(s => s._id.toString() === sedeId);
-      if (!sede) throw new SedeInvalidaError(sedeId);
+//      const sede = medico.sedes.find(s => s._id.toString() === sedeId);
+//      if (!sede) throw new SedeInvalidaError(sedeId);
+  const sede = medico.disponibilidades.find(d => d.sede._id.toString() === sedeId)?.sede;
+  if (!sede) throw new SedeInvalidaError(sedeId);
 
-      if (!medico.atiendePractica(practica)) throw new PracticaNoOfrecidaError();
+      if (!this.medicoRepository.atiendePractica(medico._id, practica._id)) throw new PracticaNoOfrecidaError();
 
       const turno = new Turno(
         null, medico, paciente, new Date(fechaHora), sede, practica
@@ -143,8 +150,8 @@ findByFilter(filter) {
 
   _resolverMedicosYPracticas(medicoId, practicaId) {
     const medicosPromise = medicoId
-      ? this.medicoService.getById(medicoId).then(medico => [medico])
-      : this.medicoService.getAll();
+      ? this.medicoRepository.findMedicoById(medicoId).then(medico => [medico])
+      : this.medicoRepository.getAll();
 
     return medicosPromise.then(medicos =>
       this._combinarMedicosPracticas(medicos, practicaId)
@@ -193,14 +200,14 @@ findByFilter(filter) {
 /* export default class TurnoService {
   constructor({
     turnoRepository = new TurnoRepository(),
-    medicoService = new MedicoService(),
-    pacienteService = new PacienteService(),
+    medicoRepository = new medicoRepository(),
+    pacienteRepository = new pacienteRepository(),
     practicaService = new PrestacionService(),
     agenda = new Agenda(),
   } = {}) {
     this.turnoRepository = turnoRepository;
-    this.medicoService = medicoService;
-    this.pacienteService = pacienteService;
+    this.medicoRepository = medicoRepository;
+    this.pacienteRepository = pacienteRepository;
     this.practicaService = practicaService;
     this.agenda = agenda;
   }
@@ -224,7 +231,7 @@ findByFilter(filter) {
 
   // Si un medico viene con una practica puntual que NO tiene entonces se devuelve una lista vacia.
   _resolverMedicosYPracticas(medicoId, practicaId) {
-    const medicosPromise = medicoId ? this.medicoService.getById(medicoId).then(medico => [medico]) : this.medicoService.getAll();
+    const medicosPromise = medicoId ? this.medicoRepository.findMedicoById(medicoId).then(medico => [medico]) : this.medicoRepository.getAll();
 
     return medicosPromise.then(medicos => {
       return this._combinarMedicosPracticas(medicos, practicaId);
@@ -271,10 +278,10 @@ findByFilter(filter) {
   reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
     if (fechaHora <= new Date()) throw new FechaPasadaError();
 
-    const medico = this.medicoService.getById(medicoId);
-    const paciente = this.pacienteService.getById(pacienteId);
+    const medico = this.medicoRepository.findMedicoById(medicoId);
+    const paciente = this.pacienteRepository.findById(pacienteId);
 
-    const practica = this.practicaService.getById(practicaId);
+    const practica = this.practicaService.findPractica(practicaId);
 
     const sede = medico.sedes.find((s) => s.id === sedeId);
     if (!sede) throw new SedeInvalidaError(sedeId);

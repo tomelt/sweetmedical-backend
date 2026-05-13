@@ -1,10 +1,8 @@
 import dotenv from "dotenv";
-import app from "./app.js";
-import { connectDB } from "./mongooseDB.js";
-
 dotenv.config();
 
-await connectDB();
+import app from "./app.js";
+import { MongoDBClient } from "./config/database.js";
 
 const PORT = process.env.PORT || 3000;
 

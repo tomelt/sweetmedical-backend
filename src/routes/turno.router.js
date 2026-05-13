@@ -10,7 +10,7 @@ router
   
 router
   .route("/")
-  .get((req, res, next) => turnoController.getTurnos(req, res, next)) // para el filter recibe query params
+  .get((req, res, next) => turnoController.filtroTurnos(req, res, next)) // para el filter recibe query params
   .post((req, res, next) => turnoController.createTurno(req, res, next));
 
 router

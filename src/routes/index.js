@@ -20,7 +20,7 @@ router.use("/medicos", medicoRouter);
 router.use("/usuarios", notificacionRouter);
 router.use("/sedes", sedeRouter);
 router.use("/servicios", servicioRouter);
-router.use("/paciente", pacienteRouter);
+router.use("/pacientes", pacienteRouter);
 router.use("/usuario", usuarioRouter);
 
 export default router;

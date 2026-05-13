@@ -1,4 +1,4 @@
-import { UsuarioModel } from "../schemas/usuario.schema.js";
+import { UsuarioModel } from "../schemas/bdSchemas/usuarioSchema.js";
 
 export class UsuarioRepository{
 

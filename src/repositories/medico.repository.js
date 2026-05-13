@@ -20,8 +20,17 @@ export default class MedicoRepository {
   }
 
   findMedicoById(id) {
-    return this.medicoModel.findById(id);
-  }
+    return this.medicoModel.findById(id)
+        .populate('disponibilidades.sede');
+}
+
+atiendePractica(idMedico, idPractica) { // para turno service
+    return this.medicoModel.findOne({
+        _id: idMedico,
+        'practicas._id': idPractica,
+        'practicas.eliminado': false
+    }).then(medico => medico !== null);
+}
 
   update(medico) {
     return this.medicoModel.findByIdAndUpdate(medico.id, medico, { returnDocument: 'after' }).populate("disponibilidades.sede");

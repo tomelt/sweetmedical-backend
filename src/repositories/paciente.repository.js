@@ -13,9 +13,9 @@ export class PacienteRepository{
 
     findById(id) {
         return this.model
-            .findById(id)
-            .populate("Plan")
-            .populate("ObraSocial");
+            .findById(id);
+            //.populate("Plan")
+            //.populate("ObraSocial");
     }
 
     findByDni(dni) {
