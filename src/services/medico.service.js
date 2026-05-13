@@ -1,16 +1,11 @@
 import MedicoRepository from "../repositories/medico.repository.js";
 import DisponibilidadHoraria from "../models/disponibilidadHoraria.model.js";
-import { MedicoNotFound, DisponibilidadNotFound, MedicoAlreadyExistsError} from "../errors/medico.errors.js";
-
-export default class MedicoService {
-  constructor({ medicoRepository = new MedicoRepository() } = {}) {
-    this.medicoRepository = medicoRepository;
-  }
-import { MedicoNotFound, EspecialidadNotFound, PracticaNotFound, PracticaAlredyExists, InvalidPractica } from "../errors/medico.errores.js";
+import { MedicoNotFound, DisponibilidadNotFound, MedicoAlreadyExistsError } from "../errors/medico.errors.js";
+import { EspecialidadNotFound, InvalidPractica, PracticaAlredyExists, PracticaNotFound } from "../errors/medico.errores.js";
 import EspecialidadService from "./especialidad.service.js";
 import PracticaService from "./practica.service.js";
 import Especialidad from "../models/especialidad.model.js";
-import DisponibilidadHoraria from "../models/disponibilidadHoraria.model.js";
+
 export default class MedicoService {
     constructor({
         medicoRepository = new MedicoRepository(),

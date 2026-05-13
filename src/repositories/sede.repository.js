@@ -1,4 +1,4 @@
-import { SedeModel } from "../schemas/bdschemas/sede.schema.js";
+import { SedeModel } from "../schemas/bdSchemas/sede.schema.js";
 
 export default class SedeRepository{
 

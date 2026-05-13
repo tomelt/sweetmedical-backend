@@ -1,6 +1,5 @@
 import express from "express";
 import MedicoController from "../controllers/medico.controller.js";
-import MedicoController from "../controllers/medico.controller.js";
 
 const medicoController = new MedicoController();
 
@@ -13,6 +12,16 @@ router
 router
   .route("/:id")
   .delete((req, res, next) => medicoController.deleteMedico(req, res, next));
+
+router
+  .route("/:id/disponibilidades")
+  .get((req, res, next) => medicoController.findAll(req, res, next))
+  .post((req, res, next) => medicoController.create(req, res, next));
+
+router
+  .route("/:id/disponibilidades/:idDisponibilidad")
+  .patch((req, res) => medicoController.update(req, res))
+  .delete((req, res, next) => medicoController.delete(req, res, next))
 
 router
   .route("/:id/especialidades")

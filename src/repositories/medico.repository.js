@@ -1,6 +1,4 @@
-import { MedicoModel } from "../schemas/bdschemas/medico.schema.js"
-
-import { MedicoModel } from "../schemas/bdSchemas/medico.schema.js";
+import { MedicoModel } from "../schemas/bdSchemas/medico.schema.js"
 
 export default class MedicoRepository {
   constructor() {

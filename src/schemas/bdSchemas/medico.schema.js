@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
 import { number } from "zod";
 
-const medicoSchema = new mongoose.Schema({
+export const medicoSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
     matricula: { type: String, required: true },
     disponibilidades: {

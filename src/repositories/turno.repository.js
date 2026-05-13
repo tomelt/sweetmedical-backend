@@ -1,7 +1,7 @@
 import Turno from "../models/turno.model.js";
 import EstadoTurno from "../models/estadoTurno.model.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
-import { TurnoModel } from "../schemas/bdschemas/turno.schema.js";
+import { TurnoModel } from "../schemas/bdSchemas/turno.schema.js";
 
 export default class TurnoRepository{
   constructor(){

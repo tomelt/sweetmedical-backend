@@ -1,7 +1,7 @@
 import { InvalidDisponibilidadError } from '../errors/disponibilidad.errors.js';
 import { disponibilidadSchema } from "../schemas/zodSchemas/disponibilidad.schema.js";
 
-export class ZodDisponibilidadValidator {
+export default class ZodDisponibilidadValidator {
     constructor() {}
 
     validarDisponibilidad(unaDisponibilidad) {
@@ -18,5 +18,3 @@ export class ZodDisponibilidadValidator {
         });
     }
 }
-
-export default new ZodDisponibilidadValidator();
