@@ -11,13 +11,13 @@ export default class Agenda{
     * */
     generarTurnos(practica, medico, fechaDesde, fechaHasta) {
         const turnos = [];
-        const duracionTurnoMins = practica.getDuracionTurnoEnMins();
+        const duracionTurnoMins = practica.duracionTurnoEnMins;
 
         const cursor = new Date(fechaDesde);
 
         while(cursor <= fechaHasta) {
             const diaTurnos = diaSemanaDe(cursor);
-            const franjasHorariasDia = medico.disponibilidades.filter(d => d.getDiaSemana() === diaTurnos); // puede tener varios horarios definidos para un mismo día
+            const franjasHorariasDia = medico.disponibilidades.filter(d => d.diaSemana === diaTurnos); // puede tener varios horarios definidos para un mismo día
 
             franjasHorariasDia.forEach(franja => {
                 turnos.push(...this._dividirFranjaEnTurnos(cursor, franja, duracionTurnoMins, medico, practica));
