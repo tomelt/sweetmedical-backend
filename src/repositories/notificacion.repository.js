@@ -1,6 +1,5 @@
 import { NotificacionModel } from "../schemas/bdSchemas/notificacionSchema.js";
 
-
 export class NotificacionRepository{
     constructor(){
        this.model = NotificacionModel
@@ -16,8 +15,7 @@ export class NotificacionRepository{
         return await this.model.findOne({
             _id: idNotificacion,
             destinatario: idUsuario,
-        }).populate("destinatario", "nombreUsuario")
-        .populate("remitente", "nombreUsuario");
+        }).populate("destinatario", "nombreUsuario").populate("remitente", "nombreUsuario");
     }
     
     async save(notificacion){
