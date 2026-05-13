@@ -63,10 +63,16 @@ export default class Turno {
         return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
+    puedeSerCancelado() {
+        const ahora = new Date();
+        const diferenciaEnHoras = (this.fechaYHora.getTime() - ahora.getTime()) / (1000 * 60 * 60);
+        return diferenciaEnHoras >= 1;
+    }
+    
     _validarEstado(estado, fechaActual) {
         const cancelacionTardia = (this.fechaYHora.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
 
-        if (estado === EstadoTurno.CANCELADO && cancelacionTardia)
+        if (estado === EstadoTurno.CANCELADO && cancelacionTardia)  // puedo cambiarlo por puedeSerCancelado(), no quiero probar
             throw new CancelacionTardiaError();
 
 

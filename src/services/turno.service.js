@@ -9,9 +9,11 @@ import {
   SedeInvalidaError,
   PracticaNoOfrecidaError,
   TurnoNoDisponibleError,
+  CancelacionTardiaError,
 } from "../errors/turno.errors.js";
 import MedicoService from "./medico.service.js";
 import PacienteService from "./paciente.service.js";
+import { DatabaseError } from "../errors/mongoose.errors.js";
 
 export default class TurnoService{
   constructor({turnoRepository = new TurnoRepository(), medicoService = new MedicoService(), pacienteService = new PacienteService(), practicaService = new PrestacionService(), agenda = new Agenda()} = {}){
@@ -47,6 +49,12 @@ export default class TurnoService{
       });
   }
 
+findByFilter(filter) {
+    return this.turnoRepository.findByFilter(filter)
+        .catch(error => {
+            throw new DatabaseError("Error obteniendo turnos", error);
+        });
+}
 
   reservarTurno({ medicoId, pacienteId, fechaHora, sedeId, practicaId }) {
   if (new Date(fechaHora) <= new Date()) throw new FechaPasadaError();
@@ -76,8 +84,12 @@ export default class TurnoService{
   cancelarTurno(turnoId, { usuarioId, motivo }) {
     return this.getById(turnoId)
       .then(turno => {
+        if(!turno.puedeSerCancelado()){
+          throw new CancelacionTardiaError;
+        }
         turno.actualizarEstado(EstadoTurno.CANCELADO, usuarioId, motivo);
         return this.turnoRepository.save(turno);
+        
       });
   }
 
