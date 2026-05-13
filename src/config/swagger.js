@@ -10,7 +10,7 @@ const options = {
         },
         servers: [
             {
-                url: "http://localhost:3001"
+                url: "http://localhost:3000"
             }
         ]
     },
@@ -22,4 +22,4 @@ const options = {
 const swaggerSpec = swaggerJSDoc(options);
 
 export default swaggerSpec;
-//http://localhost:3001/api-docs
+//http://localhost:3000/api-docs

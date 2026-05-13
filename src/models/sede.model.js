@@ -1,6 +1,5 @@
 export default class Sede {
   constructor(id, nombre, direccion) {
-    this.id = id;
     this.nombre = nombre;
     this.direccion = direccion;
   }
@@ -11,9 +10,5 @@ export default class Sede {
       nombre: this.nombre,
       direccion: this.direccion
     };
-  }
-
-  esSede(sedeId) {
-    return this.id === sedeId;
   }
 }
