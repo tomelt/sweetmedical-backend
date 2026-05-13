@@ -5,10 +5,45 @@ export default class TurnoRepository {
     this.turnoModel = TurnoModel;
   }
 
-  findById(idTurno) {
+  findById(idTurno){
     return this.turnoModel.findById(idTurno)
-        .populate("medico paciente sede practica");
+        .populate('paciente')
+        .populate('medico')
+        .populate('sede')
+        .populate('practica');
   }
+
+findByPacienteId(pacienteId) {
+    return this.model.find({ paciente: pacienteId })
+        .populate('paciente')
+        .populate('medico')
+        .populate('sede')
+        .populate('practica');
+}
+
+findByMedico(medicoId) {
+    return this.model.find({ medico: medicoId })
+        .populate('paciente')
+        .populate('medico')
+        .populate('sede')
+        .populate('practica');
+}
+
+update(id, data) {
+    return this.turnoModel.findByIdAndUpdate(
+    id,
+    { $set: data },
+      {
+          new: true,
+          runValidators: true
+        }
+    );
+}
+
+findByFilter(filter) {
+    return this.model.find(filter)
+        .populate(["medico", "paciente", "sede", "practica"]);
+}
 
   findByActivoAndMedicoAndFechaBetween(medicoId, fechaDesde, fechaHasta) {
     return this.turnoModel.find({
