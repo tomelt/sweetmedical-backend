@@ -1,4 +1,4 @@
-import { PacienteModel } from "../schemas/paciente.schema.js";
+import { PacienteModel } from '../schemas/bdSchemas/paciente.schema.js';
 
 export class PacienteRepository{
 
