@@ -17,7 +17,6 @@ export class ZodDisponibilidadValidator {
                 throw new InvalidDisponibilidadError(unaDisponibilidadActualizada);
         });
     }
-
 }
 
 export default new ZodDisponibilidadValidator();

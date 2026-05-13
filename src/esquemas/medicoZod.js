@@ -17,7 +17,6 @@ export const horarioSchema = z.object({
   horaHasta: z.iso.time({ precision: -1 }),
 });
 
-//LE AGREGO LA SEDE
 export const sedeSchema = z.object({
   id: z.number(),
   nombre: z.string(),

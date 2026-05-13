@@ -1,7 +1,8 @@
 import express from "express";
 import turnoRouter from "./turno.router.js";
 import medicoRouter from "./medico.router.js";
-import sedeRouter from "./sede.router.js"
+import sedeRouter from "./sede.router.js";
+import servicioRouter from "./servicios.router.js"
 
 const router = express.Router();
 router.use("/healthcheck", (req, res) => {
@@ -10,8 +11,10 @@ router.use("/healthcheck", (req, res) => {
         status: "ok",
     });
 })
+
 router.use("/turnos", turnoRouter);
 router.use("/medicos", medicoRouter);
 router.use("/sedes", sedeRouter);
+router.use("/servicios", servicioRouter);
 
 export default router;
