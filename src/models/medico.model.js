@@ -101,7 +101,7 @@ export default class Medico {
   }
 
   mismoMedico(medico) {
-    return this.id === medico.getId();
+    return this.id === medico.id;
   }
 
   getId() {
