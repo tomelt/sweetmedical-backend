@@ -26,7 +26,6 @@ export default class Medico {
     this.disponibilidades.push(nuevaDisponibilidad);
   }
 
-  //Deberia ser el medico el responsable?
   solapanHorario(dispEx, dispNu) {
     const inicioEx = convertirAMinutos(dispEx.horaDesde);
     const finEx = convertirAMinutos(dispEx.horaHasta);

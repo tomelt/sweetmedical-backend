@@ -20,7 +20,6 @@ const medicoSchema = new mongoose.Schema({
         } ],
         default: []
     },
-
     practicas: {
        type: [{
         _id: {
@@ -37,7 +36,6 @@ const medicoSchema = new mongoose.Schema({
             }
         }]
     },
-
     eliminado: {
         type: Boolean,
         default: false

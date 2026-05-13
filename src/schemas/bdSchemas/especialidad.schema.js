@@ -8,7 +8,6 @@ const especialidadSchema = new mongoose.Schema({
         unique: true,
         trim: true
     },
-
     practicas: {
         type: [
             {

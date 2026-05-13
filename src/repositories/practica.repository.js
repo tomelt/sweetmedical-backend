@@ -1,4 +1,5 @@
 import { PracticaModel } from "../schemas/bdSchemas/practica.schema.js";
+
 export default class PracticaRepository {
     constructor() {
         this.practicaModel = PracticaModel;

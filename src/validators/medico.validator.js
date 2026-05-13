@@ -3,6 +3,7 @@ import { medicoSchema } from '../schemas/medico.schema.js';
 import { sedeSchema } from '../schemas/sede.schema.js';
 import { modificacionPracticaSchema } from '../schemas/modificacionPractica.schema.js';
 import { InvalidMedicoError, InvalidPractica, InvalidSedeError } from '../errors/medico.errores.js';
+
 export default class medicoValidator {
   validarMedico(unMedico) {
     const resultadoMedico = medicoSchema.safeParse(unMedico);

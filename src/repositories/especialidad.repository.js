@@ -1,4 +1,5 @@
 import { EspecialidadModel } from "../schemas/bdSchemas/especialidad.schema.js";
+
 export default class EspecialidadRepository {
     constructor() {
         this.especialidadModel = EspecialidadModel;

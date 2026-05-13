@@ -1,8 +1,7 @@
 
 export default class Especialidad {
     constructor(id, nombre, practicas) {
-        //TODO: REVISAR EL ID
-        // this.id = id ?? null;
+        this.id = id;
         this.nombre = nombre;
         this.practicas = practicas ?? [];
     }

@@ -11,11 +11,13 @@ export class InvalidMedicoError extends MedicoError {
     super(400, `Medico: ${medico} inválido`);
   }
 }
+
 export class InvalidTimeError extends MedicoError {
   constructor() {
     super(400, "Horario inválido");
   }
 }
+
 export class InvalidadDiaDeSemanaError extends MedicoError {
   constructor(diaSemana) {
     super(400, `DiaDeSemana: ${diaSemana} inválido`);

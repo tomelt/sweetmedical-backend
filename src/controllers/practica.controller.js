@@ -6,13 +6,7 @@ export default class PracticaController {
         this.practicaService = practicaService;
         this.serviciosValidador = new ServiciosValidador();  
     }
-    /*
-     En la bd voy a guardar una lista de practicas para estandarizar
-    {
-        id: 
-        nombre:
-    }
-    */
+
     createPractica(req, res, next) {
         const dataPractica = this.serviciosValidador.validarPractica(req.body);
         return this.practicaService

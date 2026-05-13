@@ -29,7 +29,45 @@ export default class MedicoService {
             })
 
     }
+    //DISPONIBILIDAD -------------------------------------------------------------------
+    createDisponibilidad(idMedico, data) {
+        return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
+            if (!medico) throw new MedicoNotFound(idMedico);
+            const nuevaDisponibilidad = new DisponibilidadHoraria(data.diaSemana, data.horaDesde, data.horaHasta, data.sede);
+            medico.agregarDisponibilidad(nuevaDisponibilidad);
+            return this.medicoRepository.update(medico);
+        })
+            .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
+    }
 
+    deleteDisponibilidad(idMedico, idDisponibilidad) {
+        return this.medicoRepository.findMedicoById(idMedico)
+            .then((medico) => {
+                if (!medico) throw new MedicoNotFound(idMedico);
+                medico.eliminarDisponibilidad(idDisponibilidad);
+                return this.medicoRepository.update(medico);
+            });
+    }
+
+    findAllDisponibilidades(idMedico) {
+        return this.medicoRepository.findAllDisponibilidades(idMedico)
+            .then((medico) => {
+                if (!medico) throw new MedicoNotFound(idMedico);
+                return medico.disponibilidades;
+            })
+    }
+
+    updateDisponibilidad(idMedico, idDisponibilidad, data) {
+        return this.medicoRepository.findMedicoById(idMedico)
+            .then(medico => {
+                if (!medico) throw new MedicoNotFound(idMedico);
+                medico.actualizarDisponibilidad(idDisponibilidad, data);
+                return this.medicoRepository.update(medico);
+            })
+            .then(medicoGuardado => {
+                return medicoGuardado.disponibilidades.id(idDisponibilidad);
+            });
+    }
     //SERVICIOS ------------------------------------------------------------------------
     createEspecialidad(medicoId, especialidadId) {
         return this.medicoRepository.findMedicoById(medicoId)
@@ -141,7 +179,7 @@ export default class MedicoService {
 
                 const existe = medico.practicas.find(p => p._id.toString() === practicaId);
                 if (!existe) throw new PracticaNotFound(practicaId);
-                
+
                 return this.medicoRepository.updatePractica(medicoId, practicaId, nuevaPractica)
             })
     }
