@@ -40,7 +40,7 @@ router
 
 router
   .route("/:id/practicas/:idPractica")
-  .put((req, res, next) => medicoController.updatePractica(req, res, next))
+  .patch((req, res, next) => medicoController.updatePractica(req, res, next))
   .delete((req, res, next) => medicoController.deletePractica(req, res, next))
   .get((req, res, next) => medicoController.getPractica(req, res, next));
 

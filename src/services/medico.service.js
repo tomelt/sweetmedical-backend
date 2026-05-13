@@ -3,6 +3,7 @@ import { MedicoNotFound, EspecialidadNotFound, PracticaNotFound, PracticaAlredyE
 import EspecialidadService from "./especialidad.service.js";
 import PracticaService from "./practica.service.js";
 import Especialidad from "../models/especialidad.model.js";
+import DisponibilidadHoraria from "../models/disponibilidadHoraria.model.js";
 export default class MedicoService {
     constructor({
         medicoRepository = new MedicoRepository(),
@@ -29,6 +30,7 @@ export default class MedicoService {
             })
 
     }
+    /*
     //DISPONIBILIDAD -------------------------------------------------------------------
     createDisponibilidad(idMedico, data) {
         return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
@@ -68,6 +70,7 @@ export default class MedicoService {
                 return medicoGuardado.disponibilidades.id(idDisponibilidad);
             });
     }
+*/
     //SERVICIOS ------------------------------------------------------------------------
     createEspecialidad(medicoId, especialidadId) {
         return this.medicoRepository.findMedicoById(medicoId)

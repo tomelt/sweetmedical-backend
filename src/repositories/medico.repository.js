@@ -7,12 +7,27 @@ export default class MedicoRepository {
   }
   //MEDICO --------------------------------------------------------------
   create(medico) {
-    return this.medicoModel.create(medico);
+    return this.medicoModel.create(medico)
+      .then((medico) => {
+        return this.toMedicoDto(medico)
+      });
   }
 
   delete(medicoId) {
     return this.medicoModel.findByIdAndUpdate(medicoId, { eliminado: true })
   }
+
+  toMedicoDto(medico) {
+    return {
+      _id: medico._id,
+      nombre: medico.nombre,
+      matricula: medico.matricula,
+      disponibilidades: medico.disponibilidades,
+      especialidades: medico.especialidades,
+      practicas: medico.practicas
+    }
+  }
+
   //DISPONIBILIDAD ---------------------------------------------------------
   update(medico) {
     return this.medicoModel.findByIdAndUpdate(medico.id, medico, { returnDocument: 'after' }).populate("disponibilidades.sede");

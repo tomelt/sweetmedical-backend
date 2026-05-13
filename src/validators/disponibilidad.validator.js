@@ -1,23 +1,24 @@
 import { InvalidDisponibilidadError } from '../errors/medico.errores.js';
 import { disponibilidadSchema } from "../schemas/disponibilidad.schema.js";
 
-export class ZodDisponibilidadValidator {
-    constructor() {}
+export default class ZodDisponibilidadValidator {
+    constructor() { }
 
     validarDisponibilidad(unaDisponibilidad) {
-        return disponibilidadSchema.parseAsync(unaDisponibilidad)
-        .catch(() => {
+        const resultadoDisponibilidad = disponibilidadSchema.safeParse(unaDisponibilidad)
+        if (!resultadoDisponibilidad.success) {
             throw new InvalidDisponibilidadError(unaDisponibilidad);
-        });
+        }
+        return resultadoDisponibilidad.data;
     }
 
-    validarDisponibilidadUpdate(unaDisponibilidadActualizada){
-        return disponibilidadSchema.partial().parseAsync(unaDisponibilidadActualizada)
-            .catch(() => {
-                throw new InvalidDisponibilidadError(unaDisponibilidadActualizada);
-        });
+    validarDisponibilidadUpdate(unaDisponibilidadActualizada) {
+        const resultadoDisponibilidad = disponibilidadSchema.partial().safeParse(unaDisponibilidadActualizada)
+        if (!resultadoDisponibilidad.success) {
+            throw new InvalidDisponibilidadError(unaDisponibilidadActualizada);
+        }
+        return resultadoDisponibilidad.data;
     }
 
 }
 
-export default new ZodDisponibilidadValidator();

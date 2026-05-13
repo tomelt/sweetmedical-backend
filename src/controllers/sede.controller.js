@@ -1,12 +1,13 @@
-import medicoValidator from '../validators/medico.validator.js';
+import MedicoValidator from '../validators/medico.validator.js';
 
 export default class SedeController {
     constructor(sedeService) {
         this.sedeService = sedeService;
+        this.medicoValidator = new MedicoValidator()
     }
 
     create(req, res, next) {
-        const data = medicoValidator.validarSede(req.body);
+        const data = this.medicoValidator.validarSede(req.body);
         return this.sedeService
             .create(data)
             .then((sede) => res.status(201).json(sede))

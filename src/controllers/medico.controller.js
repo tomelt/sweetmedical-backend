@@ -1,14 +1,16 @@
 import MedicoService from "../services/medico.service.js"
-import medicoValidator from "../validators/medico.validator.js";
+import MedicoValidator from "../validators/medico.validator.js";
 import ZodDisponibilidadValidator from "../validators/disponibilidad.validator.js";
 
 export default class MedicoController {
     constructor({ medicoService = new MedicoService() } = {}) {
         this.medicoService = medicoService;
+        this.medicoValidator = new MedicoValidator();
+        this.disponibilidadValidator = new ZodDisponibilidadValidator();
     }
     //MEDICO ----------------------------------------------------------------------
     createMedico(req, res, next) {
-        const data = medicoValidator.validarMedico(req.body);
+        const data = this.medicoValidator.validarMedico(req.body);
         return this.medicoService
             .create(data)
             .then((medico) => res.status(201).json(medico))
@@ -23,8 +25,9 @@ export default class MedicoController {
     }
     //DISPONIBILIDAD ---------------------------------------------------------------
     createDisponibilidadHoraria(req, res, next) {
-        return ZodDisponibilidadValidator.validarDisponibilidad(req.body)
-            .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
+        console.log("si entra")
+        const data = this.disponibilidadValidator.validarDisponibilidad(req.body)
+        return this.medicoService.createDisponibilidad(req.params.id, data)
             .then((disponibilidad) => res.status(201).json(disponibilidad.toDto()))
             .catch(next);
     }
@@ -44,8 +47,8 @@ export default class MedicoController {
     }
 
     updateDisponibilidadHoraria(req, res, next) {
-        return ZodDisponibilidadValidator.validarDisponibilidadUpdate(req.body)
-            .then((data) => this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data))
+        const data = this.disponibilidadValidator.validarDisponibilidadUpdate(req.body)
+        return this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data)
             .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
             .catch(next);
     }
@@ -93,7 +96,7 @@ export default class MedicoController {
     }
 
     updatePractica(req, res, next) {
-        const data = medicoValidator.validarModificacionPractica(req.body);
+        const data = this.medicoValidator.validarModificacionPractica(req.body);
         return this.medicoService.updatePractica(req.params.id, req.params.idPractica, data)
             .then((practica) => res.status(200).json(practica))
             .catch(next);

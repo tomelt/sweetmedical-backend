@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
+import { number } from "zod";
 
 const medicoSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
@@ -29,7 +30,7 @@ const medicoSchema = new mongoose.Schema({
         nombre: { type: String, required: true },
         duracionTurnoEnMins: { type: Number, required: true },
         costo: { type: Number, required: true },
-        codigo: { type: String, required: true },
+        codigo: { type: Number, required: true },
         eliminado: {
                 type: Boolean,
                 default: false

@@ -6,7 +6,10 @@ export default class SedeRepository {
     }
 
     create(sede) {
-        return this.sedeModel.create(sede);
+        return this.sedeModel.create(sede)
+            .then((s) => {
+                return this.toDto(s)
+            });
     }
 
     delete(sedeId) {
@@ -15,5 +18,13 @@ export default class SedeRepository {
 
     findById(sedeId) {
         return this.sedeModel.findById(sedeId);
+    }
+
+    toDto(sede) {
+        return {
+            id: sede._id,
+            nombre: sede.nombre,
+            direccion: sede.direccion
+        };
     }
 }
