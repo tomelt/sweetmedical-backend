@@ -2,7 +2,7 @@ import {
   ReservarTurnoReqSchema,
   FiltroTurnosDisponibles,
   ActualizarEstadoReqSchema,
-} from "../schemas/turno.schemas.js";
+} from "../schemas/zodSchemas/turno.schemas.js";
 import { ValidationError } from "../errors/turno.errors.js";
 
 export class TurnoValidator {
