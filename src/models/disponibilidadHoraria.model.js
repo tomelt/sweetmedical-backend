@@ -11,6 +11,16 @@ export default class DisponibilidadHoraria {
     this.validarHorario(this.horaDesde, this.horaHasta);
   }
 
+  toDto(){
+    return {
+      id: this._id,
+      diaSemana: this.diaSemana,
+      horaDesde: this.horaDesde,
+      horaHasta: this.horaHasta,
+      sede: this.sede.toDto()
+    };
+  }
+
   validarHorario(horaDesde, horaHasta) {
     const desde = convertirAMinutos(horaDesde);
     const hasta = convertirAMinutos(horaHasta);
@@ -18,7 +28,7 @@ export default class DisponibilidadHoraria {
     if (desde >= hasta) throw new InvalidTimeError();
   }
 
- actualizar({ diaSemana, horaDesde, horaHasta, sede }) {
+  actualizar({ diaSemana, horaDesde, horaHasta, sede }) {
     if (diaSemana !== undefined) this.diaSemana = diaSemana;
     if (horaDesde !== undefined) this.horaDesde = horaDesde;
     if (horaHasta !== undefined) this.horaHasta = horaHasta;
@@ -29,15 +39,5 @@ export default class DisponibilidadHoraria {
 
   getDiaSemana() {
     return this.diaSemana;
-  }
-
-  toDto(){
-    return {
-      id: this._id,
-      diaSemana: this.diaSemana,
-      horaDesde: this.horaDesde,
-      horaHasta: this.horaHasta,
-      sede: this.sede.toDto()
-    };
   }
 }

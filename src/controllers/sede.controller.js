@@ -1,19 +1,20 @@
-import MedicoValidator from '../validators/medico.validator.js';
+import ZodSedeValidator from '../validators/sede.validator.js';
+import SedeService from '../services/sede.service.js';
 
 export default class SedeController {
-    constructor(sedeService) {
+    constructor({sedeService = new SedeService()} = {}) {
         this.sedeService = sedeService;
-        this.medicoValidator = new MedicoValidator()
     }
 
+    //Post
     create(req, res, next) {
-        const data = this.medicoValidator.validarSede(req.body);
-        return this.sedeService
-            .create(data)
-            .then((sede) => res.status(201).json(sede))
+        return ZodSedeValidator.validarSede(req.body)
+            .then(data => this.sedeService.create(data))
+            .then((sede) => res.status(201).json(sede.toDto()))
             .catch(next);
     }
 
+    //Delete
     delete(req, res, next) {
         return this.sedeService
             .delete(req.params.id)

@@ -13,7 +13,7 @@ export default class MedicoController {
         const data = this.medicoValidator.validarMedico(req.body);
         return this.medicoService
             .create(data)
-            .then((medico) => res.status(201).json(medico))
+            .then((medico) => res.status(201).json(medico.toDto()))
             .catch(next);
     }
 
@@ -23,35 +23,39 @@ export default class MedicoController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+    
     //DISPONIBILIDAD ---------------------------------------------------------------
-    createDisponibilidadHoraria(req, res, next) {
-        console.log("si entra")
-        const data = this.disponibilidadValidator.validarDisponibilidad(req.body)
-        return this.medicoService.createDisponibilidad(req.params.id, data)
+    createDisponibilidad(req, res, next) {
+        return this.disponibilidadValidator.validarDisponibilidad(req.body)
+            .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
             .then((disponibilidad) => res.status(201).json(disponibilidad.toDto()))
             .catch(next);
     }
 
-    deleteDisponibilidadHoraria(req, res, next) {
+    //Delete
+    deleteDisponibilidad(req, res, next) {
         return this.medicoService
             .deleteDisponibilidad(req.params.id, req.params.idDisponibilidad)
             .then(() => res.status(204).send())
             .catch(next);
     }
 
-    findAllDisponibilidadesHoraria(req, res, next) {
+    //Get
+    findAll(req, res, next) {
         return this.medicoService
-            .findAllDisponibilidades(req.params.id)
-            .then((disponibilidades) => res.status(200).json(disponibilidades.map((d) => d.toDto())))
-            .catch(next);
+        .findAllDisponibilidades(req.params.id)
+        .then((disponibilidades) => res.status(200).json(disponibilidades.map((d) => d.toDto())))
+        .catch(next);
     }
 
-    updateDisponibilidadHoraria(req, res, next) {
-        const data = this.disponibilidadValidator.validarDisponibilidadUpdate(req.body)
-        return this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data)
-            .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
-            .catch(next);
+    //Patch
+    updateDisponibilidad(req, res, next) {
+        return this.disponibilidadValidator.validarDisponibilidadUpdate(req.body)
+        .then((data) => this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data))
+        .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
+        .catch(next);
     }
+    
     //SERVICIOS -----------------------------------------------------------------------
     createEspecialidad(req, res, next) {
         return this.medicoService.createEspecialidad(req.params.id, req.body)
@@ -77,6 +81,7 @@ export default class MedicoController {
             .catch(next);
     }
 
+    //PRACTICAS
     createPractica(req, res, next) {
         return this.medicoService.createPractica(req.params.id, req.body)
             .then((practica) => res.status(201).json(practica))
@@ -84,7 +89,7 @@ export default class MedicoController {
     }
 
     getPracticas(req, res, next) {
-        return this.medicoService.getpracticas(req.params.id)
+        return this.medicoService.getPracticas(req.params.id)
             .then((practicas) => res.status(200).json(practicas))
             .catch(next);
     }
