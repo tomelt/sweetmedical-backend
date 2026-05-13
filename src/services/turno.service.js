@@ -11,13 +11,11 @@ import {
   TurnoNoDisponibleError,
 } from "../errors/turno.errors.js";
 import MedicoService  from "./medico.service.js";
-import PacienteService from "./paciente.service.js";
 
 export default class TurnoService{
-  constructor({turnoRepository = new TurnoRepository(), medicoService = new MedicoService(), pacienteService = new PacienteService(), practicaService = new PrestacionService(), agenda = new Agenda()} = {}){
+  constructor({turnoRepository = new TurnoRepository(), medicoService = new MedicoService(), practicaService = new PrestacionService(), agenda = new Agenda()} = {}){
     this.turnoRepository = turnoRepository;
     this.medicoService = medicoService;
-    this.pacienteService = pacienteService;
     this.practicaService = practicaService;
     this.agenda = agenda;
   }

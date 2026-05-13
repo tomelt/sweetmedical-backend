@@ -64,12 +64,27 @@ export default class MedicoService {
         });
     }
 
-    findAllDisponibilidades(idMedico){
-        return this.medicoRepository.findAllDisponibilidades(idMedico)
-            .then((medico) => {
+    findAllDisponibilidades(idMedico, filtros = {}) {
+    return this.medicoRepository.findAllDisponibilidades(idMedico)
+        .then((medico) => {
             if (!medico) throw new MedicoNotFound(idMedico);
+
+            if (filtros.especialidad) {
+                const tieneEspecialidad = medico.especialidades.some(
+                    (e) => e._id.toString() === filtros.especialidad && !e.eliminado
+                );
+                if (!tieneEspecialidad) return [];
+            }
+
+            if (filtros.practica) {
+                const tienePractica = medico.practicas.some(
+                    (p) => p._id.toString() === filtros.practica && !p.eliminado
+                );
+                if (!tienePractica) return [];
+            }
+
             return medico.disponibilidades;
-      })
+        });
     }
 
     updateDisponibilidad(idMedico, idDisponibilidad, data) {
