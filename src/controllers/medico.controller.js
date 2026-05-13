@@ -1,57 +1,115 @@
-import validateZod from "../esquemas/validateZod.js";
-import { MedicoService } from "../services/medico.service.js";
+import MedicoService from "../services/medico.service.js"
+import MedicoValidator from "../validators/medico.validator.js";
+import ZodDisponibilidadValidator from "../validators/disponibilidad.validator.js";
 
-export class MedicoController {
-  constructor({ medicoService = new MedicoService() } = {}) {
-    this.medicoService = medicoService;
-  }
-
-  //Post Disponibilidad
-  createDisponibilidadHoraria(req, res) {
-    const dataDisponibilidad = validateZod.validarDisponibilidad(req.body);
-
-    return this.medicoService
-      .createDisponibilidadHoraria(req.params.id, dataDisponibilidad)
-      .then((disp) => res.status(201).json(disp));
-  }
-
-  //Get Disponibilidades
-  getDisponibilidadesHoraria(req, res) {
-    const diaSemana = req.query.diaSemana;
-
-    if (diaSemana) {
-      validateZod.validarDiaSemana(req.query.diaSemana);
+export default class MedicoController {
+    constructor({ medicoService = new MedicoService() } = {}) {
+        this.medicoService = medicoService;
+        this.medicoValidator = new MedicoValidator();
+        this.disponibilidadValidator = new ZodDisponibilidadValidator();
+    }
+    //MEDICO ----------------------------------------------------------------------
+    createMedico(req, res, next) {
+        const data = this.medicoValidator.validarMedico(req.body);
+        return this.medicoService
+            .create(data)
+            .then((medico) => res.status(201).json(medico.toDto()))
+            .catch(next);
     }
 
-    return this.medicoService
-      .getHorariosDisponibles(req.params.id, req.query.diaSemana)
-      .then((disponibilidades) => res.status(200).json(disponibilidades));
-  }
+    deleteMedico(req, res, next) {
+        return this.medicoService
+            .delete(req.params.id)
+            .then(() => res.status(204).send())
+            .catch(next);
+    }
+    
+    //DISPONIBILIDAD ---------------------------------------------------------------
+    createDisponibilidad(req, res, next) {
+        return this.disponibilidadValidator.validarDisponibilidad(req.body)
+            .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
+            .then((disponibilidad) => res.status(201).json(disponibilidad.toDto()))
+            .catch(next);
+    }
 
-  //Get Disponibilidad
-  getDisponibilidadHoraria(req, res) {
-    return this.medicoService
-      .getDisponibilidadHoraria(req.params.id, req.params.idDisponibilidad)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
-  }
+    //Delete
+    deleteDisponibilidad(req, res, next) {
+        return this.medicoService
+            .deleteDisponibilidad(req.params.id, req.params.idDisponibilidad)
+            .then(() => res.status(204).send())
+            .catch(next);
+    }
 
-  //TENGO QUE FIJARME TEMA DE PARSEINT
+    //Get
+    findAll(req, res, next) {
+        return this.medicoService
+        .findAllDisponibilidades(req.params.id)
+        .then((disponibilidades) => res.status(200).json(disponibilidades.map((d) => d.toDto())))
+        .catch(next);
+    }
 
-  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
-  updateDisponibilidadHoraria(req, res) {
-    const disponibilidadId = parseInt(req.params.idDisponibilidad);
+    //Patch
+    updateDisponibilidad(req, res, next) {
+        return this.disponibilidadValidator.validarDisponibilidadUpdate(req.body)
+        .then((data) => this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data))
+        .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
+        .catch(next);
+    }
+    
+    //SERVICIOS -----------------------------------------------------------------------
+    createEspecialidad(req, res, next) {
+        return this.medicoService.createEspecialidad(req.params.id, req.body)
+            .then((especialidad) => res.status(201).json(especialidad))
+            .catch(next);
+    }
 
-    const dataHorario = validateZod.validarDisponibilidad(req.body);
-    return this.medicoService
-      .updateDisponibilidadHoraria(req.params.id, disponibilidadId, dataHorario)
-      .then((disponibilidad) => res.status(200).json(disponibilidad));
-  }
+    getEspecialidades(req, res, next) {
+        return this.medicoService.getEspecialidades(req.params.id)
+            .then((especialidades) => res.status(200).json(especialidades))
+            .catch(next);
+    }
 
-  //Delete Disponibilidad FIJARSE CAMBIOS A REALIZAR
-  deleteDisponibilidadHoraria(req, res) {
-    const disponibilidadId = parseInt(req.params.idDisponibilidad);
-    return this.medicoService
-      .deleteHorarioDisponible(req.params.id, disponibilidadId)
-      .then(() => res.status(204).json({}));
-  }
+    getEspecialidad(req, res, next) {
+        return this.medicoService.getEspecialidad(req.params.id, req.params.idEspecialidad)
+            .then((especialidad) => res.status(200).json(especialidad))
+            .catch(next);
+    }
+
+    deleteEspecialidad(req, res, next) {
+        return this.medicoService.deleteEspecialidad(req.params.id, req.params.idEspecialidad)
+            .then(() => res.status(204).send())
+            .catch(next);
+    }
+
+    //PRACTICAS
+    createPractica(req, res, next) {
+        return this.medicoService.createPractica(req.params.id, req.body)
+            .then((practica) => res.status(201).json(practica))
+            .catch(next);
+    }
+
+    getPracticas(req, res, next) {
+        return this.medicoService.getPracticas(req.params.id)
+            .then((practicas) => res.status(200).json(practicas))
+            .catch(next);
+    }
+
+    getPractica(req, res, next) {
+        return this.medicoService.getPractica(req.params.id, req.params.idPractica)
+            .then((practica) => res.status(200).json(practica))
+            .catch(next);
+    }
+
+    updatePractica(req, res, next) {
+        const data = this.medicoValidator.validarModificacionPractica(req.body);
+        return this.medicoService.updatePractica(req.params.id, req.params.idPractica, data)
+            .then((practica) => res.status(200).json(practica))
+            .catch(next);
+    }
+
+    deletePractica(req, res, next) {
+        return this.medicoService.deletePractica(req.params.id, req.params.idPractica)
+            .then(() => res.status(204).send())
+            .catch(next);
+    }
 }

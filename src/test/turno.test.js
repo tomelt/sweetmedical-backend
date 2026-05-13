@@ -3,7 +3,11 @@ import Turno from '../models/turno.model.js';
 import EstadoTurno from '../models/estadoTurno.model.js';
 
 describe('Turno', () => {
-    const medicoMock = { id: 1, getId: () => 1 };
+    const medicoMock = {
+        id: 1,
+        getId: () => 1,
+        mismoMedico: (otro) => otro.getId() === 1
+    };
     const practicaMock = {
         id: 1,
         duracionTurnoEnMins: 30,
@@ -29,4 +33,6 @@ describe('Turno', () => {
 
         expect(t1.solapadoCon(t2)).toBe(true);
     });
+
+
 });
