@@ -6,12 +6,12 @@ import { sedeSchema } from './sede.schema.js';
 import { practicaSchema } from './practica.schema.js';
 import { cambioEstadoTurnoSchema } from './cambioEstadoTurno.schema.js';
 
-const turnoSchema = new mongoose.Schema({
-  medico:    { medicoSchema },
-  paciente:  { pacienteSchema },
+const turnoSchema = new mongoose.Schema({ 
+  medico: { type: mongoose.Schema.Types.ObjectId, ref: 'Medico', required: true },
+  paciente: { type: mongoose.Schema.Types.ObjectId, ref: 'Paciente', required: true },
+  sede: { type: mongoose.Schema.Types.ObjectId, ref: 'Sede', required: true },
+  practica: { type: mongoose.Schema.Types.ObjectId, ref: 'Practica', required: true },
   fechaHora: { type: Date, required: true },
-  sede:      { sedeSchema },
-  practica:  { practicaSchema },
   estado: {
     type: String,
     enum: ["DISPONIBLE", "RESERVADO", "CONFIRMADO", "CANCELADO", "REALIZADO"],

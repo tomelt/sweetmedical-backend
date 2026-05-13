@@ -29,14 +29,14 @@ export class PacienteRepository{
 
     update(id, data) {
         return this.model.findByIdAndUpdate(
-            id,
-            data,
-            {
-                new: true,
-                runValidators: true
-            }
-        );
-    }
+        id,
+        { $set: data },
+        {
+            new: true,
+            runValidators: true
+        }
+    );
+}
 
     delete(id) {
         return this.model.findByIdAndDelete(id);
