@@ -33,16 +33,8 @@ const NotificacionSchema = new mongoose.Schema({
         default: false,
         
     }
-    });
-/*
-//
-//MIDDLEWARE PARA POPULAR TODOS LOS METODOS QUE TENGAN 'find'
-NotificacionSchema.pre(/^find/, function(next) {
-    this.populate('usuario', '');
-    next();
-});
+    })
 
-*/
 NotificacionSchema.loadClass(Notificacion);
 
 export const NotificacionModel = mongoose.model('Notificacion', NotificacionSchema, "notificaciones"); 
