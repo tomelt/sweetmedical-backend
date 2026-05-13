@@ -13,11 +13,17 @@ export default class EspecialidadRepository {
             })
     }
     findEspecialidades() {
-        return this.especialidadModel.find().select('_id nombre');
+        return this.especialidadModel.find()
+            .then((especialidades) =>{
+                return especialidades.map(e => this.toDTO(e))
+            });
     }
 
     findEspecialidad(idEspecialidad) {
-        return this.especialidadModel.findById(idEspecialidad).select('_id nombre');
+        return this.especialidadModel.findById(idEspecialidad)
+        .then((especialidad) => {
+            return this.toDTO(especialidad)
+        });
     }
 
     toDTO(especialidad) {

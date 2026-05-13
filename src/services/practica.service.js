@@ -23,8 +23,8 @@ export default class PracticaService {
       })
   }
 
-  findPracticasByIds(){
-     return this.practicaRepository.findPracticasByIds()
+  findPracticasByIds(ids){
+     return this.practicaRepository.findPracticasByIds(ids)
   }
 
 }
