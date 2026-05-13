@@ -7,8 +7,21 @@ export class NotificacionService{
         this.notificacionRepository = notificacionRepository;
     }
 
+    toDTO(notificacion) {
+        return {
+            id: notificacion.id || notificacion._id,
+            destinatario: notificacion.destinatario,
+            remitente: notificacion.remitente,
+            mensaje: notificacion.mensaje,
+            leida: notificacion.leida,
+            fechaHoraCreacion: notificacion.fechaHoraCreacion,
+            fechaHoraLeida: notificacion.fechaHoraLeida,
+        };
+    }
+
     getNotificaciones(idUsuario, filtros ={}){
         return this.notificacionRepository.findByDestinatario(idUsuario, filtros)
+        .then((notificacion) => notificacion.map((notificacion) => this.toDTO(notificacion)))
     }
 
     createNotificacion(idUsuario, data){
@@ -19,6 +32,7 @@ export class NotificacionService{
             data.mensaje,
         )
         return this.notificacionRepository.save(notificacion)
+        .then((notificacionGuardada) => this.toDTO(notificacionGuardada))
     
     }
 
@@ -33,6 +47,7 @@ export class NotificacionService{
         notificacion.marcarComoLeida();
 
         return this.notificacionRepository.update(notificacion);
-      });
+      })
+      .then((notificacionActualizada) => this.toDTO(notificacionActualizada))
   }
 }

@@ -1,4 +1,5 @@
 export class Notificacion{
+    id
     constructor(destinatario, remitente, mensaje, fechaHoraCreacion = new Date(), fechaHoraLeida = null, leida = false){
         this.destinatario = destinatario
         this.remitente = remitente
