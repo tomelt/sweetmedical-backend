@@ -18,8 +18,9 @@ import { UsuarioRepository } from "../repositories/usuario.repository.js";
 import { UsuarioNotFound } from "../errors/usuario.errors.js";
 
 export default class TurnoService{
-  constructor({turnoRepository = new TurnoRepository(),
-     medicoRepository = new MedicoRepository(),
+  constructor({
+      turnoRepository = new TurnoRepository(),
+      medicoRepository = new MedicoRepository(),
       pacienteRepository = new PacienteRepository(),
       practicaService = new PrestacionService(),
       agenda = new Agenda(),
