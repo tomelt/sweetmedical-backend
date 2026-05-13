@@ -16,12 +16,12 @@ router
 router
   .route("/:id/disponibilidades")
   .get((req, res, next) => medicoController.findAll(req, res, next))
-  .post((req, res, next) => medicoController.create(req, res, next));
+  .post((req, res, next) => medicoController.createDisponibilidad(req, res, next));
 
 router
   .route("/:id/disponibilidades/:idDisponibilidad")
-  .patch((req, res) => medicoController.update(req, res))
-  .delete((req, res, next) => medicoController.delete(req, res, next))
+  .patch((req, res) => medicoController.updateDisponibilidad(req, res))
+  .delete((req, res, next) => medicoController.deleteDisponibilidad(req, res, next))
 
 router
   .route("/:id/especialidades")

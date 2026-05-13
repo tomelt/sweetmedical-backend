@@ -16,6 +16,7 @@ export default class MedicoService {
         this.especialidadService = especialidadService;
         this.practicaService = practicaService;
     }
+    
     //MEDICO ---------------------------------------------------------------------------
     create(data) {
         return this.validarExistencia(data.matricula)
@@ -43,13 +44,15 @@ export default class MedicoService {
     }
 
     createDisponibilidad(idMedico, data) {
-        return this.medicoRepository.findMedicoById(idMedico).then((medico) => {
+        return this.medicoRepository.findMedicoById(idMedico)
+        .then((medico) => {
             if (!medico) throw new MedicoNotFound(idMedico);
+            //TODO validar sede
             const nuevaDisponibilidad = new DisponibilidadHoraria(data.diaSemana, data.horaDesde, data.horaHasta, data.sede);
             medico.agregarDisponibilidad(nuevaDisponibilidad);
             return this.medicoRepository.update(medico);
         })
-            .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
+        .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
     }
 
     deleteDisponibilidad(idMedico, idDisponibilidad) {
@@ -138,12 +141,10 @@ export default class MedicoService {
     createPractica(medicoId, data) {
         return this.medicoRepository.findMedicoById(medicoId)
             .then((medico) => {
-                if (!medico)
-                    throw new MedicoNotFound(medicoId)
+                if (!medico) throw new MedicoNotFound(medicoId)
 
                 const yaExiste = medico.practicas.find(p => p._id.toString() === data.id)
-                if (yaExiste)
-                    throw new PracticaAlredyExists(data.id)
+                if (yaExiste) throw new PracticaAlredyExists(data.id)
 
                 return this.practicaService.findPractica(data.id)
                     .then((practica) => {

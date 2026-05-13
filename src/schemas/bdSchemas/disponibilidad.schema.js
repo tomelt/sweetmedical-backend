@@ -1,10 +1,9 @@
 import mongoose from "mongoose";
-import Disponibilidad from "../../models/disponibilidad.model.js";
+import Disponibilidad from "../../models/disponibilidadHoraria.model.js";
 import Medico from "../../models/medico.model.js";
 
-
-const disponibilidadSchema = new mongoose.Schema({
-  dia: { type: String, required: true },
+export const disponibilidadSchema = new mongoose.Schema({
+  diaSemana: { type: String, required: true },
   horaDesde: { type: String, required: true },
   horaHasta: { type: String, required: true },
   sede : { type: mongoose.Schema.Types.ObjectId, ref: "Sede", required: true }

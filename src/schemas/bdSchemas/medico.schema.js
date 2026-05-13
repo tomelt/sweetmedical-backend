@@ -1,15 +1,12 @@
 import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
+import { disponibilidadSchema }  from "../bdSchemas/disponibilidad.schema.js";
 import { number } from "zod";
 
 export const medicoSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
     matricula: { type: String, required: true },
-    disponibilidades: {
-        type: [{ type: mongoose.Schema.Types.ObjectId, ref: "Disponibilidad" }],
-        default: []
-    }
-    ,
+    disponibilidades: [disponibilidadSchema],
     especialidades: {
         type: [ {
             _id: mongoose.Schema.Types.ObjectId,

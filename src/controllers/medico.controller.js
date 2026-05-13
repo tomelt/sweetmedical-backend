@@ -13,7 +13,7 @@ export default class MedicoController {
         const data = this.medicoValidator.validarMedico(req.body);
         return this.medicoService
             .create(data)
-            .then((medico) => res.status(201).json(medico))
+            .then((medico) => res.status(201).json(medico.toDto()))
             .catch(next);
     }
 
@@ -25,15 +25,15 @@ export default class MedicoController {
     }
     
     //DISPONIBILIDAD ---------------------------------------------------------------
-    create(req, res, next) {
+    createDisponibilidad(req, res, next) {
         return this.disponibilidadValidator.validarDisponibilidad(req.body)
             .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
             .then((disponibilidad) => res.status(201).json(disponibilidad.toDto()))
             .catch(next);
-    } 
+    }
 
     //Delete
-    delete(req, res, next) {
+    deleteDisponibilidad(req, res, next) {
         return this.medicoService
             .deleteDisponibilidad(req.params.id, req.params.idDisponibilidad)
             .then(() => res.status(204).send())
@@ -49,7 +49,7 @@ export default class MedicoController {
     }
 
     //Patch
-    update(req, res, next) {
+    updateDisponibilidad(req, res, next) {
         return this.disponibilidadValidator.validarDisponibilidadUpdate(req.body)
         .then((data) => this.medicoService.updateDisponibilidad(req.params.id, req.params.idDisponibilidad, data))
         .then((disponibilidad) => res.status(200).json(disponibilidad.toDto()))
@@ -89,7 +89,7 @@ export default class MedicoController {
     }
 
     getPracticas(req, res, next) {
-        return this.medicoService.getpracticas(req.params.id)
+        return this.medicoService.getPracticas(req.params.id)
             .then((practicas) => res.status(200).json(practicas))
             .catch(next);
     }
