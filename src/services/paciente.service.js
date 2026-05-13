@@ -3,12 +3,15 @@ import { UsuarioRepository } from "../repositories/usuario.repository.js";
 import { DatabaseError } from "../errors/mongoose.errors.js";
 import { UsuarioNotFound } from "../errors/usuario.errors.js";
 import { PacienteError } from "../errors/paciente.errors.js";
+import TurnoRepository from "../repositories/turno.repository.js";
 export default class PacienteService {
     constructor({
         pacienteRepository = new PacienteRepository(),
-        usuarioRepository = new UsuarioRepository()} = {}) {
+        usuarioRepository = new UsuarioRepository(),
+        turnosRepository = new TurnoRepository()} = {}) {
         this.pacienteRepository = pacienteRepository;
         this.usuarioRepository = usuarioRepository;
+        this.turnosRepository = turnosRepository;
     }
 
     findAll(){
@@ -110,7 +113,7 @@ export default class PacienteService {
 
     getTurnosPaciente(id){
         return this.turnosRepository
-        .getByIdPaciente(id)
+        .findByPaciente(id)
         .catch(error => {
 
             throw new DatabaseError(

@@ -8,11 +8,13 @@ router.get("/disponibles", (req, res, next) => turnoController.getTurnosDisponib
 
 router
   .route("/")
+  .get((req, res, next) => turnoController.getTurnos(req, res, next)) // para el filter recibe query params
   .post((req, res, next) => turnoController.createTurno(req, res, next));
 
 router
   .route("/:id")
   .get((req, res, next) => turnoController.getTurnoById(req, res, next))
-  .patch((req, res, next) => turnoController.updateTurno(req, res, next));
+  .patch((req, res, next) => turnoController.updateTurno(req, res, next))
+  .delete((req, res, next) => turnoController.cancelarTurno(req, res, next));
 
 export default router;
