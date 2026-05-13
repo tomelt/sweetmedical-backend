@@ -14,18 +14,22 @@ import { DatabaseError } from "../errors/mongoose.errors.js";
 import PrestacionService from "../services/practica.service.js";
 import MedicoRepository from "../repositories/medico.repository.js";
 import { PacienteRepository } from "../repositories/paciente.repository.js";
+import { UsuarioRepository } from "../repositories/usuario.repository.js";
+import { UsuarioNotFound } from "../errors/usuario.errors.js";
 
 export default class TurnoService{
   constructor({turnoRepository = new TurnoRepository(),
      medicoRepository = new MedicoRepository(),
       pacienteRepository = new PacienteRepository(),
       practicaService = new PrestacionService(),
-      agenda = new Agenda()} = {}){
+      agenda = new Agenda(),
+      usuarioRepository = new UsuarioRepository()} = {}){
     this.turnoRepository = turnoRepository;
     this.medicoRepository = medicoRepository;
     this.pacienteRepository = pacienteRepository;
     this.practicaService = practicaService;
     this.agenda = agenda;
+    this.usuarioRepository = usuarioRepository;
   }
 
   getById(idTurno){
@@ -65,56 +69,42 @@ reservarTurno({ medico: medicoId, paciente: pacienteId, fechaHora, sede: sedeId,
   return Promise.all([ this.medicoRepository.findMedicoById(medicoId),
      this.pacienteRepository.findById(pacienteId),
      this.practicaService.findPractica(practicaId)])
-    .then(([medico, paciente, practica]) => {
-//      const sede = medico.sedes.find(s => s._id.toString() === sedeId);
-//      if (!sede) throw new SedeInvalidaError(sedeId);
-  const sede = medico.disponibilidades.find(d => d.sede._id.toString() === sedeId)?.sede;
-  if (!sede) throw new SedeInvalidaError(sedeId);
+      .then(([medico, paciente, practica]) => {
+        const sede = medico.disponibilidades.find(d => d.sede._id.toString() === sedeId)?.sede;
+        if (!sede) throw new SedeInvalidaError(sedeId);
 
-      if (!this.medicoRepository.atiendePractica(medico._id, practica._id)) throw new PracticaNoOfrecidaError();
+        if (!this.medicoRepository.atiendePractica(medico._id, practica._id)) throw new PracticaNoOfrecidaError();
 
-      const turno = new Turno(
-        null, medico, paciente, new Date(fechaHora), sede, practica
-      );
+        const turno = new Turno(
+          null, medico, paciente, new Date(fechaHora), sede, practica
+        );
 
-      turno.setCosto(practica.getCosto());
-      turno.actualizarEstado(EstadoTurno.RESERVADO, paciente, "Reserva de turno");
+        // TODO: const costo = paciente.getObraSocial().costo(practica);
 
-      return this._turnoYaReservado(turno)
-        .then(yaReservado => {
-          if (yaReservado) throw new TurnoNoDisponibleError();
-          return this.turnoRepository.create(turno);
-        });
-    });
-  }
+        turno.setCosto(practica.getCosto());
+        turno.actualizarEstado(EstadoTurno.RESERVADO, paciente, "Reserva de turno");
 
-  cancelarTurno(turnoId, { usuarioId, motivo }) {
-    return this.getById(turnoId)
-      .then(turno => {
-        if(!turno.puedeSerCancelado()){
-          throw new CancelacionTardiaError;
-        }
-        turno.actualizarEstado(EstadoTurno.CANCELADO, usuarioId, motivo);
-        return this.turnoRepository.save(turno);
-        
+        return this._turnoYaReservado(turno)
+          .then(yaReservado => {
+            if (yaReservado) throw new TurnoNoDisponibleError();
+            return this.turnoRepository.create(turno);
+          });
       });
   }
 
-  actualizarEstado(id, nuevoEstado, motivo) {
+  actualizarEstado(id, estadoActualizacion) {
+    const { estado, motivo, usuarioId } = estadoActualizacion;
     return this.getById(id)
-      .then(turno => {
-        turno.actualizarEstado(nuevoEstado, turno.paciente, motivo ?? "Actualización de estado");
-        return this.turnoRepository.save(turno);
-      });
+        .then(turno => {
+            return this.usuarioRepository.findById(usuarioId)
+                .then(usuario => {
+                    if (!usuario) throw new UsuarioNotFound(usuarioId);  
+                    turno.actualizarEstado(estado, usuario, motivo);
+                    return this.turnoRepository.save(turno);
+                });
+        });
   }
 
-  marcarRealizado(turnoId, medicoUsuarioId) {
-    return this.getById(turnoId)
-      .then(turno => {
-        turno.actualizarEstado(EstadoTurno.REALIZADO, medicoUsuarioId, "Turno realizado");
-        return this.turnoRepository.save(turno);
-      });
-  }
 
   cambiarTurno(turnoId, { nuevaFechaHora, usuarioId }) {
     return this.getById(turnoId)

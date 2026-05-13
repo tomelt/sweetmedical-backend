@@ -57,8 +57,8 @@ filtroTurnos(req, res, next) {    // para el filter recibe query params. QUIZAS 
 
   updateTurno(req, res, next) {
     return turnoValidator.validarActualizarEstado(req.body)
-      .then(({ estado, motivo }) =>
-        this.turnoService.actualizarEstado(req.params.id, estado, motivo)
+      .then((estadoActualizacion) =>
+        this.turnoService.actualizarEstado(req.params.id, estadoActualizacion)
       )
       .then(turno => res.status(200).json(turno.toDto()))
       .catch(next);

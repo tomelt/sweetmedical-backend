@@ -19,5 +19,6 @@ export const FiltroTurnosDisponibles = z.object({
 
 export const ActualizarEstadoReqSchema = z.object({
     estado: z.enum(Object.values(EstadoTurno)),
-    motivo: z.string().min(1).optional()
+    motivo: z.string().min(1),
+    usuarioId: z.string().min(1)
 });

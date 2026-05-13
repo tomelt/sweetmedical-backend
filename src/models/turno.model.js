@@ -34,6 +34,7 @@ toDto() {
             nombre: this.sede.nombre,
             direccion: this.sede.direccion
         },
+        estado: this.estadoTurno,
         fechaHora: this.fechaYHora
     }
 }
@@ -48,7 +49,6 @@ toDto() {
         );
 
         this.estadoTurno = nuevoEstado;
-        this.fechaYHora = new Date()
     }
 
     getInicio() {

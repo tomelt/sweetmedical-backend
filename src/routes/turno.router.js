@@ -16,7 +16,6 @@ router
 router
   .route("/:id")
   .get((req, res, next) => turnoController.getTurnoById(req, res, next))
-  .patch((req, res, next) => turnoController.updateTurno(req, res, next))
-  .delete((req, res, next) => turnoController.cancelarTurno(req, res, next));
+  .patch((req, res, next) => turnoController.updateTurno(req, res, next));
 
 export default router;
