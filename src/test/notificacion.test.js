@@ -4,7 +4,7 @@ import { Notificacion } from "../models/notificacion.model.js";
 describe("Notificacion dominio", () => {
   test("se crea como no leída por defecto", () => {
     const notificacion = new Notificacion(
-      "usuarioDestinatariod",
+      "usuarioDestinatarioId",
       "usuarioRemitenteId",
       "Turno confirmado"
     )
