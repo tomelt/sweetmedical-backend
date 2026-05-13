@@ -17,27 +17,6 @@ export default class TurnoController {
             .catch(next);
     }
 
-    filtroTurnos(req, res, next) {    // para el filter recibe query params. QUIZAS VA EN PACIENTE Y MEDICO /paciente/{id}/turnos?param=valor
-        const {medico, paciente, sede, practica, estado, costoDesde, costoHasta} = req.query;
-
-        const filter = {};
-        if (medico) filter.medico = medico;
-        if (paciente) filter.paciente = paciente;
-        if (sede) filter.sede = sede;
-        if (practica) filter.practica = practica;
-        if (estado) filter.estado = estado;
-
-        if (costoDesde || costoHasta) {
-            filter.costo = {};
-            if (costoDesde) filter.costo.$gte = Number(costoDesde);
-            if (costoHasta) filter.costo.$lte = Number(costoHasta);
-        }
-
-        return this.turnoService.findByFilter(filter)
-            .then(turnos => res.status(200).json(turnos))
-            .catch(next);
-    }
-
     getTurnosDisponibles(req, res, next) {
         return turnoValidator.validarFiltroTurnosDisponibles(req.query)
             .then(filtro => this.turnoService.getTurnosDisponibles(filtro))

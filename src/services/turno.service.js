@@ -59,13 +59,6 @@ export default class TurnoService {
             });
     }
 
-    findByFilter(filter) {
-        return this.turnoRepository.findByFilter(filter)
-            .catch(error => {
-                throw new DatabaseError("Error obteniendo turnos", error);
-            });
-    }
-
     reservarTurno({medico: medicoId, paciente: pacienteId, fechaHora, sede: sedeId, practica: practicaId}) {
         if (new Date(fechaHora) <= new Date()) throw new FechaPasadaError();
         return Promise.all([this.medicoRepository.findMedicoById(medicoId),
