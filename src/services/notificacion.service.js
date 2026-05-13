@@ -21,7 +21,7 @@ export class NotificacionService{
 
     getNotificaciones(idUsuario, filtros ={}){
         return this.notificacionRepository.findByDestinatario(idUsuario, filtros)
-        .then((notificacion) => notificacion.map((notificacion) => this.toDTO(notificacion)))
+        .then((notificaciones) => notificaciones.map((notificacion) => this.toDTO(notificacion)))
     }
 
     createNotificacion(idUsuario, data){

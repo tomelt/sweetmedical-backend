@@ -7,6 +7,6 @@ export const notificacionSchema = z.object({
 
 
 export const filtroNotificacionSchema = z.object({
-  leida: z.enum(["true", "false"]),
+  leida: z.enum(["true", "false"]).optional(),
 });
 

@@ -8,29 +8,29 @@ import {
   InvalidFiltroNotificacionError,
 } from "../errors/notificacion.errores.js";
 
-export default class NotificacionValidator {
+export class NotificacionValidator {
   validarNotificacion(unaNotificacion) {
-    const resultadoNotificacion = notificacionSchema.safeParse(unaNotificacion);
+    const resultadoNotificacion = notificacionSchema.safeParse(unaNotificacion)
 
     if (!resultadoNotificacion.success) {
-      throw new InvalidNotificacionError(unaNotificacion);
+      throw new InvalidNotificacionError(unaNotificacion)
     }
-    return resultadoNotificacion.data;
+    return resultadoNotificacion.data
   }
-
+  
   validarFiltroNotificacion(unFiltro) {
-    if (Object.keys(unFiltro).length === 0) {
-      return {};
-    }
-
-    const resultadoFiltro = filtroNotificacionSchema.safeParse(unFiltro);
-
+    const resultadoFiltro = filtroNotificacionSchema.safeParse(unFiltro)
     if (!resultadoFiltro.success) {
-      throw new InvalidFiltroNotificacionError(unFiltro);
+        throw new InvalidFiltroNotificacionError(unFiltro)
     }
-
-    return {
-      leida: resultadoFiltro.data.leida === "true",
-    };
-  }
+   
+    const filtros = {}
+    
+    if (resultadoFiltro.data.leida !== undefined) {
+        filtros.leida = resultadoFiltro.data.leida === "true"
+    }
+    
+    return filtros
 }
+}
+export default new NotificacionValidator();
