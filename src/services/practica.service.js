@@ -7,19 +7,10 @@ export default class PracticaService {
 
   createPractica(nuevaPractica) {
     return this.practicaRepository.createPractica(nuevaPractica)
-    /*
-    .then((practica) => {
-        return practica
-      })*/
   }
 
   findPracticas() {
     return this.practicaRepository.findPracticas()
-    /*  
-    .then((practicas) => {
-        return practicas
-      })
-    */
   }
 
   findPractica(idPractica) {
@@ -32,8 +23,8 @@ export default class PracticaService {
       })
   }
 
-  findPracticasById(){
-     return this.practicaRepository.findPracticasById()
+  findPracticasByIds(){
+     return this.practicaRepository.findPracticasByIds()
   }
 
 }

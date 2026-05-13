@@ -13,17 +13,24 @@ export default class PracticaRepository {
             });
     }
     findPracticas() {
-        return this.practicaModel.find().select('_id nombre');
+        return this.practicaModel.find()
+            .then((practicas) => {
+                return practicas.map(p => this.toDTO(p))
+            });
     }
 
     findPractica(idPractica) {
-        return this.practicaModel.findById(idPractica).select('_id nombre');
+        return this.practicaModel.findById(idPractica)
+            .then((practica) => {
+                if (!practica) return null;
+                return this.toDTO(practica)
+            });;
     }
 
-      findPracticasByIds(idsPracticas) {
+    findPracticasByIds(idsPracticas) {
         return this.practicaModel.find({ _id: { $in: idsPracticas } });
     }
-    
+
     toDTO(practica) {
         return {
             _id: practica._id,
