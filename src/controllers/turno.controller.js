@@ -2,6 +2,7 @@ import turnoValidator from "../validators/turno.validator.js";
 import { TurnoNotFound } from "../errors/turno.errors.js";
 import TurnoService from "../services/turno.service.js";
 
+//FALTA TURNO y TERMINAMOS
 export default class TurnoController{
   constructor({ turnoService = new TurnoService() } = {}) {
     this.turnoService = turnoService;
