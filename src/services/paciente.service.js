@@ -3,7 +3,6 @@ import {UsuarioRepository} from "../repositories/usuario.repository.js";
 import {DatabaseError} from "../errors/mongoose.errors.js";
 import {UsuarioNotFound} from "../errors/usuario.errors.js";
 import {PacienteError, PacienteNotFound} from "../errors/paciente.errors.js";
-import TurnoRepository from "../repositories/turno.repository.js";
 import TurnoService from "./turno.service.js";
 
 export default class PacienteService {
