@@ -1,15 +1,13 @@
 import { SedeModel } from "../schemas/bdSchemas/sede.schema.js";
 
-export default class SedeRepository {
-    constructor() {
+export default class SedeRepository{
+
+    constructor(){
         this.sedeModel = SedeModel;
     }
 
     create(sede) {
-        return this.sedeModel.create(sede)
-            .then((s) => {
-                return this.toDto(s)
-            });
+        return this.sedeModel.create(sede);
     }
 
     delete(sedeId) {
@@ -18,13 +16,5 @@ export default class SedeRepository {
 
     findById(sedeId) {
         return this.sedeModel.findById(sedeId);
-    }
-
-    toDto(sede) {
-        return {
-            id: sede._id,
-            nombre: sede.nombre,
-            direccion: sede.direccion
-        };
     }
 }

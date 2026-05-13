@@ -1,7 +1,8 @@
-import { SedeNotFound } from "../errors/sede.errors.js";
+import { SedeNotFound } from "../errors/medico.errors.js";
+import SedeRepository from "../repositories/sede.repository.js";
 
 export default class SedeService {
-    constructor(sedeRepository) {
+    constructor({sedeRepository = new SedeRepository()} = {}) {
         this.sedeRepository = sedeRepository;
     }
 

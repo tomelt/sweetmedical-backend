@@ -3,6 +3,7 @@ import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
 } from "../errors/medico.errores.js";
+import DisponibilidadHoraria from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
   constructor(id, usuario, matricula, nombre, especialidades) {
@@ -14,6 +15,19 @@ export default class Medico {
     this.practicas = [];
     this.sedes = [];
     this.disponibilidades = [];
+  }
+
+  toDto() {
+    return {
+      id: this.id,
+      matricula: this.matricula,
+      nombre: this.nombre,
+      //DTOS?
+      especialidades: this.especialidades.map((e) => e.toDto()),
+      practicas: this.practicas.map((p) => p.toDto()),
+      sedes: this.sedes,
+      disponibilidades: this.disponibilidades.map((d) => d.toDto()),
+    };
   }
 
   agregarDisponibilidad(nuevaDisponibilidad) {
@@ -37,9 +51,10 @@ export default class Medico {
 
   tieneDisponibilidad(id) {
     return this.disponibilidades.some(
-      (disponibilidad) => disponibilidad.id == id,
+      (disponibilidad) => disponibilidad.id === id,
     );
   }
+  
   actualizarDisponibilidad(idDisponibilidad, disponibilidadActualizado) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
@@ -55,7 +70,7 @@ export default class Medico {
 
     disponibilidad.actualizar(disponibilidadNueva);
   }
- 
+
   eliminarDisponibilidad(idDisponibilidad) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);

@@ -15,13 +15,13 @@ router
 
 router
   .route("/:id/disponibilidades")
-  .get((req, res, next) => medicoController.findAllDisponibilidadesHoraria(req, res, next))
-  .post((req, res, next) => medicoController.createDisponibilidadHoraria(req, res, next));
+  .get((req, res, next) => medicoController.findAll(req, res, next))
+  .post((req, res, next) => medicoController.createDisponibilidad(req, res, next));
 
 router
   .route("/:id/disponibilidades/:idDisponibilidad")
-  .put((req, res, next) => medicoController.updateDisponibilidadHoraria(req, res, next))
-  .delete((req, res, next) => medicoController.deleteDisponibilidadHoraria(req, res, next))
+  .patch((req, res) => medicoController.updateDisponibilidad(req, res))
+  .delete((req, res, next) => medicoController.deleteDisponibilidad(req, res, next))
 
 router
   .route("/:id/especialidades")

@@ -18,6 +18,15 @@ export default class Turno {
         this.costo = costo ?? null;
     }
 
+    toDto(){
+        return {
+            id: this.id,
+            medico: this.medico.toDto(),
+            practica: this.practica.toDto(),
+            sede: this.sede.toDto()
+        }
+    }
+
     actualizarEstado(nuevoEstado, quien, motivo){
         const fechaActual = new Date();
 

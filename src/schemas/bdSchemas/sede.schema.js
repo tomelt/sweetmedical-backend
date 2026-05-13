@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import Sede from "../../models/sede.model.js";
 
-const sedeSchema = new mongoose.Schema({
+export const sedeSchema = new mongoose.Schema({
     nombre: { type: String, required: true },
     direccion: { type: String, required: true },
 });

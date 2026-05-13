@@ -11,6 +11,7 @@ router.use("/healthcheck", (req, res) => {
         status: "ok",
     });
 })
+
 router.use("/turnos", turnoRouter);
 router.use("/medicos", medicoRouter);
 router.use("/sedes", sedeRouter);

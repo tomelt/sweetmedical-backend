@@ -24,6 +24,12 @@ export class InvalidadDiaDeSemanaError extends MedicoError {
   }
 }
 
+export class MedicoAlreadyExistsError extends MedicoError {
+  constructor(matricula) {
+    super(409, `Ya existe un médico con matrícula: ${matricula}`);
+  }
+}
+
 export class InvalidDisponibilidadError extends MedicoError {
   constructor(disponibilidad) {
     super(400, `Disponibilidad: ${disponibilidad} inválida`);
