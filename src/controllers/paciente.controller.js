@@ -1,4 +1,3 @@
-import validateZod from "../esquemas/validateZod.js";
 import PacienteService from "../services/paciente.service.js";
 
 export default class PacienteController {
