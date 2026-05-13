@@ -8,9 +8,7 @@ import {
     SedeInvalidaError,
     PracticaNoOfrecidaError,
     TurnoNoDisponibleError,
-    CancelacionTardiaError,
 } from "../errors/turno.errors.js";
-import {DatabaseError} from "../errors/mongoose.errors.js";
 import PrestacionService from "../services/practica.service.js";
 import MedicoRepository from "../repositories/medico.repository.js";
 import {PacienteRepository} from "../repositories/paciente.repository.js";
@@ -100,7 +98,6 @@ export default class TurnoService {
             });
     }
 
-
     cambiarTurno(turnoId, {nuevaFechaHora, usuarioId}) {
         return this.getById(turnoId)
             .then(turno => {
@@ -127,19 +124,13 @@ export default class TurnoService {
     }
 
     getHistorialPaciente(pacienteId) {
-        //faltaria comprobar?
-        return this.turnoRepository.findByPaciente(pacienteId);
-    }
-
-    getHistorialPacientePorMedico(medicoId, pacienteId) {
-        //faltaria comprobar?
-        return this.turnoRepository.findByMedicoYPaciente(medicoId, pacienteId);
+        return this.turnoRepository.findByPacienteId(pacienteId);
     }
 
     _resolverMedicosYPracticas(medicoId, practicaId) {
         const medicosPromise = medicoId
             ? this.medicoRepository.findMedicoById(medicoId).then(medico => [medico])
-            : this.medicoRepository.getAll();
+            : this.medicoRepository.findAll();
 
         return medicosPromise.then(medicos =>
             this._combinarMedicosPracticas(medicos, practicaId)
