@@ -7,7 +7,7 @@ export default class Turno {
         this.id = id ?? null;
         this.medico = medico;
         this.paciente = paciente ?? null;
-        this.fecha = fecha ?? new Date();
+        this.fechaYHora = fecha ?? new Date();
         this.sede = sede;
 
         if(practica == null) throw new PracticaRequeridaError();
@@ -16,6 +16,15 @@ export default class Turno {
         this.estadoTurno = estadoTurno ?? EstadoTurno.DISPONIBLE;
         this.historialEstados = historialEstados ?? [];
         this.costo = costo ?? null;
+    }
+
+    toDto(){
+        return {
+            id: this.id,
+            medico: this.medico.toDto(),
+            practica: this.practica.toDto(),
+            sede: this.sede.toDto()
+        }
     }
 
     actualizarEstado(nuevoEstado, quien, motivo){
@@ -28,28 +37,34 @@ export default class Turno {
         );
 
         this.estadoTurno = nuevoEstado;
-        this.fecha = new Date()
+        this.fechaYHora = new Date()
+    }
+
+    getInicio() {
+        return this.fechaYHora;
+    }
+
+    getFin() {
+        return new Date(
+            this.fechaYHora.getTime() + this.practica.getDuracionTurnoEnMins() * 60 * 1000
+        );
+    }
+
+    mismoMedico(otroTurno) {
+        return this.medico.mismoMedico(otroTurno.getMedico());
+    }
+
+    atendidoPor(medico) {
+        return this.medico.mismoMedico(medico);
     }
 
     solapadoCon(otroTurno) {
-        const mismoMedico = this.medico.getId() === otroTurno.getMedico().getId();
-
-        const inicioTurno = this.fecha.getTime()
-        const finTurno = inicioTurno + this.practica.getDuracionTurnoEnMins() * 60 * 1000;
-
-        const inicioOtroTurno = otroTurno.getFecha().getTime();
-        const finOtroTurno = inicioOtroTurno + otroTurno.getPractica().getDuracionTurnoEnMins() * 60 * 1000;
-
-        // Es la negacion de:
-        // - Este turno no empieza antes de que el otro termine
-        // - Este turno no termina despues de que el otro empiece
-        const horarioSolapado = inicioTurno < finOtroTurno && finTurno > inicioOtroTurno;
-
-        return mismoMedico && horarioSolapado;
+        if (!this.mismoMedico(otroTurno)) return false;
+        return this.getInicio() < otroTurno.getFin() && this.getFin() > otroTurno.getInicio();
     }
 
     _validarEstado(estado, fechaActual) {
-        const cancelacionTardia = (this.fecha.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
+        const cancelacionTardia = (this.fechaYHora.getTime() - fechaActual.getTime()) / (1000 * 60 * 60) < 1;
 
         if (estado === EstadoTurno.CANCELADO && cancelacionTardia)
             throw new CancelacionTardiaError();
@@ -62,7 +77,12 @@ export default class Turno {
 
     estaEntre(fecha1, fecha2){
         console.log("Comparacion entre fechas: \n Fecha1=", fecha1, " Fecha2=", fecha2)
-        return this.fecha <= fecha2 && this.fecha >= fecha1
+        return this.fechaYHora <= fecha2 && this.fechaYHora >= fecha1
+    }
+
+    activo() {
+        return this.estadoTurno === EstadoTurno.CONFIRMADO
+            || this.estadoTurno === EstadoTurno.RESERVADO;
     }
 
     setCosto(costo) {
@@ -70,7 +90,7 @@ export default class Turno {
     }
 
     getFecha() {
-        return this.fecha;
+        return this.fechaYHora;
     }
 
     getPractica() {
@@ -93,4 +113,27 @@ export default class Turno {
         return this.costo;
     }
 
+    esEnSede(sedeId) {
+        return this.sede.esSede(sedeId);
+    }
+
+    toTurnoDisponible() {
+        return {
+            fechaYHora: this.fechaYHora,
+            costo: this.costo,
+            medico: {
+                id: this.medico.id,
+                nombre: this.medico.nombre,
+            },
+            practica: {
+                id: this.practica.id,
+                nombre: this.practica.nombre,
+                duracionMins: this.practica.duracionTurnoEnMins
+            },
+            sede: {
+                id: this.sede.id,
+                nombre: this.sede.nombre,
+            },
+        };
+    }
 }
