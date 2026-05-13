@@ -26,7 +26,6 @@ export default class Medico {
     this.disponibilidades.push(nuevaDisponibilidad);
   }
 
-  //Deberia ser el medico el responsable?
   solapanHorario(dispEx, dispNu) {
     const inicioEx = convertirAMinutos(dispEx.horaDesde);
     const finEx = convertirAMinutos(dispEx.horaHasta);
@@ -41,13 +40,22 @@ export default class Medico {
       (disponibilidad) => disponibilidad.id == id,
     );
   }
-
   actualizarDisponibilidad(idDisponibilidad, disponibilidadActualizado) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
-    disponibilidad.actualizar(disponibilidadActualizado);
-  }
 
+    const disponibilidadNueva = new DisponibilidadHoraria(
+      disponibilidadActualizado.diaSemana ?? disponibilidad.diaSemana,
+      disponibilidadActualizado.horaDesde ?? disponibilidad.horaDesde,
+      disponibilidadActualizado.horaHasta ?? disponibilidad.horaHasta,
+      disponibilidadActualizado.sede ?? disponibilidad.sede,
+    );
+
+    this.validarHorarios(disponibilidadNueva, idDisponibilidad);
+
+    disponibilidad.actualizar(disponibilidadNueva);
+  }
+ 
   eliminarDisponibilidad(idDisponibilidad) {
     const disponibilidad = this.encontrarDisponibilidad(idDisponibilidad);
     if (!disponibilidad) throw new InvalidDisponibilidadError(idDisponibilidad);
@@ -57,7 +65,7 @@ export default class Medico {
 
   encontrarDisponibilidad(idDisponibilidad) {
     return this.disponibilidades.find(
-      (disponibilidad) => disponibilidad.id == idDisponibilidad,
+      (disponibilidad) => disponibilidad.id === idDisponibilidad,
     );
   }
 

@@ -6,6 +6,12 @@ export class MedicoError extends Error {
   }
 }
 
+export class InvalidMedicoError extends MedicoError {
+  constructor(medico) {
+    super(400, `Medico: ${medico} inválido`);
+  }
+}
+
 export class InvalidTimeError extends MedicoError {
   constructor() {
     super(400, "Horario inválido");
@@ -45,5 +51,41 @@ export class DisponibilidadAlreadyExistsError extends MedicoError {
 export class InvalidId extends MedicoError {
   constructor(id) {
     super(400,`Id ${id} inválido` );
+  }
+}
+
+export class PracticaNotFound extends MedicoError {
+  constructor(id) {
+    super(404,`Práctica ${id} no encontrada` );
+  }
+}
+
+export class EspecialidadNotFound extends MedicoError {
+  constructor(id) {
+    super(404,`Especialidad ${id} no encontrada` );
+  }
+}
+
+export class InvalidPractica extends MedicoError {
+  constructor(pracitca) {
+    super(400,`La practica ${practica} inválida` );
+  }
+}
+
+export class PracticaAlredyExists extends MedicoError {
+  constructor(id) {
+    super(400,`La practica ${id} ya existe` );
+  }
+}
+
+export class CamposInsuficientes extends MedicoError{
+  constructor(){
+    super(400,`Se debe modificar algun campo` )
+  }
+}
+
+export class InvalidSedeError extends MedicoError {
+  constructor(medico) {
+    super(400, `Medico: ${medico} inválido`);
   }
 }
