@@ -1,30 +1,20 @@
-import { PracticaNotFound } from "../errors/servicio.errores.js";
-import PracticaRepository from "../repositories/practica.repository.js";
 export default class PracticaService {
-  constructor({practicaRepository = new PracticaRepository()} = {}) {
-      this.practicaRepository = practicaRepository;
+  contructor({
+    especialidadRepository = EspecialidadRepository.instance(),
+    practicaRepository = PracticaRepository.instance(),
+  } = {}) {
+    this.especialidadRepository = especialidadRepository;
+    this.practicaRepository = practicaRepository;
   }
 
-  createPractica(nuevaPractica) {
-    return this.practicaRepository.createPractica(nuevaPractica)
+  findByIdAndTipoPrestacion(prestacionId, tipoPrestacion) {
+    if (tipoPrestacion === TipoPrestacion.ESPECIALIDAD)
+      this.especialidadRepository.findById(prestacionId);
+    if (tipoPrestacion === TipoPrestacion.PRACTICA)
+      this.practicaRepository.findById(prestacionId);
   }
 
-  findPracticas() {
-    return this.practicaRepository.findPracticas()
+  findPracticaById(practicaId) {
+    return this.practicaRepository.findById(practicaId);
   }
-
-  findPractica(idPractica) {
-    return this.practicaRepository.findPractica(idPractica)
-    .then((practica) => {
-        if (!practica)
-          throw new PracticaNotFound(idPractica)
-
-          return practica
-      })
-  }
-
-  findPracticasByIds(ids){
-     return this.practicaRepository.findPracticasByIds(ids)
-  }
-
 }

@@ -17,25 +17,21 @@
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
-    "start": "node --env-file=./src/.env src/server.js"
+    "start": "node src/server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "mongoose": "^9.6.2",
-    "express-validator": "^7.3.2",
-    "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.1",
-    "zod": "^4.4.3"
+    "zod": "^4.3.6"
   },
   "keywords": [],
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
-    "@jest/globals": "^30.4.1",
+    "@jest/globals": "^30.3.0",
     "babel-jest": "^30.3.0",
-    "jest": "^30.4.2",
+    "jest": "^30.3.0",
     "supertest": "^7.2.2"
   }
 }
