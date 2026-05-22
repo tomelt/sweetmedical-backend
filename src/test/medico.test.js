@@ -1,6 +1,6 @@
-import { Medico } from "../models/medico.model.js";
-import { DisponibilidadHoraria } from "../models/disponibilidadHoraria.model.js";
-import { Sede } from "../models/sede.model.js";
+import Medico from "../models/medico.model.js";
+import DisponibilidadHoraria from "../models/disponibilidadHoraria.model.js";
+import Sede from "../models/sede.model.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidTimeError,
@@ -11,13 +11,13 @@ describe("Funcionamiento de disponibilidad horaria", () => {
 
   test("Se intenta crear una disponibilidad con horaDesde > horaHasta y falla", () => {
     expect(
-      () => new DisponibilidadHoraria("LUNES", "16:00", "12:00", sede, 1),
+      () => new DisponibilidadHoraria("LUNES", "16:00", "12:00", sede),
     ).toThrow(InvalidTimeError);
   });
 
   test("Se intenta crear una disponibilidad con un horario inexistente y falla", () => {
     expect(
-      () => new DisponibilidadHoraria("LUNES", "10:89", "12:00", sede, 1),
+      () => new DisponibilidadHoraria("LUNES", "10:89", "12:00", sede),
     ).toThrow(InvalidTimeError);
   });
 });
@@ -29,8 +29,7 @@ describe("Funcionaminto médico", () => {
     "LUNES",
     "12:00",
     "16:00",
-    sede,
-    1,
+    sede
   );
   medico.agregarDisponibilidad(disponibilidad1);
 
@@ -38,22 +37,19 @@ describe("Funcionaminto médico", () => {
     "MARTES",
     "12:00",
     "16:00",
-    sede,
-    2,
+    sede
   ); //BIEN
   const disponibilidad3 = new DisponibilidadHoraria(
     "LUNES",
     "12:00",
     "16:00",
-    sede,
-    3,
+    sede
   ); // ERROR DUPLICADO
   const disponibilidad4 = new DisponibilidadHoraria(
     "LUNES",
     "14:00",
     "16:00",
-    sede,
-    4,
+    sede
   ); // ERROR HORARIO SE SOLAPAN
 
   test("Un medico añade una disponibilidad nueva", () => {
@@ -71,9 +67,5 @@ describe("Funcionaminto médico", () => {
     expect(() => medico.agregarDisponibilidad(disponibilidad3)).toThrow(
       DisponibilidadAlreadyExistsError,
     );
-  });
-
-  test("Se busca la disponibilidad de id: 1 del médico que existe", () => {
-    expect(medico.tieneDisponibilidad(1)).toBeTruthy();
   });
 });

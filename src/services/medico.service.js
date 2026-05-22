@@ -65,7 +65,7 @@ export default class MedicoService {
     }
 
     findAllDisponibilidades(idMedico, filtros = {}) {
-    return this.medicoRepository.findAllDisponibilidades(idMedico)
+        return this.medicoRepository.findAllDisponibilidades(idMedico)
         .then((medico) => {
             if (!medico) throw new MedicoNotFound(idMedico);
 
