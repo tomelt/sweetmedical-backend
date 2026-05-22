@@ -6,18 +6,15 @@ describe('Agenda', () => {
     const agenda = new Agenda();
 
     const practicaMock = {
-        getDuracionTurnoEnMins: () => 30
+        duracionTurnoEnMins: 30
     };
 
     const sedeMock = { id: 1, nombre: 'Centro' };
 
     const medicoMock = {
-        disponibilidades: [{
-            getDiaSemana: () => DiaSemana.LUNES,
-            horaDesde: '09:00',
-            horaHasta: '12:00',
-            sede: sedeMock
-        }]
+        disponibilidades: [
+            { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '12:00', sede: sedeMock }
+        ]
     };
 
     it('genera 6 turnos de 30min en una franja de 3 horas', () => {
@@ -44,8 +41,8 @@ describe('Agenda', () => {
 
         const turnos = agenda.generarTurnos(practicaMock, medicoMock, lunes, finLunes);
 
-        expect(turnos[0].fechaYHora.getHours()).toBe(9);
-        expect(turnos[0].fechaYHora.getMinutes()).toBe(0);
+        expect(turnos[0].fecha.getHours()).toBe(9);
+        expect(turnos[0].fecha.getMinutes()).toBe(0);
     });
 
     it('los turnos están separados por la duración de la práctica', () => {
@@ -54,7 +51,7 @@ describe('Agenda', () => {
 
         const turnos = agenda.generarTurnos(practicaMock, medicoMock, lunes, finLunes);
 
-        const diferenciaMs = turnos[1].fechaYHora.getTime() - turnos[0].fechaYHora.getTime();
+        const diferenciaMs = turnos[1].fecha.getTime() - turnos[0].fecha.getTime();
         const diferenciaMin = diferenciaMs / (1000 * 60);
 
         expect(diferenciaMin).toBe(30);
@@ -64,12 +61,7 @@ describe('Agenda', () => {
         // Franja de 09:00 a 11:45 con turnos de 30min
         const medicoFranjaImpar = {
             disponibilidades: [
-                {
-                    getDiaSemana: () => DiaSemana.LUNES,
-                    horaDesde: '09:00',
-                    horaHasta: '11:45',
-                    sede: sedeMock
-                }
+                { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '11:45', sede: sedeMock }
             ]
         };
 
@@ -83,25 +75,15 @@ describe('Agenda', () => {
 
         // El último turno debería empezar a las 11:00
         const ultimo = turnos[turnos.length - 1];
-        expect(ultimo.fechaYHora.getHours()).toBe(11);
-        expect(ultimo.fechaYHora.getMinutes()).toBe(0);
+        expect(ultimo.fecha.getHours()).toBe(11);
+        expect(ultimo.fecha.getMinutes()).toBe(0);
     });
 
     it('genera turnos para múltiples días', () => {
         const medicoVariasDisp = {
             disponibilidades: [
-                {
-                    getDiaSemana: () => DiaSemana.LUNES,
-                    horaDesde: '09:00',
-                    horaHasta: '10:00',
-                    sede: sedeMock
-                },
-                {
-                    getDiaSemana: () => DiaSemana.MARTES,
-                    horaDesde: '14:00',
-                    horaHasta: '15:00',
-                    sede: sedeMock
-                }
+                { diaSemana: DiaSemana.LUNES, horaDesde: '09:00', horaHasta: '10:00', sede: sedeMock },
+                { diaSemana: DiaSemana.MARTES, horaDesde: '14:00', horaHasta: '15:00', sede: sedeMock }
             ]
         };
 
@@ -116,9 +98,7 @@ describe('Agenda', () => {
     });
 
     it('respeta la duración distinta según la práctica', () => {
-        const practicaCorta = {
-            getDuracionTurnoEnMins: () => 15
-        };
+        const practicaCorta = { duracionTurnoEnMins: 15 };
 
         const lunes = new Date('2026-05-04T00:00:00');
         const finLunes = new Date('2026-05-04T23:59:59');

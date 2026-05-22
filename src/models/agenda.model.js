@@ -1,7 +1,4 @@
 import Turno from './turno.model.js';
-import { diaSemanaDe } from './diaSemana.model.js';
-import { combinarFechaYHora } from "../utils/utils.js";
-import EstadoTurno from "./estadoTurno.model.js";
 
 export default class Agenda{
     /*
@@ -9,18 +6,18 @@ export default class Agenda{
     * generar los turnos.
     * El servicio puede ser una especialidad o una practica, ambas contienen el atributo duracionTurnoMins.
     * */
-    generarTurnos(practica, medico, fechaDesde, fechaHasta) {
+    generarTurnos(prestacion, medico, fechaDesde, fechaHasta) {
         const turnos = [];
-        const duracionTurnoMins = practica.duracionTurnoEnMins;
+        const duracionTurnoMins = prestacion.getDuracionTurnoEnMins();
 
         const cursor = new Date(fechaDesde);
 
         while(cursor <= fechaHasta) {
-            const diaTurnos = diaSemanaDe(cursor);
-            const franjasHorariasDia = medico.disponibilidades.filter(d => d.diaSemana === diaTurnos); // puede tener varios horarios definidos para un mismo día
+            const diaTurnos = this._obtenerDia(cursor);
+            const franjasHorariasDia = medico.disponibilidades.filter(d => d.getDiaSemana() === diaTurnos); // puede tener varios horarios definidos para un mismo día
 
             franjasHorariasDia.forEach(franja => {
-                turnos.push(...this._dividirFranjaEnTurnos(cursor, franja, duracionTurnoMins, medico, practica));
+                turnos.push(...this._dividirFranjaEnTurnos(cursor, franja, duracionTurnoMins, medico, prestacion));
             });
 
             cursor.setDate(cursor.getDate() + 1);
@@ -29,10 +26,17 @@ export default class Agenda{
         return turnos;
     }
 
-    _dividirFranjaEnTurnos(fecha, franja, duracionTurnoMins, medico, practica) {
+    _obtenerDia(cursor) {
+        const dias = [DiaSemana.DOMINGO, DiaSemana.LUNES, DiaSemana.MARTES, DiaSemana.MIERCOLES, DiaSemana.JUEVES, DiaSemana.VIERNES, DiaSemana.SABADO];
+        const dia = cursor.getDay();
+
+        return dias[dia];
+    }
+
+    _dividirFranjaEnTurnos(fecha, franja, duracionTurnoMins, medico, prestacion) {
         const turnosFranja = [];
-        const fechaInicioFranja = combinarFechaYHora(fecha, franja.horaDesde);
-        const fechaFinFranja = combinarFechaYHora(fecha, franja.horaHasta);
+        const fechaInicioFranja = this._combinarFechaYHora(fecha, franja.horaDesde);
+        const fechaFinFranja = this._combinarFechaYHora(fecha, franja.horaHasta);
 
         let cursor = new Date(fechaInicioFranja);
 
@@ -42,8 +46,7 @@ export default class Agenda{
             if(finAproximadoTurno > fechaFinFranja) break;
 
             const fechaTurno = new Date(cursor);
-            const turno = new Turno(null, medico, null, fechaTurno, franja.sede, practica, EstadoTurno.DISPONIBLE);
-            //TODO este turno capaz podria ser otro tipo de modelo en realidad
+            const turno = new Turno(medico, null, fechaTurno, franja.sede, prestacion, EstadoTurno.DISPONIBLE);
 
             turnosFranja.push(turno);
 
@@ -51,5 +54,15 @@ export default class Agenda{
         }
 
         return turnosFranja;
+    }
+
+    // TODO esta responsabilidad aca no me parece bien => debería ir en utils
+    // TODO habría que revisar si no conviene tener o un objeto horario, o un DATE y sacar de ahi solo lahora, la fecha de la disponibilidad no debería importar
+    _combinarFechaYHora(fecha, horaYMinutos) {
+        const [hora, minutos] = horaYMinutos.split(':').map(tiempo => Number(tiempo));
+        const fechaCombinada = new Date(fecha);
+        fechaCombinada.setHours(hora, minutos, 0, 0);
+
+        return fechaCombinada;
     }
 }

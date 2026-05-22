@@ -1,8 +1,5 @@
 import { TurnoError } from "../errors/turno.errors.js";
 import { MedicoError } from "../errors/medico.errores.js";
-import { PacienteError } from "../errors/paciente.errors.js";
-import { UsuarioError } from "../errors/usuario.errors.js";
-import { NotificacionError } from "../errors/notificacion.errores.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {
@@ -22,24 +19,6 @@ function errorHandler(error, _req, res, next) {
     return res.status(error.status).json({
       error: error.message,
     });
-  }
-  
-  if (error instanceof NotificacionError) {
-  return res.status(error.status).json({
-    error: error.message,
-  });
-}
-
-  if (error instanceof PacienteError) {
-      const response = { error: error.message };
-      if (error.detalles) response.detalles = error.detalles;
-      return res.status(error.status).json(response);
-  }
-
-  if (error instanceof UsuarioError) {
-      const response = { error: error.message };
-      if (error.detalles) response.detalles = error.detalles;
-      return res.status(error.status).json(response);
   }
 
   if (error instanceof Error) {

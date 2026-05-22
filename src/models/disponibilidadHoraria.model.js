@@ -1,24 +1,16 @@
-import { convertirAMinutos } from "../utils/utils.js";
+import convertirAMinutos from "../utils/utils.js";
 import { InvalidTimeError } from "../errors/medico.errores.js";
+import Sede  from "./sede.model.js";
 
-export default class DisponibilidadHoraria {
-  constructor(diaSemana, horaDesde, horaHasta, sede) {
+export class DisponibilidadHoraria {
+  constructor(diaSemana, horaDesde, horaHasta, sede, id) {
     this.diaSemana = diaSemana;
     this.horaDesde = horaDesde;
     this.horaHasta = horaHasta;
     this.sede = sede;
+    this.id = id;
 
     this.validarHorario(this.horaDesde, this.horaHasta);
-  }
-
-  toDto(){
-    return {
-      id: this._id,
-      diaSemana: this.diaSemana,
-      horaDesde: this.horaDesde,
-      horaHasta: this.horaHasta,
-      sede: this.sede.toDto()
-    };
   }
 
   validarHorario(horaDesde, horaHasta) {
@@ -29,15 +21,10 @@ export default class DisponibilidadHoraria {
   }
 
   actualizar({ diaSemana, horaDesde, horaHasta, sede }) {
-    if (diaSemana !== undefined) this.diaSemana = diaSemana;
-    if (horaDesde !== undefined) this.horaDesde = horaDesde;
-    if (horaHasta !== undefined) this.horaHasta = horaHasta;
-    if (sede !== undefined) this.sede = sede;
-
-    this.validarHorario(this.horaDesde, this.horaHasta);
-  }
-
-  getDiaSemana() {
-    return this.diaSemana;
+    this.validarHorario(horaDesde, horaHasta);
+    this.horaDesde = horaDesde;
+    this.horaHasta = horaHasta;
+    this.diaSemana = diaSemana;
+    this.sede = sede;
   }
 }
