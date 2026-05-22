@@ -15,4 +15,8 @@ export default class Practica {
     getCosto() {
         return this.costo;
     }
+
+    getId() {
+        return this.id;
+    }
 }
