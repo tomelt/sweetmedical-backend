@@ -1,89 +1,110 @@
-import Paciente from "../models/paciente.model.js";
+import {TurnoModel} from "../schemas/bdSchemas/turno.schema.js";
 import Turno from "../models/turno.model.js";
-import EstadoTurno from "../models/estadoTurno.model.js";
-import Sede from "../models/sede.model.js";
 import Practica from "../models/practica.model.js";
-import { TurnoNotFound } from "../errors/turno.errors.js";
-import Medico from "../models/medico.model.js";
 
 export default class TurnoRepository {
-  constructor() {
-    this.turnos = [
-      new Turno(
-        1,
-        new Medico(),
-        new Paciente(),
-        new Date("2025-07-15T10:30:00"),
-        new Sede(),
-        new Practica(1, "asd", "PRACTICA 1", 15, 1650),
-        EstadoTurno.REALIZADO,
-        [],
-        123,
-      ), //anterior
-      new Turno(
-        2,
-        new Medico(),
-        new Paciente(),
-        new Date("2026-07-15T10:30:00"),
-        new Sede(),
-        new Practica(2, "dsa", "PRACTICA 2", 20, 1500),
-        EstadoTurno.CONFIRMADO,
-        [],
-        124,
-      ), //futuro
-      new Turno(
-        3,
-        new Medico(),
-        new Paciente(),
-        new Date(),
-        new Sede(),
-        new Practica(3, "ASDASD", "PRACTICA 3", 25, 1400),
-        EstadoTurno.CONFIRMADO,
-        [],
-        12355,
-      ), //mismaFecha
-    ];
-    this.nextId = 4;
-  }
-
-  findById(id) {
-    const turno = this.turnos.find((t) => t.id === id);
-    if (!turno) return Promise.reject(new TurnoNotFound(id));
-    return Promise.resolve(turno);
-  }
-
-  findByMedicoAndFechaBetween(idMedico, fechaDesde, fechaHasta) {
-    const turnos = this.turnos.filter(
-      (t) =>
-        t.getMedico().getId() === idMedico &&
-        t.estaEntre(fechaDesde, fechaHasta) &&
-        t.estadoTurno !== EstadoTurno.CANCELADO,
-    );
-    return Promise.resolve(turnos);
-  }
-
-  save(turno) {
-    if (turno.getId() != null) {
-      const index = this.turnos.findIndex((t) => t.id === turno.getId());
-      if (index === -1) return Promise.reject(new TurnoNotFound(turno.getId()));
-
-      this.turnos[index] = turno;
-      return Promise.resolve(turno);
+    constructor() {
+        this.turnoModel = TurnoModel;
     }
 
-    const turnoNuevo = new Turno(
-      this.nextId,
-      turno.getMedico(),
-      turno.getPaciente(),
-      turno.getFecha(),
-      turno.getSede(),
-      turno.getPractica(),
-      turno.estadoTurno,
-      turno.historialEstados,
-      turno.getCosto(),
-    );
-    this.turnos.push(turnoNuevo);
-    this.nextId++;
-    return Promise.resolve(turnoNuevo);
-  }
+    toModel(doc) {
+        if (!doc) return null;
+
+        const practica = new Practica(
+            doc.practica._id,
+            doc.practica._id,
+            doc.practica.nombre,
+            doc.practica.duracionTurnoEnMins,
+            doc.practica.costo
+        );
+
+        const historial = doc.historialEstados.map(h => ({
+            fechaHoraCambio: h.fechaHoraIngreso,
+            estadoTurno: h.estado,
+            motivo: h.motivo
+        }));
+
+        return new Turno(
+            doc._id,
+            doc.medico,
+            doc.paciente,
+            doc.fechaHora,
+            doc.sede,
+            practica,
+            doc.estado,
+            historial,
+            doc.costo
+        );
+    }
+
+    findById(idTurno) {
+        return this.turnoModel.findById(idTurno)
+            .populate('paciente medico sede practica')
+            .then(doc => this.toModel(doc));
+    }
+
+    findByPacienteId(pacienteId) {
+        return this.turnoModel.find({
+            paciente: pacienteId
+        })
+            .populate('paciente medico sede practica');
+    }
+
+    findByActivoAndSolapadoCon(turno) {
+        return this.turnoModel.find({
+            medico: turno.medico?._id ?? turno.medico,
+            estado: {$in: ["RESERVADO", "CONFIRMADO"]},
+        })
+            .populate("practica")
+            .then(docs => docs.filter(doc => turno.solapadoCon(doc)));
+    }
+
+    save(turno) {
+        return this.turnoModel.findByIdAndUpdate(
+            turno.id,
+            {
+                $set: {
+                    estado: turno.estadoTurno,
+                    fechaHora: turno.fechaYHora,
+                    historialEstados: turno.historialEstados.map(h => ({
+                        fechaHoraIngreso: h.fechaHoraCambio,
+                        estado: h.estadoTurno,
+                        motivo: h.motivo
+                    })),
+                    costo: turno.costo
+                }
+            },
+            {new: true}
+        )
+            .then(doc => {
+                return doc.populate("medico paciente sede practica");
+            })
+            .then(doc => {
+                return this.toModel(doc);
+            });
+    }
+
+
+    create(turno) {
+        const turnoData = {
+            medico: turno.medico._id ?? turno.medico,
+            paciente: turno.paciente._id ?? turno.paciente,
+            sede: turno.sede._id ?? turno.sede,
+            practica: turno.practica.id ?? turno.practica,
+            fechaHora: turno.fechaYHora,
+            estado: turno.estadoTurno,
+            costo: turno.costo,
+        };
+
+        if (turno.historialEstados?.length > 0) {
+            turnoData.historialEstados = turno.historialEstados.map(h => ({
+                fechaHoraIngreso: h.fechaHora,
+                estado: h.estadoTurno,
+                motivo: h.motivo
+            }));
+        }
+
+        return this.turnoModel.create(turnoData)
+            .then(t => t.populate("medico paciente sede practica"));
+    }
 }
