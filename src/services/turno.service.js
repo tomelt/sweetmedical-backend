@@ -125,8 +125,8 @@ export default class TurnoService {
     }
 
     _resolverFechas(desde, hasta) {
-        const fechaDesde = desde ? new Date(desde) : new Date();
-        const fechaHasta = hasta ? new Date(hasta) : this._sumarDias(fechaDesde, 7);
+        const fechaDesde = desde ? new Date(desde.toISOString().split('T')[0] + 'T00:00:00') : new Date();
+        const fechaHasta = hasta ? new Date(hasta.toISOString().split('T')[0] + 'T23:59:59') : this._sumarDias(fechaDesde, 7);
         return {fechaDesde, fechaHasta};
     }
 

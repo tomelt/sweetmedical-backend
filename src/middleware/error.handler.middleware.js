@@ -44,10 +44,11 @@ function errorHandler(error, _req, res, next) {
 
   if (error instanceof Error) {
     return res.status(500).json({
-      message: "Error interno del servidor.",
-      error: error.message,
-    });
-  }
+    message: "Error interno del servidor.",
+    error: error.message,
+    stack: error.stack
+  });
+}
 
   return next(error);
 }

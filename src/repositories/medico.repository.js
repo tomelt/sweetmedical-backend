@@ -25,7 +25,8 @@ export default class MedicoRepository {
     }
 
     findAll() {
-        return this.medicoModel.find({eliminado: false});
+        return this.medicoModel.find({eliminado: false})
+            .populate("disponibilidades.sede");
     }
 
     atiendePractica(idMedico, idPractica) { // para turno service
