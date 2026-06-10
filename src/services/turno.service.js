@@ -55,7 +55,13 @@ export default class TurnoService {
                     turnosPosibles = turnosPosibles.filter(turno => turno.esEnSede(sedeId));
                 }
 
-                return this._filtrarNoDisponibles(turnosPosibles);
+                return this._filtrarNoDisponibles(turnosPosibles)
+                        .then(turnos => {
+                            turnos.forEach(turno => {
+                                turno.setCosto(turno.getPractica().costo)
+                            });
+                            return turnos;
+                        });
             });
     }
 
