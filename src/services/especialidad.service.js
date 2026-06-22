@@ -49,7 +49,7 @@ export default class EspecialidadService {
 
             return this.practicaService.findPractica(dataPractica._id)
             .then(() => {
-                return this.especialidadRepository.agregarPractica(idEspecialidad, dataPractica)
+                return this.especialidadRepository.agregarPractica(idEspecialidad, dataPractica._id)
              })
          }) 
     }

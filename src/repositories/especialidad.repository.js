@@ -29,12 +29,12 @@ export default class EspecialidadRepository {
             });
     }
 
-    agregarPractica(idEspecialidad, dataPractica) {
+    agregarPractica(idEspecialidad, idPractica) {
         return this.especialidadModel.findByIdAndUpdate(
             idEspecialidad,
             {
                 $addToSet: {
-                    practicas: dataPractica._id
+                    practicas: idPractica
                 }
             },
             {

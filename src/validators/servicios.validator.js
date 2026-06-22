@@ -5,8 +5,7 @@ export default class ServiciosValidador {
     especialidadSchema = z.object({
         nombre: z.string().trim().min(1),
         practicas: z.array(z.object({
-            _id: z.string(),
-            nombre: z.string()
+            _id: z.string()
         })).optional()
     });
 
@@ -16,8 +15,7 @@ export default class ServiciosValidador {
     });
 
     nuevaPracticaSchema = z.object({
-        _id: z.string(),
-        nombre: z.string()
+        _id: z.string()
     });
 
     validarEspecialidad(unaEspecialidad) {
