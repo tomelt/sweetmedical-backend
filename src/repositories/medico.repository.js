@@ -1,18 +1,12 @@
 import {MedicoModel} from "../schemas/bdSchemas/medico.schema.js";
-import {DisponibilidadModel} from "../schemas/bdSchemas/disponibilidad.schema.js";
-
 export default class MedicoRepository {
     constructor() {
         this.medicoModel = MedicoModel;
-        this.disponibilidadModel = DisponibilidadModel;
     }
 
     //MEDICO ---------------------------------------------------------------------------------------------------------------------------------
     create(medico) {
-        return this.medicoModel.create(medico)
-            .then((medico) => {
-                return (medico)
-            });
+        return this.medicoModel.create(medico);
     }
 
     delete(medicoId) {
@@ -21,12 +15,14 @@ export default class MedicoRepository {
 
     findMedicoById(id) {
         return this.medicoModel.findById(id)
-            .populate('disponibilidades.sede');
+            .populate('disponibilidades.sede')
+            .populate('especialidades.especialidad');
     }
 
     findAll() {
         return this.medicoModel.find({eliminado: false})
-            .populate("disponibilidades.sede");
+        .populate("disponibilidades.sede")
+        .populate('especialidades.especialidad');
     }
 
     atiendePractica(idMedico, idPractica) { // para turno service
@@ -38,40 +34,25 @@ export default class MedicoRepository {
     }
 
     update(medico) {
-        return this.medicoModel.findByIdAndUpdate(medico.id, medico, {returnDocument: 'after'}).populate("disponibilidades.sede");
+        return this.medicoModel.findByIdAndUpdate(medico.id, medico, { new: true}).populate("disponibilidades.sede");
     }
 
     findByMatricula(matricula) {
         return this.medicoModel.findOne({matricula});
     }
 
-    create(medico) {
-        return this.medicoModel.create(medico);
-    }
-
-    delete(id) {
-        return this.medicoModel.findByIdAndDelete(id);
-    }
-
-    createDisponibilidad(disponibilidad) {
-        return this.disponibilidadModel.create(disponibilidad).then(disponibilidad => {
-            return disponibilidad;
-        })
-    } // SE PUEDE ELIMINAR XQ SE USA UPDATE??
-
     findAllDisponibilidades(idMedico) {
-        return this.findMedicoById(idMedico).populate("disponibilidades.sede");
+        return this.findMedicoById(idMedico);
     }
 
     //SERVICIOS -----------------------------------------------------------------------------------------------------------------------------
-    addEspecialidad(medicoId, especialidad) {
+    addEspecialidad(medicoId, especialidadId) {
         return this.medicoModel.findByIdAndUpdate(
             medicoId,
             {
                 $addToSet: {
                     especialidades: {
-                        _id: especialidad._id,
-                        nombre: especialidad.nombre
+                        especialidad: especialidadId,
                     }
                 }
             },
@@ -83,7 +64,7 @@ export default class MedicoRepository {
         return this.medicoModel.findOneAndUpdate(
             {
                 _id: medicoId,
-                "especialidades._id": especialidadId
+                "especialidades.especialidad": especialidadId
             },
             {
                 $set: {
@@ -91,8 +72,7 @@ export default class MedicoRepository {
                 }
             },
             {new: true}
-        );
-
+        ); 
     }
 
     addPractica(medicoId, practicaBd) {
@@ -117,10 +97,6 @@ export default class MedicoRepository {
 
         if (nuevaPractica.costo !== undefined) {
             set["practicas.$.costo"] = nuevaPractica.costo;
-        }
-
-        if (nuevaPractica.codigo !== undefined) {
-            set["practicas.$.codigo"] = nuevaPractica.codigo;
         }
 
         return this.medicoModel.findOneAndUpdate(

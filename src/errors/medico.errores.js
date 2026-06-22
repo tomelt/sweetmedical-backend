@@ -78,6 +78,12 @@ export class InvalidPractica extends MedicoError {
   }
 }
 
+export class EspecialidadAlredyExists extends MedicoError {
+  constructor(id) {
+    super(400,`La especialidad ${id} ya existe` );
+  }
+}
+
 export class PracticaAlredyExists extends MedicoError {
   constructor(id) {
     super(400,`La practica ${id} ya existe` );
