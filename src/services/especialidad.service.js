@@ -30,14 +30,27 @@ export default class EspecialidadService {
             })
     }
 
-    existenLasPracticas(practicas){
-         if(!practicas || practicas.length === 0)
+    existenLasPracticas(practicas) {
+        if (!practicas || practicas.length === 0)
             return Promise.resolve(true)
-        
+
         const ids = practicas.map(p => p._id);
         return this.practicaService.findPracticasByIds(ids)
-        .then(((practicasBd) => {
-            return practicasBd.length === practicas.length
-        }))
+            .then(((practicasBd) => {
+                return practicasBd.length === practicas.length
+            }))
+    }
+
+    postNuevaPractica(idEspecialidad, dataPractica) {
+        return  this.findEspecialidad(idEspecialidad)
+        .then((especialidad) =>{
+            if (!especialidad)
+                throw new EspecialidadNotFound(idEspecialidad)
+
+            return this.practicaService.findPractica(dataPractica._id)
+            .then(() => {
+                return this.especialidadRepository.agregarPractica(idEspecialidad, dataPractica)
+             })
+         }) 
     }
 }

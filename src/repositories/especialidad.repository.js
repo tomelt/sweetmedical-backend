@@ -12,18 +12,35 @@ export default class EspecialidadRepository {
                 return this.toDTO(especialidad)
             })
     }
+
     findEspecialidades() {
         return this.especialidadModel.find()
-            .then((especialidades) =>{
+            .then((especialidades) => {
                 return especialidades.map(e => this.toDTO(e))
             });
     }
 
     findEspecialidad(idEspecialidad) {
-        return this.especialidadModel.findById(idEspecialidad)
+        return this.especialidadModel
+        .findById(idEspecialidad)
+        .populate("practicas", "nombre")
         .then((especialidad) => {
-            return this.toDTO(especialidad)
-        });
+                return this.toDTO(especialidad)
+            });
+    }
+
+    agregarPractica(idEspecialidad, dataPractica) {
+        return this.especialidadModel.findByIdAndUpdate(
+            idEspecialidad,
+            {
+                $addToSet: {
+                    practicas: dataPractica._id
+                }
+            },
+            {
+                new: true
+            }
+        );
     }
 
     toDTO(especialidad) {

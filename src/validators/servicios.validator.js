@@ -11,11 +11,14 @@ export default class ServiciosValidador {
     });
 
     practicaSchema = z.object({
-    nombre: z.string().trim().min(1),
-    costo: z.number().positive(),
-    codigo: z.number().int().positive(),
-    duracionTurnoEnMins: z.number().int().positive()
-});
+        nombre: z.string().trim().min(1),
+        codigo: z.number().int().positive(),
+    });
+
+    nuevaPracticaSchema = z.object({
+        _id: z.string(),
+        nombre: z.string()
+    });
 
     validarEspecialidad(unaEspecialidad) {
         const resultadoEspecialidad = this.especialidadSchema.safeParse(unaEspecialidad);
@@ -27,6 +30,14 @@ export default class ServiciosValidador {
 
     validarPractica(unaPractica) {
         const resultadoPractica = this.practicaSchema.safeParse(unaPractica);
+        if (!resultadoPractica.success) {
+            throw new InvalidPracticaError(unaPractica);
+        }
+        return resultadoPractica.data;
+    }
+
+    validarNuevaPractica(unaPractica) {
+        const resultadoPractica = this.nuevaPracticaSchema.safeParse(unaPractica);
         if (!resultadoPractica.success) {
             throw new InvalidPracticaError(unaPractica);
         }
