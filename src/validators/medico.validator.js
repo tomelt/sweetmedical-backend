@@ -5,7 +5,7 @@ import { modificacionPracticaSchema } from '../schemas/zodSchemas/modificacionPr
 import { InvalidPractica, InvalidSedeError } from '../errors/medico.errores.js';
 import { especialidadSchema } from "../schemas/zodSchemas/especialidad.schema.js";
 import { InvalidEspecialidadError } from "../errors/servicio.errores.js";
-import { practicaSchema } from "../schemas/bdSchemas/practica.schema.js";
+import { practicaSchema } from "../schemas/zodSchemas/practica.schema.js";
 
 export default class MedicoValidator {
   validarMedico(unMedico) {
