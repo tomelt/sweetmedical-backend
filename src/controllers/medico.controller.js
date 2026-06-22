@@ -58,6 +58,7 @@ export default class MedicoController {
     
     //SERVICIOS -----------------------------------------------------------------------------------------------------
     createEspecialidad(req, res, next) {
+        const data = this.medicoValidator.validarEspecialidad(req.body);
         return this.medicoService.createEspecialidad(req.params.id, req.body)
             .then((especialidad) => res.status(201).json(especialidad))
             .catch(next);
@@ -83,6 +84,7 @@ export default class MedicoController {
 
     //PRACTICAS
     createPractica(req, res, next) {
+        const data = this.medicoValidator.validarPractica(req.body);
         return this.medicoService.createPractica(req.params.id, req.body)
             .then((practica) => res.status(201).json(practica))
             .catch(next);

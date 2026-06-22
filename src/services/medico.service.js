@@ -5,22 +5,30 @@ import { EspecialidadNotFound, InvalidPractica, PracticaAlredyExists, PracticaNo
 import EspecialidadService from "./especialidad.service.js";
 import PracticaService from "./practica.service.js";
 import Especialidad from "../models/especialidad.model.js";
+import SedeService from "./sede.service.js";
 
 export default class MedicoService {
     constructor({
         medicoRepository = new MedicoRepository(),
         especialidadService = new EspecialidadService(),
-        practicaService = new PracticaService() }
+        practicaService = new PracticaService(),
+        sedeService = new SedeService() }
         = {}) {
         this.medicoRepository = medicoRepository;
         this.especialidadService = especialidadService;
         this.practicaService = practicaService;
+        this.sedeService = sedeService;
     }
     
-    //MEDICO ---------------------------------------------------------------------------
+    //MEDICO -----------------------------------------------------------------------------------------------------------------------------
     create(data) {
         return this.validarExistencia(data.matricula)
             .then(() => this.medicoRepository.create(data));
+    }
+    
+    delete(idMedico) {
+        return this.validarExistenciaId(idMedico)
+            .then(() => this.medicoRepository.delete(idMedico));
     }
 
     validarExistenciaId(idMedico) {
@@ -31,11 +39,6 @@ export default class MedicoService {
         });
     }
 
-    delete(idMedico) {
-        return this.validarExistenciaId(idMedico)
-            .then(() => this.medicoRepository.delete(idMedico));
-    }
-
     validarExistencia(matricula) {
         return this.medicoRepository.findByMatricula(matricula)
             .then(medico => {
@@ -43,25 +46,27 @@ export default class MedicoService {
         });
     }
 
+    // DISPONIBILIDADES -------------------------------------------------------------------------------------------------------------------
     createDisponibilidad(idMedico, data) {
-        return this.medicoRepository.findMedicoById(idMedico)
+        return this.validarExistenciaId(idMedico)
         .then((medico) => {
-            if (!medico) throw new MedicoNotFound(idMedico);
-            //TODO validar sede
-            const nuevaDisponibilidad = new DisponibilidadHoraria(data.diaSemana, data.horaDesde, data.horaHasta, data.sede);
-            medico.agregarDisponibilidad(nuevaDisponibilidad);
-            return this.medicoRepository.update(medico);
+            return this.sedeService.validarSede(data.sedeId)
+            .then((sede) => {
+                const nuevaDisponibilidad = new DisponibilidadHoraria(data.diaSemana, data.horaDesde, data.horaHasta, data.sedeId);
+                medico.agregarDisponibilidad(nuevaDisponibilidad);
+                return this.medicoRepository.update(medico);
+            })
+            .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
         })
-        .then(medicoGuardado => medicoGuardado.disponibilidades.at(-1));
     }
 
     deleteDisponibilidad(idMedico, idDisponibilidad) {
         return this.medicoRepository.findMedicoById(idMedico)
             .then((medico) => {
-            if (!medico) throw new MedicoNotFound(idMedico);
-            medico.eliminarDisponibilidad(idDisponibilidad);
-            return this.medicoRepository.update(medico);
-        });
+                if (!medico) throw new MedicoNotFound(idMedico);
+                medico.eliminarDisponibilidad(idDisponibilidad);
+                return this.medicoRepository.update(medico);
+            });
     }
 
     findAllDisponibilidades(idMedico, filtros = {}) {
@@ -99,7 +104,7 @@ export default class MedicoService {
         });
     }
 
-    //SERVICIOS ------------------------------------------------------------------------
+    //SERVICIOS --------------------------------------------------------------------------------------------------------------------------
     createEspecialidad(medicoId, especialidadId) {
         return this.medicoRepository.findMedicoById(medicoId)
             .then((medico) => {

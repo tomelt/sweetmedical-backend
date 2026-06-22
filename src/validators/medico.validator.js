@@ -3,6 +3,9 @@ import { InvalidMedicoError } from "../errors/medico.errores.js";
 import { sedeSchema } from '../schemas/zodSchemas/sede.schema.js';
 import { modificacionPracticaSchema } from '../schemas/zodSchemas/modificacionPractica.schema.js';
 import { InvalidPractica, InvalidSedeError } from '../errors/medico.errores.js';
+import { especialidadSchema } from "../schemas/zodSchemas/especialidad.schema.js";
+import { InvalidEspecialidadError } from "../errors/servicio.errores.js";
+import { practicaSchema } from "../schemas/bdSchemas/practica.schema.js";
 
 export default class MedicoValidator {
   validarMedico(unMedico) {
@@ -28,4 +31,21 @@ export default class MedicoValidator {
     }
     return resultadoPractica.data;
   }
-}
+
+  validarEspecialidad(unaEspecialidad){
+    const resultadoEspecialidad = especialidadSchema.safeParse(unaEspecialidad);
+    if (!resultadoEspecialidad.success) {
+      throw new InvalidEspecialidadError(unaEspecialidad);
+    }
+    return resultadoEspecialidad.data;
+  }
+
+  validarPractica(unaPractica){
+    const resultadoPractica = practicaSchema.safeParse(unaPractica);
+    if (!resultadoPractica.success) {
+      throw new InvalidPractica(unaPractica);
+    }
+    return resultadoPractica.data;
+  }
+  }
+

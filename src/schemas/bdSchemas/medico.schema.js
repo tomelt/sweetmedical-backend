@@ -1,39 +1,57 @@
 import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
-import { disponibilidadSchema }  from "../bdSchemas/disponibilidad.schema.js";
+import { disponibilidadSchema } from "../bdSchemas/disponibilidad.schema.js";
 import { number } from "zod";
 
 export const medicoSchema = new mongoose.Schema({
-    nombre: { type: String, required: true },
-    matricula: { type: String, required: true },
-    disponibilidades: [disponibilidadSchema],
-    especialidades: {
-        type: [ {
-            _id: mongoose.Schema.Types.ObjectId,
-            nombre: String,
-            eliminado: {
-                type: Boolean,
-                default: false
-            }
-        } ],
+    nombre: {
+        type: String,
+        required: true
+    },
+
+    matricula: {
+        type: String,
+        required: true
+    },
+
+    disponibilidades: {
+        type: [disponibilidadSchema],
         default: []
     },
-    practicas: {
-       type: [{
-        _id: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Practica"
-        },
-        nombre: { type: String, required: true },
-        duracionTurnoEnMins: { type: Number, required: true },
-        costo: { type: Number, required: true },
-        codigo: { type: Number, required: true },
-        eliminado: {
-                type: Boolean,
-                default: false
-            }
-        }]
+
+    especialidades: {
+        type: [{
+            especialidad: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Especialidad",
+                required: true
+            },
+            eliminado: { type: Boolean, default: false }
+        }],
+        default: []
     },
+
+    practicas: {
+        type: [{
+            practica: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Practica",
+                required: true
+            },
+            especialidad: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Especialidad",
+                required: true
+            },
+            nombre: { type: String, required: true },       
+            codigo: { type: Number, required: true },      
+            duracionTurnoEnMins: { type: Number, required: true },
+            costo: { type: Number, required: true },
+            eliminado: { type: Boolean, default: false }
+        }],
+        default: []
+    },
+
     eliminado: {
         type: Boolean,
         default: false

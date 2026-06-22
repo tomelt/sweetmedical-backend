@@ -7,7 +7,7 @@ export default class MedicoRepository {
         this.disponibilidadModel = DisponibilidadModel;
     }
 
-    //MEDICO --------------------------------------------------------------
+    //MEDICO ---------------------------------------------------------------------------------------------------------------------------------
     create(medico) {
         return this.medicoModel.create(medico)
             .then((medico) => {
@@ -53,18 +53,17 @@ export default class MedicoRepository {
         return this.medicoModel.findByIdAndDelete(id);
     }
 
-    findAllDisponibilidades(idMedico) {
-        return this.findMedicoById(idMedico).populate("disponibilidades.sede");
-    }
-
     createDisponibilidad(disponibilidad) {
         return this.disponibilidadModel.create(disponibilidad).then(disponibilidad => {
             return disponibilidad;
         })
+    } // SE PUEDE ELIMINAR XQ SE USA UPDATE??
+
+    findAllDisponibilidades(idMedico) {
+        return this.findMedicoById(idMedico).populate("disponibilidades.sede");
     }
 
-    //SERVICIOS ---------------------------------------------------------------
-
+    //SERVICIOS -----------------------------------------------------------------------------------------------------------------------------
     addEspecialidad(medicoId, especialidad) {
         return this.medicoModel.findByIdAndUpdate(
             medicoId,
