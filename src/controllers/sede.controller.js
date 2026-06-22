@@ -26,7 +26,7 @@ export default class SedeController {
     get(req, res, next) {
         return this.sedeService
             .findAll()
-            .then(() => res.status(200).send())
+            .then((sedes) => res.status(200).send(sedes))
             .catch(next);
     }
 }
