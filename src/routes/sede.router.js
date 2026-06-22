@@ -33,7 +33,8 @@ const router = express.Router();
  */
 router
   .route("/")
-  .post((req, res, next) => sedeController.create(req, res, next));
+  .post((req, res, next) => sedeController.create(req, res, next))
+  .get((req, res, next) => sedeController.get(req, res, next));
 
 /**
  * @swagger

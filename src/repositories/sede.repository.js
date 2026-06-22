@@ -17,4 +17,8 @@ export default class SedeRepository{
     findById(sedeId) {
         return this.sedeModel.findById(sedeId);
     }
+
+    findAll(){
+        return this.sedeModel.find()
+    }
 }
