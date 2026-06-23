@@ -73,7 +73,7 @@ export class EspecialidadNotFound extends MedicoError {
 }
 
 export class InvalidPractica extends MedicoError {
-  constructor(pracitca) {
+  constructor(practica) {
     super(400,`La practica ${practica} inválida` );
   }
 }
