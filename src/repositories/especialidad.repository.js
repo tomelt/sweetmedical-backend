@@ -14,7 +14,7 @@ export default class EspecialidadRepository {
     }
 
     findEspecialidades() {
-        return this.especialidadModel.find()
+        return this.especialidadModel.find().populate('practicas')
             .then((especialidades) => {
                 return especialidades.map(e => this.toDTO(e))
             });
@@ -22,9 +22,9 @@ export default class EspecialidadRepository {
 
     findEspecialidad(idEspecialidad) {
         return this.especialidadModel
-        .findById(idEspecialidad)
-        .populate("practicas", "nombre")
-        .then((especialidad) => {
+            .findById(idEspecialidad)
+            .populate("practicas", "nombre")
+            .then((especialidad) => {
                 return this.toDTO(especialidad)
             });
     }
@@ -47,7 +47,11 @@ export default class EspecialidadRepository {
         return {
             _id: especialidad._id,
             nombre: especialidad.nombre,
-            practicas: especialidad.practicas
+            practicas: especialidad.practicas.map(p => ({
+                id: p._id,
+                nombre: p.nombre,
+                codigo: p.codigo
+            }))
         }
     }
 }
