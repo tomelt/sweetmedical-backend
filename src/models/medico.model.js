@@ -63,7 +63,7 @@ export default class Medico {
       disponibilidadActualizado.diaSemana ?? disponibilidad.diaSemana,
       disponibilidadActualizado.horaDesde ?? disponibilidad.horaDesde,
       disponibilidadActualizado.horaHasta ?? disponibilidad.horaHasta,
-      disponibilidadActualizado.sede ?? disponibilidad.sede,
+      disponibilidadActualizado.sedeId ?? disponibilidad.sedeId,
     );
 
     this.validarHorarios(disponibilidadNueva, idDisponibilidad);
