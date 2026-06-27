@@ -109,7 +109,7 @@ export default class MedicoService {
     createEspecialidad(medicoId, especialidadId) {
         return this.validarExistenciaId(medicoId)
             .then((medico) => {
-                const yaExiste = medico.especialidades.find(e => e.especialidad._id.toString() === especialidadId)
+                const yaExiste = medico.especialidades.find(e => e.especialidad._id.toString() === especialidadId  && !e.eliminado)
                 if (yaExiste)
                     throw new EspecialidadAlredyExists(especialidadId)
 
@@ -130,7 +130,7 @@ export default class MedicoService {
     getEspecialidad(medicoId, especialidadId) {
         return this.validarExistenciaId(medicoId)
             .then((medico) => {
-                const especialidad = medico.especialidades.find(e => e.especialidad._id.toString() === especialidadId)
+                const especialidad = medico.especialidades.find(e => e.especialidad._id.toString() === especialidadId  && !e.eliminado)
                 if (!especialidad)
                     throw new EspecialidadNotFound(especialidadId)
 
@@ -138,7 +138,6 @@ export default class MedicoService {
             })
     }
 
-    //REVISARRRRR
     deleteEspecialidad(medicoId, especialidadId) {
         return this.validarExistenciaId(medicoId)
             .then(() => {
@@ -146,7 +145,9 @@ export default class MedicoService {
                     .then((med) => {
                         if (!med)
                             throw new EspecialidadNotFound(especialidadId)
-                        return med
+                        
+                        return this.medicoRepository.deletePracticasByEspecialidad(medicoId, especialidadId);
+
                     })
 
             })
@@ -156,7 +157,7 @@ export default class MedicoService {
         return this.validarExistenciaId(medicoId)
             .then((medico) => {
 
-                const yaExiste = medico.practicas.find(p => p._id.toString() === data.practicaId)
+                const yaExiste = medico.practicas.find(p => p._id.toString() === data.practicaId && !p.eliminado)
                 if (yaExiste)
                     throw new PracticaAlredyExists(data.practicaId)
 
@@ -186,7 +187,7 @@ export default class MedicoService {
     getPractica(medicoId, practicaId) {
         return this.validarExistenciaId(medicoId)
             .then((medico) => {
-                const practica = medico.practicas.find(p => p._id.toString() === practicaId)
+                const practica = medico.practicas.find(p => p._id.toString() === practicaId && !p.eliminado)
                 if (!practica)
                     throw new PracticaNotFound(practicaId)
 
@@ -197,7 +198,7 @@ export default class MedicoService {
     updatePractica(medicoId, practicaId, nuevaPractica) {
         return this.validarExistenciaId(medicoId)
             .then((medico) => {
-                const existe = medico.practicas.find(p => p._id.toString() === practicaId);
+                const existe = medico.practicas.find(p => p._id.toString() === practicaId && !p.eliminado);
                 if (!existe)
                     throw new PracticaNotFound(practicaId);
 
