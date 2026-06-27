@@ -24,4 +24,9 @@ export default class SedeService {
                 return sede;
             });
     }
+
+    findAll() {
+        return this.sedeRepository.findAll()
+    }
+
 }

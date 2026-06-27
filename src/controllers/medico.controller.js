@@ -8,7 +8,7 @@ export default class MedicoController {
         this.medicoValidator = new MedicoValidator();
         this.disponibilidadValidator = new ZodDisponibilidadValidator();
     }
-    //MEDICO ----------------------------------------------------------------------
+    //MEDICO ------------------------------------------------------------------------------------------------------------------------------
     createMedico(req, res, next) {
         const data = this.medicoValidator.validarMedico(req.body);
         return this.medicoService
@@ -24,7 +24,7 @@ export default class MedicoController {
             .catch(next);
     }
     
-    //DISPONIBILIDAD ---------------------------------------------------------------
+    //DISPONIBILIDAD ------------------------------------------------------------------------------------------------------------------------
     createDisponibilidad(req, res, next) {
         return this.disponibilidadValidator.validarDisponibilidad(req.body)
             .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
@@ -56,9 +56,10 @@ export default class MedicoController {
         .catch(next);
     }
     
-    //SERVICIOS -----------------------------------------------------------------------
+    //SERVICIOS -----------------------------------------------------------------------------------------------------
     createEspecialidad(req, res, next) {
-        return this.medicoService.createEspecialidad(req.params.id, req.body)
+        const data = this.medicoValidator.validarEspecialidad(req.body);
+        return this.medicoService.createEspecialidad(req.params.id, data)
             .then((especialidad) => res.status(201).json(especialidad))
             .catch(next);
     }
@@ -83,6 +84,7 @@ export default class MedicoController {
 
     //PRACTICAS
     createPractica(req, res, next) {
+        const data = this.medicoValidator.validarPractica(req.body);
         return this.medicoService.createPractica(req.params.id, req.body)
             .then((practica) => res.status(201).json(practica))
             .catch(next);

@@ -1,32 +1,33 @@
-import {MedicoModel} from "../schemas/bdSchemas/medico.schema.js";
-import {DisponibilidadModel} from "../schemas/bdSchemas/disponibilidad.schema.js";
-
+import { MedicoModel } from "../schemas/bdSchemas/medico.schema.js";
 export default class MedicoRepository {
     constructor() {
         this.medicoModel = MedicoModel;
-        this.disponibilidadModel = DisponibilidadModel;
     }
 
-    //MEDICO --------------------------------------------------------------
+    //MEDICO ---------------------------------------------------------------------------------------------------------------------------------
     create(medico) {
-        return this.medicoModel.create(medico)
-            .then((medico) => {
-                return (medico)
-            });
+        return this.medicoModel.create(medico);
     }
 
     delete(medicoId) {
-        return this.medicoModel.findByIdAndUpdate(medicoId, {eliminado: true})
+        return this.medicoModel.findByIdAndUpdate(medicoId, { eliminado: true })
     }
 
     findMedicoById(id) {
         return this.medicoModel.findById(id)
-            .populate('disponibilidades.sede');
+            .populate('disponibilidades.sede')
+            .populate({
+                path: 'especialidades.especialidad',
+                populate: {
+                    path: 'practicas' 
+                }
+            });
     }
 
     findAll() {
-        return this.medicoModel.find({eliminado: false})
-            .populate("disponibilidades.sede");
+        return this.medicoModel.find({ eliminado: false })
+            .populate("disponibilidades.sede")
+            .populate('especialidades.especialidad');
     }
 
     atiendePractica(idMedico, idPractica) { // para turno service
@@ -38,45 +39,29 @@ export default class MedicoRepository {
     }
 
     update(medico) {
-        return this.medicoModel.findByIdAndUpdate(medico.id, medico, {returnDocument: 'after'}).populate("disponibilidades.sede");
+        return this.medicoModel.findByIdAndUpdate(medico.id, medico, { new: true }).populate("disponibilidades.sede");
     }
 
     findByMatricula(matricula) {
-        return this.medicoModel.findOne({matricula});
-    }
-
-    create(medico) {
-        return this.medicoModel.create(medico);
-    }
-
-    delete(id) {
-        return this.medicoModel.findByIdAndDelete(id);
+        return this.medicoModel.findOne({ matricula });
     }
 
     findAllDisponibilidades(idMedico) {
-        return this.findMedicoById(idMedico).populate("disponibilidades.sede");
+        return this.findMedicoById(idMedico);
     }
 
-    createDisponibilidad(disponibilidad) {
-        return this.disponibilidadModel.create(disponibilidad).then(disponibilidad => {
-            return disponibilidad;
-        })
-    }
-
-    //SERVICIOS ---------------------------------------------------------------
-
-    addEspecialidad(medicoId, especialidad) {
+    //SERVICIOS -----------------------------------------------------------------------------------------------------------------------------
+    addEspecialidad(medicoId, especialidadId) {
         return this.medicoModel.findByIdAndUpdate(
             medicoId,
             {
                 $addToSet: {
                     especialidades: {
-                        _id: especialidad._id,
-                        nombre: especialidad.nombre
+                        especialidad: especialidadId,
                     }
                 }
             },
-            {new: true}
+            { new: true }
         )
     }
 
@@ -84,16 +69,15 @@ export default class MedicoRepository {
         return this.medicoModel.findOneAndUpdate(
             {
                 _id: medicoId,
-                "especialidades._id": especialidadId
+                "especialidades.especialidad": especialidadId
             },
             {
                 $set: {
                     "especialidades.$.eliminado": true
                 }
             },
-            {new: true}
+            { new: true }
         );
-
     }
 
     addPractica(medicoId, practicaBd) {
@@ -104,7 +88,7 @@ export default class MedicoRepository {
                     practicas: practicaBd
                 }
             },
-            {new: true}
+            { new: true }
         )
     }
 
@@ -120,10 +104,6 @@ export default class MedicoRepository {
             set["practicas.$.costo"] = nuevaPractica.costo;
         }
 
-        if (nuevaPractica.codigo !== undefined) {
-            set["practicas.$.codigo"] = nuevaPractica.codigo;
-        }
-
         return this.medicoModel.findOneAndUpdate(
             {
                 _id: medicoId,
@@ -132,7 +112,7 @@ export default class MedicoRepository {
             {
                 $set: set
             },
-            {new: true}
+            { new: true }
         );
     }
 
@@ -147,7 +127,7 @@ export default class MedicoRepository {
                     "practicas.$.eliminado": true
                 }
             },
-            {new: true}
+            { new: true }
         );
     }
 
