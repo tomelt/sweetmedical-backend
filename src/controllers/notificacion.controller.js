@@ -6,31 +6,22 @@ export class NotificacionController{
     this.notificacionService = notificacionService;
    }
     
+    //Resuelvo que sean promises y no try and catch
+
     // GET Notificaciones
-    
     getNotificaciones(req, res, next) {
-        try {
-            const filtros = notificacionValidator.validarFiltroNotificacion(req.query);
-            return this.notificacionService
-            .getNotificaciones(req.params.usuarioId, filtros)
-            .then((notificaciones) => res.status(200).json(notificaciones))
-            .catch(next);
-        } catch (error) {
-        next(error);
-        }
-    } 
+        return this.notificacionValidator.validarFiltroNotificacion(req.query)
+        .then((filtros) => this.notificacionService.getNotificaciones(req.params.usuarioId, filtros))
+        .then((notificaciones) => res.status(200).json(notificaciones))
+        .catch(next);
+    }
 
     // POST notificaciones
     createNotificacion(req, res, next) {
-        try {
-            const data = notificacionValidator.validarNotificacion(req.body);
-            return this.notificacionService
-            .createNotificacion(req.params.usuarioId, data)
-            .then((notificacion) => res.status(201).json(notificacion))
-            .catch(next);
-        } catch (error) {
-            next(error);
-        }
+        return this.notificacionValidator.validarNotificacion(req.body)
+        .then((data) => this.notificacionService.createNotificacion(req.params.usuarioId, data))
+        .then((notificacion) => res.status(201).json(notificacion))
+        .catch(next);
     }
 
     //PATCH LEIDA

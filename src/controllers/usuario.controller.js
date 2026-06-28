@@ -1,9 +1,11 @@
 import UsuarioService from "../services/usuario.service.js";
+import UsuarioValidator from "../validators/usuario.validator.js";
 
 export default class UsuarioController{
 
     constructor({usuarioService = new UsuarioService()} = {}){
         this.usuarioService = usuarioService;
+        this.usuarioValidator = new UsuarioValidator();
     }
 
     getUsuarios(req, res, next){
@@ -13,7 +15,8 @@ export default class UsuarioController{
     }
 
     createUsuario(req, res, next){
-        return this.usuarioService.create(req.body)
+        const data = this.usuarioValidator.validarUsuario(req.body)
+        return this.usuarioService.create(data)
         .then(usuario => res.status(201).json(usuario))
         .catch(next);
     }
@@ -35,7 +38,5 @@ export default class UsuarioController{
         .then(() => res.sendStatus(204))
         .catch(next);
     }
-
-
 
 }

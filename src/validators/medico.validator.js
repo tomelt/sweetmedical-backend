@@ -47,5 +47,5 @@ export default class MedicoValidator {
     }
     return resultadoPractica.data;
   }
-  }
+}
 
