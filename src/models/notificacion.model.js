@@ -9,6 +9,19 @@ export class Notificacion{
         this.leida = leida
     }
 
+    toDTO(notificacion) {
+        return {
+            id: this.id,
+            destinatario: this.destinatario,
+            remitente: this.remitente,
+            mensaje: this.mensaje,
+            leida: this.leida,
+            fechaHoraCreacion: this.fechaHoraCreacion,
+            fechaHoraLeida: this.fechaHoraLeida,
+        };
+    }
+
+
     marcarComoLeida(){
         this.leida = true
         this.fechaHoraLeida = new Date()

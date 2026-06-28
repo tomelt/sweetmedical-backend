@@ -1,8 +1,10 @@
 import PacienteService from "../services/paciente.service.js";
+import PacienteValidator from "../validators/paciente.validator.js";
 
 export default class PacienteController {
     constructor({pacienteService = new PacienteService()} = {}) {
         this.pacienteService = pacienteService;
+        this.pacienteValidator = new PacienteValidator();
     }
 
     getPacientes(req, res, next) {
@@ -12,7 +14,8 @@ export default class PacienteController {
     }
 
     createPaciente(req, res, next) {
-        return this.pacienteService.createPaciente(req.body)
+        const data = this.pacienteValidator.validarPaciente(req.body);
+            return this.pacienteService.createPaciente(data)
             .then(paciente => res.status(201).json(paciente))
             .catch(next);
     }

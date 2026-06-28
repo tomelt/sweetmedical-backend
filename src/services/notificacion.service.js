@@ -7,18 +7,6 @@ export class NotificacionService{
         this.notificacionRepository = notificacionRepository;
     }
 
-    toDTO(notificacion) {
-        return {
-            id: notificacion.id || notificacion._id,
-            destinatario: notificacion.destinatario,
-            remitente: notificacion.remitente,
-            mensaje: notificacion.mensaje,
-            leida: notificacion.leida,
-            fechaHoraCreacion: notificacion.fechaHoraCreacion,
-            fechaHoraLeida: notificacion.fechaHoraLeida,
-        };
-    }
-
     getNotificaciones(idUsuario, filtros ={}){
         return this.notificacionRepository.findByDestinatario(idUsuario, filtros)
         .then((notificaciones) => notificaciones.map((notificacion) => this.toDTO(notificacion)))
@@ -32,22 +20,21 @@ export class NotificacionService{
             data.mensaje,
         )
         return this.notificacionRepository.save(notificacion)
-        .then((notificacionGuardada) => this.toDTO(notificacionGuardada))
-    
+            .then((notificacionGuardada) => this.toDTO(notificacionGuardada))
     }
 
-  updateNotificacion(idUsuario, idNotificacion) {
-    return this.notificacionRepository
-      .findByIdAndDestinatario(idNotificacion, idUsuario)
-      .then((notificacion) => {
-        if (!notificacion) {
-          throw new NotificacionNotFound(idNotificacion);
-        }
+    updateNotificacion(idUsuario, idNotificacion) {
+      return this.notificacionRepository
+        .findByIdAndDestinatario(idNotificacion, idUsuario)
+        .then((notificacion) => {
+          if (!notificacion) {
+            throw new NotificacionNotFound(idNotificacion);
+          }
 
-        notificacion.marcarComoLeida();
+          notificacion.marcarComoLeida();
 
-        return this.notificacionRepository.update(notificacion);
-      })
-      .then((notificacionActualizada) => this.toDTO(notificacionActualizada))
-  }
+          return this.notificacionRepository.update(notificacion);
+        })
+        .then((notificacionActualizada) => this.toDTO(notificacionActualizada))
+    }
 }
