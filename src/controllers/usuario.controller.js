@@ -8,6 +8,21 @@ export default class UsuarioController{
         this.usuarioValidator = new UsuarioValidator();
     }
 
+    login(req, res, next) {
+        const { nombreUsuario, contrasenia } = req.body;
+        return this.usuarioService.login(nombreUsuario, contrasenia)
+            .then(usuario => {
+                const token = jwt.sign(
+                    { id: usuario._id, rol: usuario.rol, nombre: usuario.nombreUsuario },
+                    process.env.JWT_SECRET,
+                    { expiresIn: '8h' }
+                );
+                res.status(200).json({ token });
+            })
+            .catch(next);
+    }
+
+
     getUsuarios(req, res, next){
         return this.usuarioService.findAll()
         .then(usuarios => res.status(200).json(usuarios))
