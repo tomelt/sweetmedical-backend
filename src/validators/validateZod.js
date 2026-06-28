@@ -10,7 +10,7 @@ import {
   InvalidDisponibilidadError,
   InvalidadDiaDeSemanaError,
   InvalidId,
-} from "../errors/medico.errores.js";
+} from "../errors/medico.errors.js";
 
 export class ValidateZod {
   constructor() {}
