@@ -13,6 +13,7 @@ export default class PracticaRepository {
                 return this.toDTO(practica)
             });
     }
+
     findPracticas() {
         return this.practicaModel.find()
             .then((practicas) => {
@@ -24,13 +25,19 @@ export default class PracticaRepository {
         return this.practicaModel.findById(idPractica)
             .then((practica) => {
                 if (!practica) return null;
-                
+
                 return this.toDTO(practica)
             });;
     }
 
     findPracticasByIds(idsPracticas) {
         return this.practicaModel.find({ _id: { $in: idsPracticas } });
+    }
+
+    findPracticaByNombreOrCodigo(nombre, codigo) {
+        return PracticaModel.findOne({
+            $or: [{ nombre }, { codigo }]
+        });
     }
 
     toDTO(practica) {

@@ -7,7 +7,6 @@ export default class EspecialidadController {
         this.serviciosValidador = new ServiciosValidador();
     }
 
-    /* NOMBRE + [PRACTICAS: ID]*/
     createEspecialidad(req, res, next){
         const dataEspecialidad = this.serviciosValidador.validarEspecialidad(req.body);
         return this.especialidadService
@@ -30,7 +29,6 @@ export default class EspecialidadController {
             .catch(next);
     }
 
-    // ID
     postNuevaPractica(req, res, next){
         const dataPractica = this.serviciosValidador.validarNuevaPractica(req.body);
         return this.especialidadService
