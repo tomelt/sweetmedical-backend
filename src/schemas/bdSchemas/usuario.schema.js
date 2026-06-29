@@ -19,7 +19,7 @@ const UsuarioSchema = new mongoose.Schema({
     }
 }, {
     timestamps: true,
-    collection: 'Usuario'
+    collection: 'usuarios'  //Tenia este typo de la base (quizas era solo la mia ver)
 });
 
 UsuarioSchema.loadClass(Usuario);
