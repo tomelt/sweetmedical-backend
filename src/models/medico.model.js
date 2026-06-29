@@ -20,6 +20,7 @@ export default class Medico {
   toDto() {
     return {
       id: this.id,
+      usuario: this.usuario,
       matricula: this.matricula,
       nombre: this.nombre,
       //DTOS?

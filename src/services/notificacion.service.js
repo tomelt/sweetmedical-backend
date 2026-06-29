@@ -9,7 +9,7 @@ export class NotificacionService{
 
     getNotificaciones(idUsuario, filtros ={}){
         return this.notificacionRepository.findByDestinatario(idUsuario, filtros)
-        .then((notificaciones) => notificaciones.map((notificacion) => this.toDTO(notificacion)))
+        .then((notificaciones) => notificaciones.map((notificacion) => notificacion.toDTO()))
     }
 
     createNotificacion(idUsuario, data){
@@ -20,7 +20,7 @@ export class NotificacionService{
             data.mensaje,
         )
         return this.notificacionRepository.save(notificacion)
-            .then((notificacionGuardada) => this.toDTO(notificacionGuardada))
+            .then((notificacionGuardada) => notificacionGuardada.toDTO())
     }
 
     updateNotificacion(idUsuario, idNotificacion) {
@@ -35,6 +35,6 @@ export class NotificacionService{
 
           return this.notificacionRepository.update(notificacion);
         })
-        .then((notificacionActualizada) => this.toDTO(notificacionActualizada))
+        .then((notificacionActualizada) => notificacionActualizada.toDTO())
     }
 }

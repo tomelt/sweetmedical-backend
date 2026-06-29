@@ -31,6 +31,14 @@ export default class MedicoService {
             .then(() => this.medicoRepository.delete(idMedico));
     }
 
+    getByUsuarioId(usuarioId) {
+    return this.medicoRepository.findByUsuarioId(usuarioId)
+        .then(medico => {
+            if (!medico) throw new MedicoError(404, `Medico no encontrado`);
+            return medico;
+        });
+    }
+
     validarExistenciaId(idMedico) {
         return this.medicoRepository.findMedicoById(idMedico)
             .then(medico => {
