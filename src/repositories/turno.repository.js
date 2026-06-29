@@ -107,4 +107,10 @@ export default class TurnoRepository {
         return this.turnoModel.create(turnoData)
             .then(t => t.populate("medico paciente sede practica"));
     }
+
+    findByMedicoId(medicoId) {
+    return this.turnoModel.find({ medico: medicoId })
+        .populate('paciente medico sede practica')
+        .then(docs => docs.map(doc => this.toModel(doc)));
+}
 }

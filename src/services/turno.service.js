@@ -155,5 +155,9 @@ export default class TurnoService {
             .then(turnos => turnos.length > 0);
     }
 
+    getTurnosMedico(medicoId) {
+    return this.turnoRepository.findByMedicoId(medicoId);
+    }
+
 
 }
