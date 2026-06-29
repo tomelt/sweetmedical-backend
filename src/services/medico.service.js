@@ -48,6 +48,10 @@ export default class MedicoService {
             });
     }
 
+    findAll() {
+        return this.medicoRepository.findAll();
+    }
+
     validarExistencia(matricula) {
         return this.medicoRepository.findByMatricula(matricula)
             .then(medico => {
