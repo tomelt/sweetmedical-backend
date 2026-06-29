@@ -21,9 +21,27 @@ export default class MedicoService {
     }
 
     //MEDICO -----------------------------------------------------------------------------------------------------------------------------
-    create(data) {
+ /*   create(data) {
         return this.validarExistencia(data.matricula)
             .then(() => this.medicoRepository.create(data));
+    }*/
+
+    create(data) {
+        // Validar que los datos requeridos existan
+        const required = ['usuario', 'matricula', 'nombre'];
+        const missing = required.filter(field => !data[field]);
+        
+        if (missing.length > 0) {
+            throw new MedicoError(400, `Faltan datos obligatorios: ${missing.join(', ')}`);
+        }
+
+        return this.medicoRepository.create(data)
+            .then(result => {
+            return result;
+        })
+        .catch(error => {
+            throw error;
+        });;
     }
 
     delete(idMedico) {

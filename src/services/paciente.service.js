@@ -35,6 +35,7 @@ export default class PacienteService {
             });
     }
 
+    /*
     createPaciente(data) {
         return this.usuarioRepository
             .findById(data.usuario)
@@ -47,6 +48,41 @@ export default class PacienteService {
             .catch(error => {
                 if (error.code === 11000) { // código de duplicate key en MongoDB
                     throw new PacienteError(400, "Este usuario ya tiene un paciente asociado");
+                }
+                throw new DatabaseError("Error creando paciente", error);
+            });
+    }*/
+    createPaciente(data) {
+        // Validar que los datos requeridos existan
+        const required = ['usuario', 'dni', 'nombre', 'apellido'];
+        const missing = required.filter(field => !data[field]);
+        
+        if (missing.length > 0) {
+            throw new PacienteError(400, `Faltan datos obligatorios: ${missing.join(', ')}`);
+        }
+
+        return this.usuarioRepository
+            .findById(data.usuario)
+            .then(usuario => {
+                if (!usuario) {
+                    throw new UsuarioNotFound(data.usuario);
+                }
+                
+                // Validar que el DNI no esté duplicado
+                return this.pacienteRepository.findByDni(data.dni)
+                    .then(existente => {
+                        if (existente) {
+                            throw new PacienteError(400, 'Ya existe un paciente con ese DNI');
+                        }
+                        return this.pacienteRepository.create(data);
+                    });
+            })
+            .catch(error => {
+                if (error.code === 11000) {
+                    throw new PacienteError(400, "Este usuario ya tiene un paciente asociado");
+                }
+                if (error instanceof PacienteError || error instanceof UsuarioNotFound) {
+                    throw error;
                 }
                 throw new DatabaseError("Error creando paciente", error);
             });
