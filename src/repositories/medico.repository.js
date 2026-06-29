@@ -23,7 +23,7 @@ export default class MedicoRepository {
             .populate({
                 path: 'especialidades.especialidad',
                 populate: {
-                    path: 'practicas' 
+                    path: 'practicas'
                 }
             });
     }
@@ -56,85 +56,113 @@ export default class MedicoRepository {
 
     //SERVICIOS -----------------------------------------------------------------------------------------------------------------------------
     addEspecialidad(medicoId, especialidadId) {
-        return this.medicoModel.findByIdAndUpdate(
-            medicoId,
-            {
-                $addToSet: {
-                    especialidades: {
-                        especialidad: especialidadId,
-                    }
-                }
-            },
-            { new: true }
-        )
-    }
-
-    deleteEspecialidad(medicoId, especialidadId) {
         return this.medicoModel.findOneAndUpdate(
             {
                 _id: medicoId,
                 "especialidades.especialidad": especialidadId
             },
             {
-                $set: {
-                    "especialidades.$.eliminado": true
-                }
+                $set: { "especialidades.$.eliminado": false }
             },
             { new: true }
-        );
+        ).then((medico) => {
+            if (medico) return medico; 
+
+            
+            return this.medicoModel.findByIdAndUpdate(
+                medicoId,
+                {
+                    $push: {
+                        especialidades: {
+                            especialidad: especialidadId,
+                        }
+                    }
+                },
+                { new: true }
+            );
+        });
     }
 
-    addPractica(medicoId, practicaBd) {
-        return this.medicoModel.findByIdAndUpdate(
-            medicoId,
-            {
-                $addToSet: {
-                    practicas: practicaBd
-                }
-            },
-            { new: true }
-        )
+deleteEspecialidad(medicoId, especialidadId) {
+    return this.medicoModel.findOneAndUpdate(
+        {
+            _id: medicoId,
+            "especialidades.especialidad": especialidadId
+        },
+        {
+            $set: {
+                "especialidades.$.eliminado": true
+            }
+        },
+        { new: true }
+    );
+}
+
+addPractica(medicoId, practicaBd) {
+    return this.medicoModel.findByIdAndUpdate(
+        medicoId,
+        {
+            $addToSet: {
+                practicas: practicaBd
+            }
+        },
+        { new: true }
+    )
+}
+
+updatePractica(medicoId, practicaId, nuevaPractica) {
+    const set = {};
+
+    if (nuevaPractica.duracionTurnoEnMins !== undefined) {
+        set["practicas.$.duracionTurnoEnMins"] =
+            nuevaPractica.duracionTurnoEnMins;
     }
 
-    updatePractica(medicoId, practicaId, nuevaPractica) {
-        const set = {};
+    if (nuevaPractica.costo !== undefined) {
+        set["practicas.$.costo"] = nuevaPractica.costo;
+    }
 
-        if (nuevaPractica.duracionTurnoEnMins !== undefined) {
-            set["practicas.$.duracionTurnoEnMins"] =
-                nuevaPractica.duracionTurnoEnMins;
+    return this.medicoModel.findOneAndUpdate(
+        {
+            _id: medicoId,
+            "practicas._id": practicaId
+        },
+        {
+            $set: set
+        },
+        { new: true }
+    );
+}
+
+deletePractica(medicoId, practicaId) {
+    return this.medicoModel.findOneAndUpdate(
+        {
+            _id: medicoId,
+            "practicas._id": practicaId
+        },
+        {
+            $set: {
+                "practicas.$.eliminado": true
+            }
+        },
+        { new: true }
+    );
+}
+
+deletePracticasByEspecialidad(medicoId, especialidadId) {
+    return this.medicoModel.findByIdAndUpdate(
+        medicoId,
+        {
+            $set: {
+                "practicas.$[elem].eliminado": true
+            }
+        },
+        {
+            arrayFilters: [{ "elem.especialidad": especialidadId, "elem.eliminado": false }],
+            new: true
         }
-
-        if (nuevaPractica.costo !== undefined) {
-            set["practicas.$.costo"] = nuevaPractica.costo;
-        }
-
-        return this.medicoModel.findOneAndUpdate(
-            {
-                _id: medicoId,
-                "practicas._id": practicaId
-            },
-            {
-                $set: set
-            },
-            { new: true }
-        );
-    }
-
-    deletePractica(medicoId, practicaId) {
-        return this.medicoModel.findOneAndUpdate(
-            {
-                _id: medicoId,
-                "practicas._id": practicaId
-            },
-            {
-                $set: {
-                    "practicas.$.eliminado": true
-                }
-            },
-            { new: true }
-        );
-    }
-
+    );
+}
 
 }
 

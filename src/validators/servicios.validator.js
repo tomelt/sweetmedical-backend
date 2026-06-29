@@ -21,7 +21,7 @@ export default class ServiciosValidador {
     validarEspecialidad(unaEspecialidad) {
         const resultadoEspecialidad = this.especialidadSchema.safeParse(unaEspecialidad);
         if (!resultadoEspecialidad.success) {
-            throw new InvalidEspecialidadError(unaEspecialidad);
+            throw new InvalidEspecialidadError(unaEspecialidad, resultadoEspecialidad.error);
         }
         return resultadoEspecialidad.data;
     }
@@ -29,7 +29,7 @@ export default class ServiciosValidador {
     validarPractica(unaPractica) {
         const resultadoPractica = this.practicaSchema.safeParse(unaPractica);
         if (!resultadoPractica.success) {
-            throw new InvalidPracticaError(unaPractica);
+            throw new InvalidPracticaError(unaPractica, resultadoPractica.error);
         }
         return resultadoPractica.data;
     }
@@ -37,7 +37,7 @@ export default class ServiciosValidador {
     validarNuevaPractica(unaPractica) {
         const resultadoPractica = this.nuevaPracticaSchema.safeParse(unaPractica);
         if (!resultadoPractica.success) {
-            throw new InvalidPracticaError(unaPractica);
+            throw new InvalidPracticaError(unaPractica, resultadoPractica.error);
         }
         return resultadoPractica.data;
     }
