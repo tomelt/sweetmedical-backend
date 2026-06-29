@@ -33,13 +33,19 @@ function errorHandler(error, _req, res, next) {
   if (error instanceof PacienteError) {
       return res.status(error.status).json({
       error: error.message,
-    });s
+    });
   }
 
   if (error instanceof UsuarioError) {
-      const response = { error: error.message };
-      if (error.detalles) response.detalles = error.detalles;
-      return res.status(error.status).json(response);
+      return res.status(error.status).json({
+      error: error.message,
+    });
+  }
+
+  if (error instanceof PlanError) {
+    return res.status(error.status).json({
+      error: error.message,
+    });
   }
 
   if (error instanceof Error) {
