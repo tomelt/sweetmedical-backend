@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { Notificacion } from "../../models/notificacion.model.js";
-import "./usuarioSchema.js";
+import { UsuarioModel } from "./usuario.schema.js";
 
 const NotificacionSchema = new mongoose.Schema({
     destinatario:{

@@ -1,26 +1,7 @@
-import mongoose from "mongoose";
-import Usuario from "../../models/usuario.model.js";
+import { z } from "zod";
 
-const UsuarioSchema = new mongoose.Schema({
-
-    nombreUsuario:{
-        type: String,
-        required: true,
-        unique: true,
-        trim: true
-    },
-
-    contrasenia:{
-        type: String,
-        required: true
-    },
-    }
-    ,{
-    timestamps: true,
-    collection: 'Usuario'
-    }
-)
-
-UsuarioSchema.loadClass(Usuario);
-
-export const UsuarioModel = mongoose.model('Usuario', UsuarioSchema);
+export const usuarioSchema = z.object({
+    nombreUsuario: z.string(),
+    contrasenia: z.string().min(3),
+    rol: z.enum(['paciente', 'medico']),
+});

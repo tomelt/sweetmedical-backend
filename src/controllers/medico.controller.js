@@ -23,6 +23,18 @@ export default class MedicoController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+
+    getMedicos(req, res, next) {
+        const { usuarioId } = req.query;
+        if (usuarioId) {
+            return this.medicoService.getByUsuarioId(usuarioId)
+                .then(medico => res.status(200).json(medico))
+                .catch(next);
+        }
+        return this.medicoService.findAll()
+            .then(medicos => res.status(200).json(medicos))
+            .catch(next);
+    }
     
     //DISPONIBILIDAD ------------------------------------------------------------------------------------------------------------------------
     createDisponibilidad(req, res, next) {

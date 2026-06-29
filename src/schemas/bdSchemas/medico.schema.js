@@ -2,8 +2,13 @@ import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
 import { disponibilidadSchema } from "../bdSchemas/disponibilidad.schema.js";
 import { number } from "zod";
+import Paciente from "../../models/paciente.model.js";
+
 
 export const medicoSchema = new mongoose.Schema({
+
+    usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario", required: true },
+
     nombre: {
         type: String,
         required: true

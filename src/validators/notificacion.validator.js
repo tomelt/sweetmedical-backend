@@ -8,7 +8,7 @@ import {
   InvalidFiltroNotificacionError,
 } from "../errors/notificacion.errores.js";
 
-export class NotificacionValidator {
+export default class NotificacionValidator {
   validarNotificacion(unaNotificacion) {
     const resultadoNotificacion = notificacionSchema.safeParse(unaNotificacion)
 
@@ -33,4 +33,3 @@ export class NotificacionValidator {
     return filtros
 }
 }
-export default new NotificacionValidator();

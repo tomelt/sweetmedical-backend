@@ -13,6 +13,10 @@ export default class MedicoRepository {
         return this.medicoModel.findByIdAndUpdate(medicoId, { eliminado: true })
     }
 
+    findByUsuarioId(usuarioId) {
+        return this.medicoModel.findOne({ usuario: usuarioId });
+    }
+
     findMedicoById(id) {
         return this.medicoModel.findById(id)
             .populate('disponibilidades.sede')

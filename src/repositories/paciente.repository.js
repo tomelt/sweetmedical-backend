@@ -6,6 +6,10 @@ export class PacienteRepository{
         this.model = PacienteModel;
     }
 
+    findByUsuarioId(usuarioId) {
+        return this.model.findOne({ usuario: usuarioId });
+    }
+
     findAll() {
         return this.model
             .find();

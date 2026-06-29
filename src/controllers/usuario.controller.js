@@ -1,10 +1,28 @@
 import UsuarioService from "../services/usuario.service.js";
+import UsuarioValidator from "../validators/usuario.validator.js";
+import jwt from 'jsonwebtoken';
 
 export default class UsuarioController{
 
     constructor({usuarioService = new UsuarioService()} = {}){
         this.usuarioService = usuarioService;
+        this.usuarioValidator = new UsuarioValidator();
     }
+
+    login(req, res, next) {
+        const { nombreUsuario, contrasenia } = req.body;
+        return this.usuarioService.login(nombreUsuario, contrasenia)
+        .then(usuario => {
+            const token = jwt.sign(
+                { id: usuario._id, rol: usuario.rol, nombre: usuario.nombreUsuario },
+                process.env.JWT_SECRET,
+                { expiresIn: '8h' }
+            );
+            res.status(200).json({ token });
+        })
+        .catch(next);
+    }
+
 
     getUsuarios(req, res, next){
         return this.usuarioService.findAll()
@@ -13,7 +31,8 @@ export default class UsuarioController{
     }
 
     createUsuario(req, res, next){
-        return this.usuarioService.create(req.body)
+        const data = this.usuarioValidator.validarUsuario(req.body)
+        return this.usuarioService.create(data)
         .then(usuario => res.status(201).json(usuario))
         .catch(next);
     }
@@ -35,7 +54,5 @@ export default class UsuarioController{
         .then(() => res.sendStatus(204))
         .catch(next);
     }
-
-
 
 }
