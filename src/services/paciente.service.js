@@ -16,6 +16,14 @@ export default class PacienteService {
         this.turnoService = turnoService;
     }
 
+    getByUsuarioId(usuarioId) {
+    return this.pacienteRepository.findByUsuarioId(usuarioId)
+        .then(paciente => {
+            if (!paciente) throw new PacienteNotFound(usuarioId);
+            return paciente;
+        });
+    }
+
     findAll() {
         return this.pacienteRepository
             .findAll()

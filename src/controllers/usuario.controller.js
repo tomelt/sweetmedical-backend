@@ -1,5 +1,6 @@
 import UsuarioService from "../services/usuario.service.js";
 import UsuarioValidator from "../validators/usuario.validator.js";
+import jwt from 'jsonwebtoken';
 
 export default class UsuarioController{
 
@@ -11,15 +12,15 @@ export default class UsuarioController{
     login(req, res, next) {
         const { nombreUsuario, contrasenia } = req.body;
         return this.usuarioService.login(nombreUsuario, contrasenia)
-            .then(usuario => {
-                const token = jwt.sign(
-                    { id: usuario._id, rol: usuario.rol, nombre: usuario.nombreUsuario },
-                    process.env.JWT_SECRET,
-                    { expiresIn: '8h' }
-                );
-                res.status(200).json({ token });
-            })
-            .catch(next);
+        .then(usuario => {
+            const token = jwt.sign(
+                { id: usuario._id, rol: usuario.rol, nombre: usuario.nombreUsuario },
+                process.env.JWT_SECRET,
+                { expiresIn: '8h' }
+            );
+            res.status(200).json({ token });
+        })
+        .catch(next);
     }
 
 

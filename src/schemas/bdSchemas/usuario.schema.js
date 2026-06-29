@@ -2,24 +2,25 @@ import mongoose from "mongoose";
 import Usuario from "../../models/usuario.model.js";
 
 const UsuarioSchema = new mongoose.Schema({
-
-    nombreUsuario:{
+    nombreUsuario: {
         type: String,
         required: true,
         unique: true,
         trim: true
     },
-
-    contrasenia:{
+    contrasenia: {
         type: String,
         required: true
     },
+    rol: {
+        type: String,
+        enum: ['paciente', 'medico'],
+        required: true
     }
-    ,{
+}, {
     timestamps: true,
     collection: 'Usuario'
-    }
-)
+});
 
 UsuarioSchema.loadClass(Usuario);
 

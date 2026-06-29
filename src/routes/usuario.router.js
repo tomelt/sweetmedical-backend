@@ -16,4 +16,8 @@ router
     .patch((req, res, next) => usuarioController.updateUsuario(req, res, next))
     .delete((req, res, next) => usuarioController.deleteUsuario(req, res, next)); //solo para probar la DB
 
+router
+    .route("/login")
+    .post((req, res, next) => usuarioController.login(req, res, next));
+
 export default router; 

@@ -8,9 +8,13 @@ export default class PacienteController {
     }
 
     getPacientes(req, res, next) {
-        return this.pacienteService.findAll()
-            .then(pacientes => res.status(200).json(pacientes))
-            .catch(next);
+        const { usuarioId } = req.query;
+        if (usuarioId) {
+            return this.pacienteService.getByUsuarioId(usuarioId)
+                .then(paciente => res.status(200).json(paciente))
+                .catch(next);
+        }
+        return this.pacienteService.findAll().then(pacientes => res.status(200).json(pacientes)).catch(next);
     }
 
     createPaciente(req, res, next) {

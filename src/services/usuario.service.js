@@ -18,6 +18,16 @@ export default class UsuarioService{
         });
     }
 
+    login(nombreUsuario, contrasenia) {
+    return this.usuarioRepository.findByUsername(nombreUsuario)
+        .then(usuario => {
+            if (!usuario || usuario.contrasenia !== contrasenia) {
+                throw new UsuarioError(401, 'Credenciales inválidas');
+            }
+            return usuario;
+        });
+    }
+
     create(data){
         return this.usuarioRepository
         .create(data).then(usuario => usuario._id)
