@@ -11,6 +11,13 @@ export default class Plan {
         return this.coberturas.find(cobertura => cobertura.cubre(practica)).costo(practica);
     }
 
+    toResumenPlanEnObraSocial() {
+        return {
+            id: this._id,
+            nombre: this.nombre,
+        };
+    }
+
     toResumenPlan() {
         return {
             id: this._id,
