@@ -26,7 +26,7 @@ export default class SedeController {
     get(req, res, next) {
         return this.sedeService
             .findAll()
-            .then((sedes) => res.status(200).send(sedes))
+            .then((sedes) => res.status(200).json(sedes.map(s => s.toDto())))
             .catch(next);
     }
 }
