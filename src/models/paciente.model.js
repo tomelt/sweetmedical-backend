@@ -9,6 +9,10 @@ export default class Paciente {
         this.plan = plan;
     }
 
+    getPlan() {
+        return this.plan;
+    }
+
     toDto() {
         return {
         id: this._id,

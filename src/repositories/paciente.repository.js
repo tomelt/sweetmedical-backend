@@ -1,4 +1,5 @@
 import { PacienteModel } from '../schemas/bdSchemas/paciente.schema.js';
+import { PlanModel } from '../schemas/bdSchemas/plan.schema.js';
 
 export class PacienteRepository{
 
@@ -7,7 +8,16 @@ export class PacienteRepository{
     }
 
     findByUsuarioId(usuarioId) {
-        return this.model.findOne({ usuario: usuarioId });
+        return this.model.findOne({ usuario: usuarioId })
+            .populate({
+                path: 'plan',
+                populate: {
+                    path: 'coberturas.practica'
+                }
+            })
+            .then(paciente => {
+                return paciente;
+            });
     }
 
     findAll() {

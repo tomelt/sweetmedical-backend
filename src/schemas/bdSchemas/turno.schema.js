@@ -7,13 +7,14 @@ const turnoSchema = new mongoose.Schema({
   paciente: { type: mongoose.Schema.Types.ObjectId, ref: 'Paciente', required: true },
   sede: { type: mongoose.Schema.Types.ObjectId, ref: 'Sede', required: true },
   practica: { type: mongoose.Schema.Types.ObjectId, ref: 'Practica', required: true },
-  fechaHora: { type: Date, required: true },
+  fechaYHora: { type: Date, required: true },
   estado: {
     type: String,
     enum: ["DISPONIBLE", "RESERVADO", "CONFIRMADO", "CANCELADO", "REALIZADO"],
     default: "DISPONIBLE",
   },
-  costo: { type: Number },
+  costoSinPlan: { type: Number },
+  costoConPlan: { type: Number },
   historialEstados: [cambioEstadoTurnoSchema],
 }, { timestamps: true });
 

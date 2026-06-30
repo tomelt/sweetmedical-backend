@@ -6,12 +6,8 @@ export const pacienteSchema = new mongoose.Schema({
   dni:        { type: String, required: true, unique: true },
   nombre:     { type: String, required: true },
   apellido:   { type: String, required: true },
-  obraSocial: { type: String, required: true },
-  plan:       { type: String, required: true },
-  /*
   obraSocial: { type: mongoose.Schema.Types.ObjectId, ref: "ObraSocial" },
-  plan:       { type: mongoose.Schema.Types.ObjectId, ref: "Plan" },
-  */
+  plan:       { type: mongoose.Schema.Types.ObjectId, ref: "Plan" }
 });
 
 pacienteSchema.loadClass(Paciente);

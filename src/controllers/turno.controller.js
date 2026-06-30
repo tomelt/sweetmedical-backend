@@ -10,7 +10,7 @@ export default class TurnoController {
         return this.turnoService
             .getById(req.params.id)
             .then((turno) => {
-                return res.status(200).json(turno.toDto());
+                return res.status(200).json(turno.toTurnoReservado());
             })
             .catch(next);
     }
@@ -26,9 +26,10 @@ export default class TurnoController {
     }
 
     createTurno(req, res, next) {
-        return turnoValidator.validarReservaTurno(req.body)
+        const data = {...req.body, userId: req.query.userId};
+        return turnoValidator.validarReservaTurno(data)
             .then(data => this.turnoService.reservarTurno(data))
-            .then(turno => res.status(201).json(turno.toDto()))
+            .then(turno => res.status(201).json(turno.toTurnoReservado()))
             .catch(next);
     }
 
@@ -37,7 +38,7 @@ export default class TurnoController {
             .then((estadoActualizacion) =>
                 this.turnoService.actualizarEstado(req.params.id, estadoActualizacion)
             )
-            .then(turno => res.status(200).json(turno.toDto()))
+            .then(turno => res.status(200).json(turno.toTurnoReservado()))
             .catch(next);
     }
 }

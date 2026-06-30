@@ -8,6 +8,10 @@ export default class Practica {
         this.costo = costo;
     }
 
+    esLaMisma(otraPractica) {
+        return this.codigo === otraPractica.codigo;
+    }
+
     getDuracionTurnoEnMins() {
         return this.duracionTurnoEnMins;
     }
