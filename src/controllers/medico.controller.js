@@ -1,12 +1,15 @@
 import MedicoService from "../services/medico.service.js"
 import MedicoValidator from "../validators/medico.validator.js";
 import ZodDisponibilidadValidator from "../validators/disponibilidad.validator.js";
+import TurnoService from "../services/turno.service.js";
 
 export default class MedicoController {
-    constructor({ medicoService = new MedicoService() } = {}) {
+    constructor({ medicoService = new MedicoService(), turnoService = new TurnoService() } = {}) {
         this.medicoService = medicoService;
         this.medicoValidator = new MedicoValidator();
         this.disponibilidadValidator = new ZodDisponibilidadValidator();
+        this.turnoService = turnoService;
+
     }
     //MEDICO ------------------------------------------------------------------------------------------------------------------------------
     createMedico(req, res, next) {
@@ -126,4 +129,10 @@ export default class MedicoController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+
+    getTurnosMedico(req, res, next) {
+        return this.turnoService.getTurnosMedico(req.params.id)
+            .then((turnos) => res.status(200).json(turnos.map((t) => t.toAgendaDto())))
+            .catch(next);
+}
 }

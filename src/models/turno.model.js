@@ -143,4 +143,26 @@ export default class Turno {
             },
         };
     }
+
+    toAgendaDto() {
+        const fechaHora = new Date(this.fechaYHora);
+        const fechaISO = fechaHora.toISOString().split('T')[0];
+        const horaInicio = fechaHora.toTimeString().slice(0, 5);
+        const fechaFin = new Date(fechaHora.getTime() + (this.practica.duracionTurnoEnMins ?? 0) * 60 * 1000);
+        const horaFin = fechaFin.toTimeString().slice(0, 5);
+
+        return {
+            id: this.id,
+            paciente: this.paciente
+                ? `${this.paciente.nombre} ${this.paciente.apellido}`
+                : null,
+            documento: this.paciente?.dni ?? null,
+            servicio: this.practica.nombre,
+            sede: this.sede.nombre,
+            fecha: fechaISO,
+            horaInicio,
+            horaFin,
+            estado: this.estadoTurno,
+        }
+    }
 }

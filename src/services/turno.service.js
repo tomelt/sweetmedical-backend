@@ -196,4 +196,10 @@ export default class TurnoService {
         return this.turnoRepository.findByActivoAndSolapadoCon(turno)
             .then(turnos => turnos.length > 0);
     }
+
+    getTurnosMedico(medicoId) {
+    return this.turnoRepository.findByMedicoId(medicoId);
+    }
+
+
 }

@@ -2,7 +2,7 @@ import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
-} from "../errors/medico.errores.js";
+} from "../errors/medico.errors.js";
 import DisponibilidadHoraria from "./disponibilidadHoraria.model.js";
 
 export default class Medico {

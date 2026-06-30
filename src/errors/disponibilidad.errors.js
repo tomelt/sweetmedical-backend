@@ -7,8 +7,12 @@ export class DisponibilidadError extends Error {
 }
 
 export class InvalidDisponibilidadError extends DisponibilidadError {
-  constructor(disponibilidad) {
-    super(400, `Disponibilidad: ${disponibilidad} inválida`);
+  constructor(disponibilidad, zodErrors) {
+    super(400, "Disponibilidad inválida");
+    this.detalles = zodErrors?.issues?.map(i => ({
+      campo: i.path.join("."),
+      mensaje: i.message,
+    }));
   }
 }
 
