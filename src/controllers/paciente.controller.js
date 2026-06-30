@@ -44,7 +44,7 @@ export default class PacienteController {
 
     getTurnosPaciente(req, res, next) {
         return this.pacienteService.getTurnosPaciente(req.params.id)
-            .then(turnos => res.status(200).json(turnos))
+            .then(turnos => res.status(200).json(turnos.map(t => t.toTurnoPacienteHistorial())))
             .catch(next);
     }
 }

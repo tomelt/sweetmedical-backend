@@ -123,6 +123,25 @@ export default class Turno {
         return this.sede.esSede(sedeId);
     }
 
+    toTurnoPacienteHistorial() {
+        return {
+            id: this.id,
+            fechaYHora: this.fechaYHora,
+            estado: this.estado,
+            medico: {
+                nombre: this.medico.nombre,
+                matricula: this.medico.matricula,
+            },
+            practica: {
+                nombre: this.practica.nombre,
+            },
+            sede: {
+                nombre: this.sede.nombre,
+            },
+            costoConPlan: this.costoConPlan,
+        };
+    }
+
     toTurnoDisponible() {
         return {
             fechaYHora: this.fechaYHora,

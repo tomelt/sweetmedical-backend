@@ -121,13 +121,12 @@ export default class PacienteService {
             });
     }
 
-    getTurnosPaciente(id) {
-        return this.turnoRepository.findByPacienteId(id)
+    getTurnosPaciente(usuarioId) {
+        return this.getByUsuarioId(usuarioId)
+            .then(paciente => this.turnoRepository.findByPacienteId(paciente._id))
             .catch(error => {
-                throw new DatabaseError(
-                    "Error obteniendo turnos del paciente",
-                    error
-                );
+                if (error instanceof PacienteNotFound) throw error;
+                throw new DatabaseError("Error obteniendo turnos del paciente", error);
             });
     }
 
