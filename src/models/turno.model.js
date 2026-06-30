@@ -133,7 +133,7 @@ export default class Turno {
                 nombre: this.medico.nombre,
             },
             practica: {
-                id: this.practica.id,
+                id: this.practica.practica,
                 nombre: this.practica.nombre,
                 duracionMins: this.practica.duracionTurnoEnMins
             },

@@ -94,7 +94,7 @@ export default class Medico {
   }
 
   practicaPorId(practicaId) {
-    return this.practicas.find(practica => practicaId === practica.getId());
+    return this.practicas.find(practica => practicaId === practica.practica.toString());
   }
 
   practicasQueOfrece() {
