@@ -69,7 +69,7 @@ export default class TurnoService {
     }
 
     // TODO revisar los costos y el user id en lugar de paciente
-    reservarTurno({userId: userId, medico: medicoId, fechaHora, sede: sedeId, practica: practicaId, costoConPlan: costoConPlan, costoSinPlan: costoSinPlan}) {
+    reservarTurno({userId: userId, medico: medicoId, fechaHora, sede: sedeId, practica: practicaId}) {
         if (new Date(fechaHora) <= new Date()) throw new FechaPasadaError();
         return Promise.all([
             this.medicoRepository.findMedicoById(medicoId),

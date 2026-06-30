@@ -1,6 +1,5 @@
 import { PacienteModel } from '../schemas/bdSchemas/paciente.schema.js';
 import { PlanModel } from '../schemas/bdSchemas/plan.schema.js';
-import mongoose from 'mongoose';
 
 export class PacienteRepository{
 

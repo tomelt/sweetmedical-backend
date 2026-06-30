@@ -1,8 +1,6 @@
 import mongoose from "mongoose";
 import Medico from "../../models/medico.model.js";
-import { disponibilidadSchema } from "../bdSchemas/disponibilidad.schema.js";
-import { number } from "zod";
-import Paciente from "../../models/paciente.model.js";
+import { disponibilidadSchema } from "./disponibilidad.schema.js";
 import {practicaEmbebidaSchema} from "./practicaEmbebida.schema.js";
 
 
