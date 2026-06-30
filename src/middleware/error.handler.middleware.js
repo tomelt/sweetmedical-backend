@@ -5,6 +5,7 @@ import { UsuarioError } from "../errors/usuario.errors.js";
 import { NotificacionError } from "../errors/notificacion.errores.js";
 import { ServicioError } from "../errors/servicio.errores.js";
 import { DisponibilidadError } from "../errors/disponibilidad.errors.js";
+import { PlanError } from "../errors/plan.errors.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {
