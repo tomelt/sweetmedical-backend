@@ -140,3 +140,5 @@ vite.config.ts.timestamp-*
 
 # WebStorm .idea
 .idea/
+
+CLAUDE.md
