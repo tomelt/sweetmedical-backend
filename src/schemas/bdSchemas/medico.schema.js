@@ -3,6 +3,7 @@ import Medico from "../../models/medico.model.js";
 import { disponibilidadSchema } from "../bdSchemas/disponibilidad.schema.js";
 import { number } from "zod";
 import Paciente from "../../models/paciente.model.js";
+import {practicaEmbebidaSchema} from "./practicaEmbebida.schema.js";
 
 
 export const medicoSchema = new mongoose.Schema({
@@ -37,23 +38,7 @@ export const medicoSchema = new mongoose.Schema({
     },
 
     practicas: {
-        type: [{
-            practica: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "Practica",
-                required: true
-            },
-            especialidad: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "Especialidad",
-                required: true
-            },
-            nombre: { type: String, required: true },       
-            codigo: { type: Number, required: true },      
-            duracionTurnoEnMins: { type: Number, required: true },
-            costo: { type: Number, required: true },
-            eliminado: { type: Boolean, default: false }
-        }],
+        type: [practicaEmbebidaSchema],
         default: []
     },
 
