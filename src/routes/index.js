@@ -7,6 +7,7 @@ import notificacionRouter from "./notificacionRouter.js"
 import sedeRouter from "./sede.router.js";
 import servicioRouter from "./servicios.router.js"
 import planRouter from "./plan.router.js";
+import obraSocialRouter from "./obraSocial.router.js";
 
 const router = express.Router();
 router.use("/healthcheck", (req, res) => {
@@ -24,5 +25,6 @@ router.use("/servicios", servicioRouter);
 router.use("/pacientes", pacienteRouter);
 router.use("/usuario", usuarioRouter);
 router.use("/planes", planRouter);
+router.use("/obras-sociales", obraSocialRouter);
 
 export default router;
