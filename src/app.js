@@ -11,13 +11,14 @@ const app = express();
 
 app.use(express.json());
 
-//TODO VER QUE ESTE BIEN
 app.use(cors({
   origin: [
+    'http://localhost:3001',
     'http://localhost:3000',
     'https://sweetmedicalgrupo1.netlify.app'
   ],
-  credentials: true // si usás cookies/auth con JWT en headers
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  credentials: true
 }));
 
 app.use(

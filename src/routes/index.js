@@ -23,7 +23,7 @@ router.use("/usuarios", notificacionRouter);
 router.use("/sedes", sedeRouter);
 router.use("/servicios", servicioRouter);
 router.use("/pacientes", pacienteRouter);
-router.use("/usuario", usuarioRouter);
+router.use("/usuarios", usuarioRouter);
 router.use("/planes", planRouter);
 router.use("/obras-sociales", obraSocialRouter);
 
