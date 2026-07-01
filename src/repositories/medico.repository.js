@@ -25,13 +25,15 @@ export default class MedicoRepository {
                 populate: {
                     path: 'practicas'
                 }
-            });
+            })
+            .populate('practicas.practica');
     }
 
     findAll() {
         return this.medicoModel.find({ eliminado: false })
             .populate("disponibilidades.sede")
-            .populate('especialidades.especialidad');
+            .populate('especialidades.especialidad')
+            .populate('practicas.practica');
     }
 
     atiendePractica(idMedico, idPractica) { // para turno service
