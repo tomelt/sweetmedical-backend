@@ -99,15 +99,33 @@ deleteEspecialidad(medicoId, especialidadId) {
 }
 
 addPractica(medicoId, practicaBd) {
-    return this.medicoModel.findByIdAndUpdate(
-        medicoId,
+    return this.medicoModel.findOneAndUpdate(
         {
-            $addToSet: {
-                practicas: practicaBd
+            _id: medicoId,
+            "practicas.practica": practicaBd.practica
+        },
+        {
+            $set: {
+                "practicas.$.eliminado": false,
+                "practicas.$.especialidad": practicaBd.especialidad,
+                "practicas.$.nombre": practicaBd.nombre,
+                "practicas.$.codigo": practicaBd.codigo,
+                "practicas.$.duracionTurnoEnMins": practicaBd.duracionTurnoEnMins,
+                "practicas.$.costo": practicaBd.costo,
             }
         },
         { new: true }
-    )
+    ).then((medico) => {
+        if (medico) return medico;
+
+        return this.medicoModel.findByIdAndUpdate(
+            medicoId,
+            {
+                $push: { practicas: practicaBd }
+            },
+            { new: true }
+        );
+    });
 }
 
 updatePractica(medicoId, practicaId, nuevaPractica) {
