@@ -48,9 +48,7 @@ export default class TurnoService {
             this.pacienteService.getByUsuarioId(userId)
         ])
         .then(([medicosYPracticas, paciente]) => {
-            console.log("medicos y practicas: ", medicosYPracticas);
             let turnosPosibles = medicosYPracticas.flatMap(({medico, practica}) => {
-                    console.log("practica id: ", practica.id)
                     return this.agenda.generarTurnos(practica, medico, desde, hasta)
                 }
             );

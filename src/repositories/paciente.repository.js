@@ -9,15 +9,16 @@ export class PacienteRepository{
 
     findByUsuarioId(usuarioId) {
         return this.model.findOne({ usuario: usuarioId })
+            .populate('obraSocial')
             .populate({
-                path: 'plan',
-                populate: {
-                    path: 'coberturas.practica'
-                }
-            })
-            .then(paciente => {
-                return paciente;
-            });
+            path: 'plan',
+            populate: {
+                path: 'coberturas.practica'
+            }
+        })
+        .then(paciente => {
+        return paciente;
+        });
     }
 
     findAll() {
