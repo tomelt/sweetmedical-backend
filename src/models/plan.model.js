@@ -8,7 +8,9 @@ export default class Plan {
     }
 
     costo(practica) {
-        return this.coberturas.find(cobertura => cobertura.cubre(practica)).costo(practica);
+        const cobertura = this.coberturas.find(c => c.cubre(practica));
+        if (!cobertura) return practica.getCosto();
+        return cobertura.costo(practica);
     }
 
     toResumenPlanEnObraSocial() {
