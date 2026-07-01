@@ -173,7 +173,7 @@ export default class TurnoService {
         });
     }
 
-    _resolverFechas(desde, hasta) {  // ← un solo guión bajo
+    __resolverFechas(desde, hasta) {
     const parsearFechaLocal = (fechaStr) => {
         const [year, month, day] = fechaStr.toString().split('T')[0].split('-').map(Number);
         return new Date(year, month - 1, day, 0, 0, 0);
