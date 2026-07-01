@@ -178,7 +178,7 @@ export default class MedicoService {
                 return this.practicaService.findPractica(data.practicaId)
                     .then((practica) => {
                         const practicaBd = {
-                            practica: practica._id,
+                            practica: data.practicaId,
                             especialidad: data.especialidadId,
                             nombre: practica.nombre,
                             codigo: practica.codigo,
