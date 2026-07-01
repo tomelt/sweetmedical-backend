@@ -6,6 +6,10 @@ export default class ObraSocialRepository {
         this.obraSocialModel = ObraSocialModel;
     }
 
+    create(obraSocial) {
+        return this.obraSocialModel.create(obraSocial);
+    }
+
     findAll() {
         return this.obraSocialModel.find().populate('planes');
     }

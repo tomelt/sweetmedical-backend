@@ -6,6 +6,7 @@ import { NotificacionError } from "../errors/notificacion.errores.js";
 import { ServicioError } from "../errors/servicio.errores.js";
 import { DisponibilidadError } from "../errors/disponibilidad.errors.js";
 import { PlanError } from "../errors/plan.errors.js";
+import { ObraSocialError } from "../errors/obraSocial.errors.js";
 
 function errorHandler(error, _req, res, next) {
   if (error instanceof SyntaxError && "body" in error) {
@@ -47,6 +48,12 @@ function errorHandler(error, _req, res, next) {
   }
 
   if (error instanceof PlanError) {
+    return res.status(error.status).json({
+      error: error.message,
+    });
+  }
+
+  if (error instanceof ObraSocialError) {
     return res.status(error.status).json({
       error: error.message,
     });
