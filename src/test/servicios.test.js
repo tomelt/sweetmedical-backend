@@ -31,7 +31,13 @@ describe("MedicoService Tests", () => {
 
   describe("createPractica", () => {
     test("debería agregar práctica correctamente", async () => {
-      medicoRepositoryMock.findMedicoById.mockResolvedValue({ _id: "1", practicas: [] });
+      medicoRepositoryMock.findMedicoById.mockResolvedValue({
+        _id: "1",
+        practicas: [],
+        especialidades: [
+          { especialidad: { _id: "esp1" }, eliminado: false },
+        ],
+      });
       practicaServiceMock.findPractica.mockResolvedValue({ _id: "p1", nombre: "Consulta" });
       medicoRepositoryMock.addPractica.mockResolvedValue({
         practicas: [{ _id: "p1", nombre: "Consulta" }]
@@ -39,6 +45,7 @@ describe("MedicoService Tests", () => {
 
       const result = await service.createPractica("1", {
         practicaId: "p1",
+        especialidadId: "esp1",
         duracionTurnoEnMins: 30,
         costo: 5000,
         codigo: "AAA"

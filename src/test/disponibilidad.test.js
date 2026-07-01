@@ -4,6 +4,7 @@ import { MedicoNotFound } from "../errors/medico.errors.js";
 
 describe("CRUD Disponibilidades", () => {
   let medicoRepositoryMock;
+  let sedeServiceMock;
   let service;
   let medicoBase;
 
@@ -14,8 +15,13 @@ describe("CRUD Disponibilidades", () => {
       update: jest.fn(),
     };
 
+    sedeServiceMock = {
+      validarSede: jest.fn().mockResolvedValue({ _id: "sede123", nombre: "Sede Central" }),
+    };
+
     service = new MedicoService({
       medicoRepository: medicoRepositoryMock,
+      sedeService: sedeServiceMock,
     });
 
     medicoBase = {
@@ -44,7 +50,7 @@ describe("CRUD Disponibilidades", () => {
 
   describe("createDisponibilidad", () => {
     test("debería crear una disponibilidad correctamente", async () => {
-      const data = { diaSemana: "Lunes", horaDesde: "08:00", horaHasta: "12:00", sede: "sede123" };
+      const data = { diaSemana: "Lunes", horaDesde: "08:00", horaHasta: "12:00", sedeId: "sede123" };
       const medicoGuardado = {
         ...medicoBase,
         disponibilidades: {
@@ -58,6 +64,7 @@ describe("CRUD Disponibilidades", () => {
       const resultado = await service.createDisponibilidad("medico123", data);
 
       expect(medicoRepositoryMock.findMedicoById).toHaveBeenCalledWith("medico123");
+      expect(sedeServiceMock.validarSede).toHaveBeenCalledWith("sede123");
       expect(medicoBase.agregarDisponibilidad).toHaveBeenCalled();
       expect(medicoRepositoryMock.update).toHaveBeenCalledWith(medicoBase);
       expect(resultado).toBeDefined();
@@ -71,7 +78,7 @@ describe("CRUD Disponibilidades", () => {
           diaSemana: "Lunes",
           horaDesde: "08:00",
           horaHasta: "12:00",
-          sede: "sede123",
+          sedeId: "sede123",
         })
       ).rejects.toThrow(MedicoNotFound);
 

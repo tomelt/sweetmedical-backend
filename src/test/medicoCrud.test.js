@@ -17,6 +17,7 @@ describe("CRUD Médicos", () => {
       update: jest.fn(),
       addEspecialidad: jest.fn(),
       deleteEspecialidad: jest.fn(),
+      deletePracticasByEspecialidad: jest.fn(),
       addPractica: jest.fn(),
       updatePractica: jest.fn(),
       deletePractica: jest.fn(),
@@ -103,18 +104,28 @@ describe("CRUD Médicos", () => {
       medicoRepositoryMock.deleteEspecialidad.mockResolvedValue({
         especialidades: [{ _id: "esp123", nombre: "Cardiología", eliminado: true }],
       });
+      medicoRepositoryMock.deletePracticasByEspecialidad.mockResolvedValue({
+        especialidades: [{ _id: "esp123", nombre: "Cardiología", eliminado: true }],
+      });
 
       const resultado = await service.deleteEspecialidad("medico123", "esp123");
 
       expect(medicoRepositoryMock.deleteEspecialidad).toHaveBeenCalledWith("medico123", "esp123");
+      expect(medicoRepositoryMock.deletePracticasByEspecialidad).toHaveBeenCalledWith("medico123", "esp123");
       expect(resultado.especialidades[0].eliminado).toBe(true);
     });
   });
 
   describe("createPractica", () => {
     test("debería agregar una práctica correctamente", async () => {
-      
-      medicoRepositoryMock.findMedicoById.mockResolvedValue({ _id: "medico123", practicas: [] });
+
+      medicoRepositoryMock.findMedicoById.mockResolvedValue({
+        _id: "medico123",
+        practicas: [],
+        especialidades: [
+          { especialidad: { _id: "esp123" }, eliminado: false },
+        ],
+      });
       practicaServiceMock.findPractica.mockResolvedValue({ _id: "prac123", nombre: "Radiografía" });
       medicoRepositoryMock.addPractica.mockResolvedValue({
         practicas: [{ _id: "prac123", nombre: "Radiografía", duracionTurnoEnMins: 30, costo: 5000 }],
@@ -122,6 +133,7 @@ describe("CRUD Médicos", () => {
 
       const resultado = await service.createPractica("medico123", {
         practicaId: "prac123",
+        especialidadId: "esp123",
         duracionTurnoEnMins: 30,
         costo: 5000,
         codigo: "RX001",
