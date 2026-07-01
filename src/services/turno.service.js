@@ -173,11 +173,17 @@ export default class TurnoService {
         });
     }
 
-    _resolverFechas(desde, hasta) {
-        const fechaDesde = desde ? new Date(desde.toISOString().split('T')[0] + 'T00:00:00') : new Date();
-        const fechaHasta = hasta ? new Date(hasta.toISOString().split('T')[0] + 'T23:59:59') : this._sumarDias(fechaDesde, 7);
-        return {fechaDesde, fechaHasta};
-    }
+    __resolverFechas(desde, hasta) {
+    const parsearFechaLocal = (fechaStr) => {
+        const [year, month, day] = fechaStr.toString().split('T')[0].split('-').map(Number);
+        return new Date(year, month - 1, day, 0, 0, 0);
+    };
+
+    const fechaDesde = desde ? parsearFechaLocal(desde) : new Date();
+    const fechaHasta = hasta ? new Date(parsearFechaLocal(hasta).setHours(23, 59, 59)) : this._sumarDias(fechaDesde, 7);
+    
+    return { fechaDesde, fechaHasta };
+}
 
     _sumarDias(fecha, cantidadDias) {
         const nuevaFecha = new Date(fecha);
