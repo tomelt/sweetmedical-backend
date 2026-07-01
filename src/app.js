@@ -15,7 +15,8 @@ app.use(cors({
   origin: [
     'http://localhost:3001',
     'http://localhost:3000',
-    'https://sweetmedicalgrupo1.netlify.app'
+    'https://sweetmedicalgrupo1.netlify.app',
+    'https://2026-1c-frontend-mn-grupo-01.vercel.app'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
   credentials: true
