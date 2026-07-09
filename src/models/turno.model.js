@@ -3,7 +3,7 @@ import EstadoTurno from "./estadoTurno.model.js";
 import { CancelacionTardiaError, TransicionEstadoInvalidaError, PracticaRequeridaError } from "../errors/turno.errors.js";
 
 export default class Turno {
-    constructor(id, medico, paciente, fecha, sede, practica, estadoTurno, historialEstados, costo) {
+    constructor(id, medico, paciente, fecha, sede, practica, estadoTurno, historialEstados, costoSinPlan, costoConPlan) {
         this.id = id ?? null;
         this.medico = medico;
         this.paciente = paciente ?? null;
@@ -15,29 +15,31 @@ export default class Turno {
         this.practica = practica;
         this.estadoTurno = estadoTurno ?? EstadoTurno.DISPONIBLE;
         this.historialEstados = historialEstados ?? [];
-        this.costo = costo ?? null;
+        this.costoSinPlan = costoSinPlan ?? this.practica.getCosto();
+        this.costoConPlan = costoConPlan ?? null;
     }
 
-toDto() {
-    return {
-        id: this.id,
-        medico: {
-            nombre: this.medico.nombre,
-            matricula: this.medico.matricula
-        },
-        practica: {
-            nombre: this.practica.nombre,
-            costo: this.practica.costo,
-            duracionTurnoEnMins: this.practica.duracionTurnoEnMins
-        },
-        sede: {
-            nombre: this.sede.nombre,
-            direccion: this.sede.direccion
-        },
-        estado: this.estadoTurno,
-        fechaHora: this.fechaYHora
+    toTurnoReservado() {
+        return {
+            id: this.id,
+            medico: {
+                nombre: this.medico.nombre,
+                matricula: this.medico.matricula
+            },
+            practica: {
+                nombre: this.practica.nombre,
+                costo: this.practica.costo,
+                duracionTurnoEnMins: this.practica.duracionTurnoEnMins
+            },
+            sede: {
+                nombre: this.sede.nombre,
+                direccion: this.sede.direccion
+            },
+            costoConPlan: this.costoConPlan,
+            estado: this.estadoTurno,
+            fechaHora: this.fechaYHora
+        }
     }
-}
 
     actualizarEstado(nuevoEstado, quien, motivo){
         const fechaActual = new Date();
@@ -56,9 +58,9 @@ toDto() {
     }
 
     getFin() {
-        return new Date(
-            this.fechaYHora.getTime() + this.practica.getDuracionTurnoEnMins() * 60 * 1000
-        );
+        const fecha = this.fechaYHora;
+        const duracion = this.practica.getDuracionTurnoEnMins?.() ?? this.practica.duracionTurnoEnMins;
+        return new Date(fecha.getTime() + duracion * 60 * 1000);
     }
 
     mismoMedico(otroTurno) {
@@ -87,13 +89,16 @@ toDto() {
             throw new CancelacionTardiaError();
 
 
-        if (estado !== EstadoTurno.CANCELADO && this.estadoTurno === EstadoTurno.CANCELADO)
+        if (
+            this.estadoTurno === EstadoTurno.CANCELADO ||
+            this.estadoTurno === EstadoTurno.REALIZADO ||
+            (estado === EstadoTurno.REALIZADO && this.estadoTurno !== EstadoTurno.CONFIRMADO)
+        )
             throw new TransicionEstadoInvalidaError(this.estadoTurno, estado);
 
     }
 
     estaEntre(fecha1, fecha2){
-        console.log("Comparacion entre fechas: \n Fecha1=", fecha1, " Fecha2=", fecha2)
         return this.fechaYHora <= fecha2 && this.fechaYHora >= fecha1
     }
 
@@ -102,48 +107,52 @@ toDto() {
             || this.estadoTurno === EstadoTurno.RESERVADO;
     }
 
-    setCosto(costo) {
-        this.costo = costo;
-    }
-
-    getFecha() {
-        return this.fechaYHora;
-    }
-
-    getPractica() {
-        return this.practica;
+    setCostoConPlan(costo) {
+        this.costoConPlan = costo
     }
 
     getMedico() {
         return this.medico;
     }
 
-    getPaciente(){
-        return this.paciente;
-    }
-
-    getSede(){
-        return this.sede;
-    }
-    
-    getCosto(){
-        return this.costo;
+    getPractica() {
+        return this.practica;
     }
 
     esEnSede(sedeId) {
         return this.sede.esSede(sedeId);
     }
 
+    toTurnoPacienteHistorial() {
+        return {
+            id: this.id,
+            fechaYHora: this.fechaYHora,
+            estado: this.estado,
+            medico: {
+                nombre: this.medico.nombre,
+                matricula: this.medico.matricula,
+            },
+            practica: {
+                nombre: this.practica.nombre,
+            },
+            sede: {
+                nombre: this.sede.nombre,
+            },
+            costoConPlan: this.costoConPlan,
+        };
+    }
+
     toTurnoDisponible() {
         return {
             fechaYHora: this.fechaYHora,
-            costo: this.costo,
+            costoSinPlan: this.costoSinPlan,
+            costoConPlan: this.costoConPlan,
             medico: {
                 id: this.medico.id,
                 nombre: this.medico.nombre,
             },
             practica: {
-                id: this.practica.id,
+                id: this.practica.practica,
                 nombre: this.practica.nombre,
                 duracionMins: this.practica.duracionTurnoEnMins
             },
@@ -152,5 +161,19 @@ toDto() {
                 nombre: this.sede.nombre,
             },
         };
+    }
+    toAgendaDto() {
+        return {
+            id: this.id,
+            paciente: this.paciente
+                ? `${this.paciente.nombre} ${this.paciente.apellido}`
+                : null,
+            documento: this.paciente?.dni ?? null,
+            servicio: this.practica.nombre,
+            sede: this.sede.nombre,
+            fechaYHora: this.fechaYHora,
+            duracionTurnoEnMins: this.practica.duracionTurnoEnMins ?? 0,
+            estado: this.estadoTurno,
+        }
     }
 }

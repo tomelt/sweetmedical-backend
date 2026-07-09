@@ -4,4 +4,12 @@ export default class ObraSocial {
         this.nombre = nombre;
         this.planes = planes;
     }
+
+    toResumenObraSocial() {
+        return {
+            id: this._id,
+            nombre: this.nombre,
+            planes: this.planes.map(plan => plan.toResumenPlanEnObraSocial()),
+        };
+    }
 }

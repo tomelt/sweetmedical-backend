@@ -2,7 +2,7 @@ import { convertirAMinutos } from "../utils/utils.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidDisponibilidadError,
-} from "../errors/medico.errores.js";
+} from "../errors/medico.errors.js";
 import DisponibilidadHoraria from "./disponibilidadHoraria.model.js";
 
 export default class Medico {
@@ -20,6 +20,7 @@ export default class Medico {
   toDto() {
     return {
       id: this.id,
+      usuario: this.usuario,
       matricula: this.matricula,
       nombre: this.nombre,
       //DTOS?
@@ -63,7 +64,7 @@ export default class Medico {
       disponibilidadActualizado.diaSemana ?? disponibilidad.diaSemana,
       disponibilidadActualizado.horaDesde ?? disponibilidad.horaDesde,
       disponibilidadActualizado.horaHasta ?? disponibilidad.horaHasta,
-      disponibilidadActualizado.sede ?? disponibilidad.sede,
+      disponibilidadActualizado.sedeId ?? disponibilidad.sedeId,
     );
 
     this.validarHorarios(disponibilidadNueva, idDisponibilidad);
@@ -93,7 +94,7 @@ export default class Medico {
   }
 
   practicaPorId(practicaId) {
-    return this.practicas.find(practica => practicaId === practica.getId());
+    return this.practicas.find(practica => practicaId === practica.practica.toString());
   }
 
   practicasQueOfrece() {
@@ -106,6 +107,10 @@ export default class Medico {
 
   getId() {
     return this.id;
+  }
+
+  getPractica(practicaId) {
+    return this.practicas.find(p => p.practica.toString() === practicaId && !p.eliminado);
   }
 }
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from '@jest/globals';
+import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 import TurnoService from '../services/turno.service.js';
 import Turno from '../models/turno.model.js';
 import EstadoTurno from '../models/estadoTurno.model.js';
@@ -27,6 +27,7 @@ describe('TurnoService.getTurnosDisponibles', () => {
         id: '10',
         duracionTurnoEnMins: 30,
         costo: 1000,
+        getCosto: () => 1000,
         getDuracionTurnoEnMins: () => 30,
     };
 
@@ -35,6 +36,7 @@ describe('TurnoService.getTurnosDisponibles', () => {
         id: '11',
         duracionTurnoEnMins: 60,
         costo: 5000,
+        getCosto: () => 5000,
         getDuracionTurnoEnMins: () => 60,
     };
 
@@ -106,12 +108,10 @@ describe('TurnoService.getTurnosDisponibles', () => {
         service = new TurnoService({
             turnoRepository,
             medicoRepository,
-            pacienteRepository: { findById: () => Promise.resolve({}) },
-            practicaService: {
-                findPractica: (id) => Promise.resolve((id === '10' || id === 10) ? consulta : ergometria),
-            },
+            pacienteService: { getByUsuarioId: () => Promise.resolve({ getPlan: () => ({ costo: () => 800 }) }) },
             agenda: new Agenda(),
             usuarioRepository: { findById: () => Promise.resolve({}) },
+            notificacionService: { createNotificacion: () => Promise.resolve() },
         });
     });
 
@@ -235,6 +235,228 @@ describe('TurnoService.getTurnosDisponibles', () => {
             fechaHasta: finLunes,
         }).then(turnos => {
             expect(turnos).toHaveLength(6);
+        });
+    });
+});
+
+describe('TurnoService.reservarTurno', () => {
+    let service;
+    let notificacionService;
+    let turnoRepository;
+
+    const sedeId = 'sede-id';
+    const practicaId = 'practica-id';
+    const medicoId = 'medico-id';
+    const userId = 'usuario-paciente-id';
+    const fechaHora = new Date('2030-01-10T10:00:00');
+
+    const practica = {
+        _id: practicaId,
+        nombre: 'Consulta',
+        costo: 1000,
+        getCosto: () => 1000,
+        duracionTurnoEnMins: 30,
+        getDuracionTurnoEnMins: () => 30,
+    };
+
+    const medico = {
+        _id: medicoId,
+        id: medicoId,
+        usuario: 'usuario-medico-id',
+        nombre: 'Dr. Pérez',
+        disponibilidades: [{ sede: { _id: sedeId } }],
+        getPractica: () => practica,
+        mismoMedico: (otro) => (otro._id ?? otro.id) === medicoId,
+    };
+
+    const paciente = {
+        _id: 'paciente-id',
+        usuario: userId,
+        nombre: 'Juan',
+        apellido: 'García',
+        getPlan: () => ({ costo: () => 800 }),
+    };
+
+    beforeEach(() => {
+        notificacionService = {
+            createNotificacion: jest.fn().mockResolvedValue({}),
+        };
+
+        turnoRepository = {
+            findByActivoAndSolapadoCon: () => Promise.resolve([]),
+            create: (turno) => Promise.resolve(turno),
+        };
+
+        service = new TurnoService({
+            notificacionService,
+            turnoRepository,
+            medicoRepository: { findMedicoById: () => Promise.resolve(medico) },
+            pacienteService: { getByUsuarioId: () => Promise.resolve(paciente) },
+            agenda: new Agenda(),
+            usuarioRepository: { findById: () => Promise.resolve({}) },
+        });
+    });
+
+    it('notifica al médico al reservar un turno', () => {
+        return service.reservarTurno({
+            userId,
+            medico: medicoId,
+            fechaHora,
+            sede: sedeId,
+            practica: practicaId,
+        }).then(() => {
+            expect(notificacionService.createNotificacion).toHaveBeenCalledTimes(1);
+            expect(notificacionService.createNotificacion).toHaveBeenCalledWith(
+                medico.usuario,
+                expect.objectContaining({
+                    remitente: paciente.usuario,
+                    mensaje: expect.stringContaining('Consulta'),
+                })
+            );
+        });
+    });
+
+    it('el mensaje incluye el nombre del paciente', () => {
+        return service.reservarTurno({
+            userId,
+            medico: medicoId,
+            fechaHora,
+            sede: sedeId,
+            practica: practicaId,
+        }).then(() => {
+            const [, { mensaje }] = notificacionService.createNotificacion.mock.calls[0];
+            expect(mensaje).toContain('Juan');
+            expect(mensaje).toContain('García');
+        });
+    });
+
+    it('no notifica si el turno ya está ocupado', () => {
+        turnoRepository.findByActivoAndSolapadoCon = () => Promise.resolve([{}]);
+
+        return service.reservarTurno({
+            userId,
+            medico: medicoId,
+            fechaHora,
+            sede: sedeId,
+            practica: practicaId,
+        }).catch(() => {
+            expect(notificacionService.createNotificacion).not.toHaveBeenCalled();
+        });
+    });
+});
+
+describe('TurnoService.actualizarEstado', () => {
+    let service;
+    let notificacionService;
+    let turnoRepository;
+    let turnoBase;
+
+    const medicoUsuarioId = 'usuario-medico-id';
+    const pacienteUsuarioId = 'usuario-paciente-id';
+    const turnoId = 'turno-id';
+    const fechaFutura = new Date('2030-06-01T10:00:00');
+
+    const practica = {
+        nombre: 'Consulta',
+        getCosto: () => 1000,
+        getDuracionTurnoEnMins: () => 30,
+    };
+
+    const medicoDoc = {
+        id: 'medico-id',
+        usuario: medicoUsuarioId,
+        mismoMedico: (otro) => (otro._id ?? otro.id) === 'medico-id',
+    };
+
+    const pacienteDoc = {
+        id: 'paciente-id',
+        usuario: pacienteUsuarioId,
+        nombre: 'Juan',
+        apellido: 'García',
+    };
+
+    beforeEach(() => {
+        turnoBase = new Turno(
+            turnoId, medicoDoc, pacienteDoc,
+            fechaFutura, { id: 'sede-id' }, practica,
+            EstadoTurno.RESERVADO, [], 1000, null,
+        );
+
+        notificacionService = {
+            createNotificacion: jest.fn().mockResolvedValue({}),
+        };
+
+        turnoRepository = {
+            findById: () => Promise.resolve(turnoBase),
+            save: (turno) => Promise.resolve(turno),
+        };
+
+        service = new TurnoService({
+            notificacionService,
+            turnoRepository,
+            medicoRepository: {},
+            pacienteService: {},
+            agenda: new Agenda(),
+            usuarioRepository: { findById: (id) => Promise.resolve({ id }) },
+        });
+    });
+
+    it('notifica al paciente cuando el médico confirma el turno', () => {
+        return service.actualizarEstado(turnoId, {
+            estado: EstadoTurno.CONFIRMADO,
+            motivo: 'Confirmado',
+            usuarioId: medicoUsuarioId,
+        }).then(() => {
+            expect(notificacionService.createNotificacion).toHaveBeenCalledTimes(1);
+            expect(notificacionService.createNotificacion).toHaveBeenCalledWith(
+                pacienteUsuarioId,
+                expect.objectContaining({ remitente: medicoUsuarioId })
+            );
+        });
+    });
+
+    it('notifica al paciente cuando el médico cancela el turno', () => {
+        return service.actualizarEstado(turnoId, {
+            estado: EstadoTurno.CANCELADO,
+            motivo: 'Cancelado por médico',
+            usuarioId: medicoUsuarioId,
+        }).then(() => {
+            expect(notificacionService.createNotificacion).toHaveBeenCalledTimes(1);
+            expect(notificacionService.createNotificacion).toHaveBeenCalledWith(
+                pacienteUsuarioId,
+                expect.objectContaining({ remitente: medicoUsuarioId })
+            );
+        });
+    });
+
+    it('notifica al médico cuando el paciente cancela el turno', () => {
+        return service.actualizarEstado(turnoId, {
+            estado: EstadoTurno.CANCELADO,
+            motivo: 'Cancelado por paciente',
+            usuarioId: pacienteUsuarioId,
+        }).then(() => {
+            expect(notificacionService.createNotificacion).toHaveBeenCalledTimes(1);
+            expect(notificacionService.createNotificacion).toHaveBeenCalledWith(
+                medicoUsuarioId,
+                expect.objectContaining({ remitente: pacienteUsuarioId })
+            );
+        });
+    });
+
+    it('no notifica al marcar como realizado', () => {
+        turnoBase = new Turno(
+            turnoId, medicoDoc, pacienteDoc,
+            fechaFutura, { id: 'sede-id' }, practica,
+            EstadoTurno.CONFIRMADO, [], 1000, null,
+        );
+        turnoRepository.findById = () => Promise.resolve(turnoBase);
+
+        return service.actualizarEstado(turnoId, {
+            estado: EstadoTurno.REALIZADO,
+            motivo: 'Realizado',
+            usuarioId: medicoUsuarioId,
+        }).then(() => {
+            expect(notificacionService.createNotificacion).not.toHaveBeenCalled();
         });
     });
 });

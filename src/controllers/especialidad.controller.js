@@ -28,4 +28,12 @@ export default class EspecialidadController {
             .then((especialidad) => res.status(200).json(especialidad))
             .catch(next);
     }
+
+    postNuevaPractica(req, res, next){
+        const dataPractica = this.serviciosValidador.validarNuevaPractica(req.body);
+        return this.especialidadService
+        .postNuevaPractica(req.params.id, dataPractica)
+        .then((especialidad) => res.status(200).json(especialidad))
+        .catch(next);
+    }
 }   

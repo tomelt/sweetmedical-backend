@@ -21,4 +21,12 @@ export default class SedeController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+
+    //Get
+    get(req, res, next) {
+        return this.sedeService
+            .findAll()
+            .then((sedes) => res.status(200).json(sedes.map(s => s.toDto())))
+            .catch(next);
+    }
 }

@@ -3,17 +3,25 @@ import {UsuarioRepository} from "../repositories/usuario.repository.js";
 import {DatabaseError} from "../errors/mongoose.errors.js";
 import {UsuarioNotFound} from "../errors/usuario.errors.js";
 import {PacienteError, PacienteNotFound} from "../errors/paciente.errors.js";
-import TurnoService from "./turno.service.js";
+import TurnoRepository from "../repositories/turno.repository.js";
 
 export default class PacienteService {
     constructor({
                     pacienteRepository = new PacienteRepository(),
                     usuarioRepository = new UsuarioRepository(),
-                    turnoService = new TurnoService()
+                    turnoService = new TurnoRepository()
                 } = {}) {
         this.pacienteRepository = pacienteRepository;
         this.usuarioRepository = usuarioRepository;
-        this.turnoService = turnoService;
+        this.turnoRepository = turnoService;
+    }
+
+    getByUsuarioId(usuarioId) {
+    return this.pacienteRepository.findByUsuarioId(usuarioId)
+        .then(paciente => {
+            if (!paciente) throw new PacienteNotFound(usuarioId);
+            return paciente;
+        });
     }
 
     findAll() {
@@ -113,13 +121,12 @@ export default class PacienteService {
             });
     }
 
-    getTurnosPaciente(id) {
-        return this.turnoService.getHistorialPaciente(id)
+    getTurnosPaciente(usuarioId) {
+        return this.getByUsuarioId(usuarioId)
+            .then(paciente => this.turnoRepository.findByPacienteId(paciente._id))
             .catch(error => {
-                throw new DatabaseError(
-                    "Error obteniendo turnos del paciente",
-                    error
-                );
+                if (error instanceof PacienteNotFound) throw error;
+                throw new DatabaseError("Error obteniendo turnos del paciente", error);
             });
     }
 

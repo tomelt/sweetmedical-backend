@@ -1,9 +1,24 @@
 import { PacienteModel } from '../schemas/bdSchemas/paciente.schema.js';
+import { PlanModel } from '../schemas/bdSchemas/plan.schema.js';
 
 export class PacienteRepository{
 
     constructor(){
         this.model = PacienteModel;
+    }
+
+    findByUsuarioId(usuarioId) {
+        return this.model.findOne({ usuario: usuarioId })
+            .populate('obraSocial')
+            .populate({
+            path: 'plan',
+            populate: {
+                path: 'coberturas.practica'
+            }
+        })
+        .then(paciente => {
+        return paciente;
+        });
     }
 
     findAll() {

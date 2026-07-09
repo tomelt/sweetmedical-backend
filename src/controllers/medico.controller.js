@@ -1,14 +1,17 @@
 import MedicoService from "../services/medico.service.js"
 import MedicoValidator from "../validators/medico.validator.js";
 import ZodDisponibilidadValidator from "../validators/disponibilidad.validator.js";
+import TurnoService from "../services/turno.service.js";
 
 export default class MedicoController {
-    constructor({ medicoService = new MedicoService() } = {}) {
+    constructor({ medicoService = new MedicoService(), turnoService = new TurnoService() } = {}) {
         this.medicoService = medicoService;
         this.medicoValidator = new MedicoValidator();
         this.disponibilidadValidator = new ZodDisponibilidadValidator();
+        this.turnoService = turnoService;
+
     }
-    //MEDICO ----------------------------------------------------------------------
+    //MEDICO ------------------------------------------------------------------------------------------------------------------------------
     createMedico(req, res, next) {
         const data = this.medicoValidator.validarMedico(req.body);
         return this.medicoService
@@ -23,8 +26,20 @@ export default class MedicoController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+
+    getMedicos(req, res, next) {
+        const { usuarioId } = req.query;
+        if (usuarioId) {
+            return this.medicoService.getByUsuarioId(usuarioId)
+                .then(medico => res.status(200).json(medico))
+                .catch(next);
+        }
+        return this.medicoService.findAll()
+            .then(medicos => res.status(200).json(medicos))
+            .catch(next);
+    }
     
-    //DISPONIBILIDAD ---------------------------------------------------------------
+    //DISPONIBILIDAD ------------------------------------------------------------------------------------------------------------------------
     createDisponibilidad(req, res, next) {
         return this.disponibilidadValidator.validarDisponibilidad(req.body)
             .then((data) => this.medicoService.createDisponibilidad(req.params.id, data))
@@ -56,9 +71,10 @@ export default class MedicoController {
         .catch(next);
     }
     
-    //SERVICIOS -----------------------------------------------------------------------
+    //SERVICIOS -----------------------------------------------------------------------------------------------------
     createEspecialidad(req, res, next) {
-        return this.medicoService.createEspecialidad(req.params.id, req.body)
+        const data = this.medicoValidator.validarEspecialidad(req.body);
+        return this.medicoService.createEspecialidad(req.params.id, data)
             .then((especialidad) => res.status(201).json(especialidad))
             .catch(next);
     }
@@ -83,6 +99,7 @@ export default class MedicoController {
 
     //PRACTICAS
     createPractica(req, res, next) {
+        const data = this.medicoValidator.validarPractica(req.body);
         return this.medicoService.createPractica(req.params.id, req.body)
             .then((practica) => res.status(201).json(practica))
             .catch(next);
@@ -112,4 +129,10 @@ export default class MedicoController {
             .then(() => res.status(204).send())
             .catch(next);
     }
+
+    getTurnosMedico(req, res, next) {
+        return this.turnoService.getTurnosMedico(req.params.id)
+            .then((turnos) => res.status(200).json(turnos.map((t) => t.toAgendaDto())))
+            .catch(next);
+}
 }

@@ -28,12 +28,13 @@ export default class TurnoRepository {
             doc._id,
             doc.medico,
             doc.paciente,
-            doc.fechaHora,
+            doc.fechaYHora,
             doc.sede,
             practica,
             doc.estado,
             historial,
-            doc.costo
+            doc.costoSinPlan,
+            doc.costoConPlan
         );
     }
 
@@ -51,12 +52,20 @@ export default class TurnoRepository {
     }
 
     findByActivoAndSolapadoCon(turno) {
+        const inicio = turno.getInicio();
+        const fin = turno.getFin();
+
         return this.turnoModel.find({
             medico: turno.medico?._id ?? turno.medico,
-            estado: {$in: ["RESERVADO", "CONFIRMADO"]},
+            estado: { $in: ["RESERVADO", "CONFIRMADO"] }
         })
-            .populate("practica")
-            .then(docs => docs.filter(doc => turno.solapadoCon(doc)));
+        .populate({ path: 'medico', select: 'practicas' })
+        .then(docs => docs.filter(doc => {
+            const practicaMedico = doc.medico.getPractica(doc.practica.toString());
+            if (!practicaMedico) return false;
+            const finDoc = new Date(doc.fechaYHora.getTime() + practicaMedico.getDuracionTurnoEnMins() * 60 * 1000);
+            return inicio < finDoc && fin > doc.fechaYHora;
+        }));
     }
 
     save(turno) {
@@ -65,7 +74,7 @@ export default class TurnoRepository {
             {
                 $set: {
                     estado: turno.estadoTurno,
-                    fechaHora: turno.fechaYHora,
+                    fechaYHora: turno.fechaYHora,
                     historialEstados: turno.historialEstados.map(h => ({
                         fechaHoraIngreso: h.fechaHoraCambio,
                         estado: h.estadoTurno,
@@ -90,10 +99,11 @@ export default class TurnoRepository {
             medico: turno.medico._id ?? turno.medico,
             paciente: turno.paciente._id ?? turno.paciente,
             sede: turno.sede._id ?? turno.sede,
-            practica: turno.practica.id ?? turno.practica,
-            fechaHora: turno.fechaYHora,
+            practica: turno.practica.practica ?? turno.practica._id ?? turno.practica,
+            fechaYHora: turno.fechaYHora,
             estado: turno.estadoTurno,
-            costo: turno.costo,
+            costoSinPlan: turno.costoSinPlan,
+            costoConPlan: turno.costoConPlan,
         };
 
         if (turno.historialEstados?.length > 0) {
@@ -105,6 +115,13 @@ export default class TurnoRepository {
         }
 
         return this.turnoModel.create(turnoData)
-            .then(t => t.populate("medico paciente sede practica"));
+            .then(t => t.populate("medico paciente sede practica"))
+            .then(doc => this.toModel(doc));
     }
+
+    findByMedicoId(medicoId) {
+    return this.turnoModel.find({ medico: medicoId })
+        .populate('paciente medico sede practica')
+        .then(docs => docs.map(doc => this.toModel(doc)));
+}
 }

@@ -18,7 +18,16 @@ export default class UsuarioService{
         });
     }
 
-    // si hay un error por falta de campos, ni entra al controller. Es manejado por el validator en el router.
+    login(nombreUsuario, contrasenia) {
+    return this.usuarioRepository.findByUsername(nombreUsuario)
+        .then(usuario => {
+            if (!usuario || usuario.contrasenia !== contrasenia) {
+                throw new UsuarioError(401, 'Credenciales inválidas');
+            }
+            return usuario;
+        });
+    }
+
     create(data){
         return this.usuarioRepository
         .create(data).then(usuario => usuario._id)

@@ -4,7 +4,7 @@ import Sede from "../models/sede.model.js";
 import {
   DisponibilidadAlreadyExistsError,
   InvalidTimeError,
-} from "../errors/medico.errores.js";
+} from "../errors/medico.errors.js";
 
 describe("Funcionamiento de disponibilidad horaria", () => {
   const sede = new Sede(1, "sede1", "dir1");

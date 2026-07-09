@@ -11,9 +11,8 @@ export class PacienteNotFound extends PacienteError{
     }
 }
 
-export class PacienteValidationError extends PacienteError {
-    constructor(message, detalles = null) {
-        super(400, message);
-        this.detalles = detalles;
+export class InvalidPacienteError extends PacienteError {
+    constructor(unPaciente) {
+        super(400, `Paciente inválido: ${JSON.stringify(unPaciente)}`);
     }
 }
